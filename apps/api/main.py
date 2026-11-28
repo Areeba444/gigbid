@@ -137,9 +137,13 @@ def get_inbox_jobs(
     all_jobs = load_jobs_data()
     pid = persona_id or CURRENT_USER["persona_id"]
     
-    # Filter or prioritize persona
+    # Filter jobs for the active persona (fallback to all if none match)
+    persona_jobs = [j for j in all_jobs if j.get("target_persona") == pid]
+    if not persona_jobs:
+        persona_jobs = all_jobs
+
     ranked_jobs = []
-    for j in all_jobs:
+    for j in persona_jobs:
         gold = j.get("gold_labels", {})
         is_bid = gold.get("bid_or_skip", True)
         is_scam = gold.get("scam", False)

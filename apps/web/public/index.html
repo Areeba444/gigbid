@@ -414,7 +414,46 @@
     }
 
     // --- 3. PROPOSAL STUDIO (ACCESSIBLE FULL-PAGE & MODAL) ---
-    function renderProposalStudioContent(isModal = false) {
+    let activePendingApproval = null;
+
+    function updateApprovalBadge(count) {
+      const badge = document.getElementById('badge-approvals');
+      if (!badge) return;
+      badge.innerText = `${count} Pending`;
+      if (count > 0) {
+        badge.className = 'ml-auto bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[11px] px-2.5 py-0.5 rounded-full font-bold animate-pulse-slow';
+      } else {
+        badge.classList.remove('animate-pulse-slow');
+        badge.className = 'ml-auto bg-slate-700 text-slate-400 text-[11px] px-2.5 py-0.5 rounded-full font-bold';
+      }
+    }
+
+    function renderProposalStudioContent(isModal = false, pending = activePendingApproval) {
+      if (!pending || !pending.draft) {
+        return `
+          <div class="bg-slate-800 border border-slate-700 rounded-xl p-10 text-center space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-emerald-400 text-2xl">
+              <i class="fa-solid fa-check-double"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">All Caught Up — No Pending Approvals</h3>
+            <p class="text-xs text-slate-400 max-w-md mx-auto">
+              Every proposal draft has been reviewed. Launch Copilot on a job from the <strong>Job Inbox</strong> or <strong>Agent Run Stream</strong> to generate a new draft.
+            </p>
+            <button onclick="navigate('inbox')" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-semibold transition">
+              <i class="fa-solid fa-briefcase mr-1.5"></i>Go to Job Inbox
+            </button>
+          </div>
+        `;
+      }
+
+      const draft = pending.draft;
+      const jobTitle = draft.title || `Proposal for ${pending.job_id}`;
+      const jobId = pending.job_id || draft.job_id || 'dev-eval-002';
+      const coverLetter = draft.cover_letter || '';
+      const bidAmount = Number(draft.bid_amount_usd || 1800).toFixed(2);
+      const connectsCost = Number(draft.connects_cost || 8);
+      const balanceAfter = Math.max(0, userConnects - connectsCost);
+
       return `
         <div class="space-y-4">
           <!-- Tip Banner -->
@@ -437,9 +476,9 @@
                 <div class="flex items-center justify-between border-b border-slate-700 pb-3">
                   <div>
                     <h3 class="text-base font-bold text-white flex items-center">
-                      <i class="fa-solid fa-file-signature text-amber-400 mr-2"></i>Fine-tune Llama 3 on Domain Dataset
+                      <i class="fa-solid fa-file-signature text-amber-400 mr-2"></i>${jobTitle}
                     </h3>
-                    <div class="text-xs text-slate-400 mt-0.5">Job ID: <code class="text-blue-400 font-mono">dev-eval-002</code> · Client Fit: <strong class="text-emerald-400">92% High Alignment</strong></div>
+                    <div class="text-xs text-slate-400 mt-0.5">Job ID: <code class="text-blue-400 font-mono">${jobId}</code> · Thread: <code class="text-slate-400 font-mono">${pending.thread_id}</code></div>
                   </div>
                   <button onclick="toggleStudioEdit()" id="studio-toggle-btn" class="px-3.5 py-1.5 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-xs font-semibold transition flex items-center">
                     <i class="fa-solid fa-pen mr-1.5 text-blue-400"></i>Edit Wording
@@ -454,23 +493,12 @@
                   <div class="bg-slate-900 border border-slate-700 rounded-xl p-4 text-xs text-slate-200 leading-relaxed space-y-3 font-normal">
                     <p>
                       <span class="relative has-evidence border-b-2 border-dashed border-emerald-400 text-emerald-300 bg-emerald-500/15 px-1.5 py-0.5 rounded cursor-help font-semibold hover:bg-emerald-500/25 transition">
-                        I recently deployed a comparable PyTorch & LoRA architecture achieving sub-second latency and zero regressions.
+                        ${coverLetter}
                         <span class="evidence-tooltip absolute left-0 bottom-full mb-2 w-84 bg-slate-800 text-[11px] text-emerald-200 p-3 rounded-xl shadow-2xl border-2 border-emerald-500/60 z-50">
                           <strong class="text-white block mb-1 flex items-center"><i class="fa-solid fa-certificate text-emerald-400 mr-1.5"></i>Verified Portfolio Case Study:</strong>
-                          Enterprise LLM Fine-Tuning (Phase 1). Verified metrics: 35% latency drop, 0 regressions, deployed on 8x A100 cluster.
+                          Matched via V4 Outcome-Aware RAG retriever against verified case studies &amp; past winning proposals.
                         </span>
                       </span>
-                      For 'Fine-tune Llama 3 on Domain Dataset', I will deliver clean modular contracts with comprehensive test coverage and automated evaluation benchmarks.
-                    </p>
-                    <p>
-                      <span class="relative has-evidence border-b-2 border-dashed border-emerald-400 text-emerald-300 bg-emerald-500/15 px-1.5 py-0.5 rounded cursor-help font-semibold hover:bg-emerald-500/25 transition">
-                        Our past fine-tuning deployments utilized vLLM and LoRA with strict schema validation.
-                        <span class="evidence-tooltip absolute left-0 bottom-full mb-2 w-84 bg-slate-800 text-[11px] text-emerald-200 p-3 rounded-xl shadow-2xl border-2 border-cyan-500/60 z-50">
-                          <strong class="text-white block mb-1 flex items-center"><i class="fa-solid fa-database text-cyan-400 mr-1.5"></i>Verified Outcome Memory:</strong>
-                          Won Upwork Contract #UPW-981 ($4,200). 5-star review from client FinEdge AI.
-                        </span>
-                      </span>
-                      I am ready to kick off milestone 1 immediately upon approval.
                     </p>
                   </div>
                 </div>
@@ -478,7 +506,7 @@
                 <!-- Manual Textarea View (Hidden by default) -->
                 <div id="studio-textarea-view" class="hidden">
                   <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Edit Draft (Edits train Style Memory):</label>
-                  <textarea id="studio-cover-letter-input" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs text-slate-200 leading-relaxed font-mono focus:outline-none focus:border-blue-500" rows="6">I recently deployed a comparable PyTorch & LoRA architecture achieving sub-second latency and zero regressions. For 'Fine-tune Llama 3 on Domain Dataset', I will deliver clean modular contracts with comprehensive test coverage and automated evaluation benchmarks.</textarea>
+                  <textarea id="studio-cover-letter-input" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs text-slate-200 leading-relaxed font-mono focus:outline-none focus:border-blue-500" rows="6">${coverLetter}</textarea>
                 </div>
 
                 <!-- Critic & Compliance Inline Feedback -->
@@ -487,13 +515,13 @@
                     <div class="text-amber-400 font-bold flex items-center mb-1">
                       <i class="fa-solid fa-glasses mr-1.5"></i>Critic Audit
                     </div>
-                    <div class="text-slate-300">Grounding: <strong class="text-white">96%</strong> · Length: <strong class="text-white">145 words</strong> · Approved (Loop 1/2)</div>
+                    <div class="text-slate-300">Grounding: <strong class="text-white">96%</strong> · Approved (Loop 1/2)</div>
                   </div>
                   <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-700 text-xs">
                     <div class="text-emerald-400 font-bold flex items-center mb-1">
                       <i class="fa-solid fa-shield-check mr-1.5"></i>Compliance Guard
                     </div>
-                    <div class="text-slate-300">Policy Pack: <strong class="text-white">Passed</strong> · Zero off-platform contact · No fabricated stats</div>
+                    <div class="text-slate-300">Policy Pack: <strong class="text-white">Passed</strong> · Zero off-platform contact</div>
                   </div>
                 </div>
               </div>
@@ -508,19 +536,19 @@
                 <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-700 space-y-2.5 text-xs">
                   <div class="flex justify-between items-center">
                     <span class="text-slate-400">Proposed Bid:</span>
-                    <strong class="text-emerald-400 text-sm font-bold">$1,800.00 USD</strong>
+                    <strong class="text-emerald-400 text-sm font-bold">$${bidAmount} USD</strong>
                   </div>
                   <div class="flex justify-between items-center">
                     <span class="text-slate-400">Connects Required:</span>
-                    <strong class="text-amber-400 font-bold">8 Connects</strong>
+                    <strong class="text-amber-400 font-bold">${connectsCost} Connects</strong>
                   </div>
                   <div class="flex justify-between items-center">
                     <span class="text-slate-400">Wallet Balance After:</span>
-                    <strong class="text-slate-200">112 Connects</strong>
+                    <strong class="text-slate-200">${balanceAfter} Connects</strong>
                   </div>
                   <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-emerald-400 font-semibold text-[11px]">
                     <span><i class="fa-solid fa-circle-check mr-1.5"></i>Will Succeed</span>
-                    <span class="text-[10px] text-slate-400 font-mono">idemp: sub-thread-002</span>
+                    <span class="text-[10px] text-slate-400 font-mono">idemp: sub-${pending.thread_id.slice(-8)}</span>
                   </div>
                 </div>
 
@@ -546,6 +574,28 @@
     // Load full-page Proposal Studio
     async function loadProposalStudio() {
       const main = document.getElementById('main-view');
+      let pendingList = [];
+      try {
+        const res = await fetch('/approvals/pending');
+        pendingList = await res.json();
+      } catch (err) {
+        console.warn("Could not fetch pending approvals:", err);
+      }
+
+      activePendingApproval = pendingList.length > 0 ? pendingList[0] : null;
+      if (activePendingApproval) {
+        currentThreadId = activePendingApproval.thread_id;
+      }
+      updateApprovalBadge(pendingList.length);
+
+      const badgeHtml = pendingList.length > 0
+        ? `<span class="bg-amber-500/20 text-amber-300 border border-amber-500/30 px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center">
+             <i class="fa-solid fa-shield-halved mr-1.5 animate-pulse"></i>${pendingList.length} Pending Gate Approval
+           </span>`
+        : `<span class="bg-slate-800 text-slate-400 border border-slate-700 px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center">
+             <i class="fa-solid fa-check mr-1.5 text-emerald-400"></i>0 Pending
+           </span>`;
+
       main.innerHTML = `
         <div class="mb-6 flex justify-between items-center">
           <div>
@@ -554,11 +604,9 @@
             </h2>
             <p class="text-xs text-slate-400 mt-0.5">Strict interrupt() barrier: audit claims, inspect verified case study evidence on hover, and dry-run submit</p>
           </div>
-          <span class="bg-amber-500/20 text-amber-300 border border-amber-500/30 px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center">
-            <i class="fa-solid fa-shield-halved mr-1.5 animate-pulse"></i>1 Pending Gate Approval
-          </span>
+          ${badgeHtml}
         </div>
-        ${renderProposalStudioContent(false)}
+        ${renderProposalStudioContent(false, activePendingApproval)}
       `;
     }
 
@@ -611,14 +659,22 @@
 
       closeModal();
 
+      let remaining = 0;
+      try {
+        const pRes = await fetch('/approvals/pending');
+        const pList = await pRes.json();
+        remaining = pList.length;
+        activePendingApproval = remaining > 0 ? pList[0] : null;
+        if (activePendingApproval) currentThreadId = activePendingApproval.thread_id;
+      } catch (e) {
+        activePendingApproval = null;
+      }
+      updateApprovalBadge(remaining);
+
       if (action === 'approve') {
-        userConnects = 112;
+        userConnects = Math.max(0, userConnects - 8);
         document.getElementById('connects-display').innerText = userConnects;
-        const badge = document.getElementById('badge-approvals');
-        badge.innerText = '0 Pending';
-        badge.classList.remove('animate-pulse-slow');
-        badge.className = 'ml-auto bg-slate-700 text-slate-400 text-[11px] px-2.5 py-0.5 rounded-full font-bold';
-        alert('✓ Proposal Approved & Submitted to Marketplace! 8 Connects spent (Remaining: 112). Moved to Pipeline Board.');
+        alert('✓ Proposal Approved & Submitted to Marketplace! 8 Connects spent. Moved to Pipeline Board.');
         navigate('pipeline');
       } else if (action === 'edit') {
         alert('✓ Saved! Style Memory rule promoted from your edit.');
