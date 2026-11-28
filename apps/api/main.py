@@ -282,6 +282,7 @@ async def stream_agent_execution(job_id: str):
                 "thread_id": thread_id,
                 "proposal_draft": {
                     "job_id": job_id,
+                    "title": selected_job.get("title", f"Proposal for {job_id}"),
                     "cover_letter": f"I recently deployed a comparable {selected_job.get('required_skills', ['Python'])[0]} architecture achieving sub-second latency and zero regressions. For '{selected_job['title']}', I will deliver clean modular contracts with comprehensive test coverage.",
                     "screening_answers": ["Our past deployments handled high concurrency with strict schema validation."],
                     "bid_amount_usd": round(selected_job.get("budget", {}).get("max", 500) * 0.90, -1),

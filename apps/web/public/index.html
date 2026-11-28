@@ -582,7 +582,7 @@
         console.warn("Could not fetch pending approvals:", err);
       }
 
-      activePendingApproval = pendingList.length > 0 ? pendingList[0] : null;
+      activePendingApproval = pendingList.find(p => p.thread_id === currentThreadId) || (pendingList.length > 0 ? pendingList[pendingList.length - 1] : null);
       if (activePendingApproval) {
         currentThreadId = activePendingApproval.thread_id;
       }
@@ -723,52 +723,66 @@
       const timeline = document.getElementById('timeline-events');
       timeline.innerHTML = `
         <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-700 text-xs">
-          <span class="text-slate-300 font-semibold">Active Thread: <code class="text-blue-400 font-mono">thread-${jobId}-${Date.now().toString().slice(-4)}</code></span>
+          <span class="text-slate-300 font-semibold">Active Job: <code class="text-blue-400 font-mono" id="active-run-thread">${jobId}</code></span>
           <span class="text-emerald-400 bg-emerald-500/20 px-2.5 py-0.5 rounded-full font-medium flex items-center">
             <i class="fa-solid fa-circle text-[8px] mr-1.5 animate-pulse"></i>Live SSE Stream Connected
           </span>
         </div>
       `;
 
-      // Visual Node Sequence Simulation & SSE Listen
-      const nodes = [
-        {node: "scout", title: "Scout Node", msg: `Identified and queued job post '${jobId}' from marketplace feed`, color: "border-slate-500 text-slate-300"},
-        {node: "analyst", title: "Job Analyst Node", msg: "Extracted JobSpec: deliverables, required skills, timeline constraints, and hidden needs", color: "border-blue-500 text-blue-300"},
-        {node: "risk_assessor", title: "Risk Assessor Node", msg: "Scored client spend history and quarantined untrusted description with prompt guard", color: "border-amber-500 text-amber-300"},
-        {node: "fit_matcher", title: "Fit Matcher Node", msg: "Parallel Join: Mapped requirements to verified portfolio case studies (Score: 92%)", color: "border-emerald-500 text-emerald-300"},
-        {node: "decision", title: "Bid Decision Router", msg: "Parallel Sync Barrier: Verified risk score < 0.20 and fit > 0.70. Action: 'bid'", color: "border-purple-500 text-purple-300"},
-        {node: "pricing", title: "Pricing Strategist", msg: "Proposed value-based quote of $1,800 USD with 8 Connects allocation", color: "border-cyan-500 text-cyan-300"},
-        {node: "writer", title: "Proposal Writer", msg: "Drafted evidence-grounded cover letter citing Enterprise LLM case study", color: "border-indigo-500 text-indigo-300"},
-        {node: "verifier", title: "Claim Verifier", msg: "Decomposed draft into 2 atomic claims. Entailment check: 0 unsupported claims", color: "border-teal-500 text-teal-300"},
-        {node: "critic", title: "Critic Node", msg: "Audited length, grounding, and personalization. Status: Approved (Iteration 1/2)", color: "border-yellow-500 text-yellow-300"},
-        {node: "compliance", title: "Compliance Guard", msg: "Checked platform policy pack: No off-platform contact, no fabricated claims", color: "border-rose-500 text-rose-300"},
-        {node: "approval_gate", title: "Human Approval Gate", msg: "INTERRUPT: Proposal paused. Awaiting human-in-the-loop sign-off before submission", color: "border-red-500 text-red-300 animate-pulse"}
-      ];
+      const nodeStyles = {
+        scout: { title: "Scout Node", color: "border-slate-500 text-slate-300" },
+        analyst: { title: "Job Analyst Node", color: "border-blue-500 text-blue-300" },
+        risk_assessor: { title: "Risk Assessor Node", color: "border-amber-500 text-amber-300" },
+        fit_matcher: { title: "Fit Matcher Node", color: "border-emerald-500 text-emerald-300" },
+        decision: { title: "Bid Decision Router", color: "border-purple-500 text-purple-300" },
+        pricing: { title: "Pricing Strategist", color: "border-cyan-500 text-cyan-300" },
+        writer: { title: "Proposal Writer", color: "border-indigo-500 text-indigo-300" },
+        verifier: { title: "Claim Verifier", color: "border-teal-500 text-teal-300" },
+        critic: { title: "Critic Node", color: "border-yellow-500 text-yellow-300" },
+        compliance: { title: "Compliance Guard", color: "border-rose-500 text-rose-300" },
+        approval_gate: { title: "Human Approval Gate", color: "border-red-500 text-red-300 animate-pulse" }
+      };
 
-      let idx = 0;
-      const interval = setInterval(() => {
-        if (idx < nodes.length) {
-          const n = nodes[idx];
+      const es = new EventSource(`/stream/run/${encodeURIComponent(jobId)}`);
+      es.onmessage = (event) => {
+        const payload = JSON.parse(event.data);
+        if (payload.event === 'start' && payload.thread_id) {
+          currentThreadId = payload.thread_id;
+          const el = document.getElementById('active-run-thread');
+          if (el) el.innerText = payload.thread_id;
+        } else if (payload.event === 'node_update') {
+          const st = nodeStyles[payload.node] || { title: payload.node, color: "border-slate-500 text-slate-300" };
+          const msg = (payload.data && payload.data.msg) ? payload.data.msg : 'Completed';
           const div = document.createElement('div');
-          div.className = `bg-slate-900 border-l-4 ${n.color} p-3.5 rounded-xl shadow-sm text-xs flex justify-between items-center transition-all duration-300 animate-fade-in`;
+          div.className = `bg-slate-900 border-l-4 ${st.color} p-3.5 rounded-xl shadow-sm text-xs flex justify-between items-center transition-all duration-300 animate-fade-in`;
           div.innerHTML = `
             <div>
               <div class="font-bold uppercase tracking-wider text-[11px] mb-0.5 flex items-center">
-                <i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i>${n.title}
+                <i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i>${st.title}
               </div>
-              <div class="text-slate-200">${n.msg}</div>
+              <div class="text-slate-200">${msg}</div>
             </div>
             <span class="text-[10px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded font-mono">OK</span>
           `;
           timeline.appendChild(div);
-          idx++;
-        } else {
-          clearInterval(interval);
+        } else if (payload.event === 'completed') {
+          es.close();
+          const div = document.createElement('div');
+          div.className = 'bg-amber-900/30 border border-amber-500/40 p-3.5 rounded-xl text-xs text-amber-200 font-semibold';
+          div.innerHTML = `<i class="fa-solid fa-forward mr-1.5"></i>Job Auto-Skipped: ${payload.reason || 'Low fit or elevated risk.'}`;
+          timeline.appendChild(div);
+        } else if (payload.event === 'waiting_approval') {
+          es.close();
+          if (payload.thread_id) currentThreadId = payload.thread_id;
           setTimeout(() => {
             navigate('studio');
-          }, 800);
+          }, 700);
         }
-      }, 400);
+      };
+      es.onerror = () => {
+        es.close();
+      };
     }
 
     // --- 5. PIPELINE KANBAN VIEW ---
