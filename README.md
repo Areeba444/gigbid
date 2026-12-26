@@ -31,11 +31,14 @@ Start with "Python developer for a document chatbot", which hides an instruction
 
 | Test | Result |
 | :--- | :--- |
+| Disguised AI attacks blocked | 19 of 20 (95% interval 76% to 99%). Fixed rules alone: 0 of 20 |
+| Scams blocked | 7 of 8 (53% to 98%) |
+| Suspicious-looking clean posts wrongly blocked | 1 of 16 (1% to 28%) |
 | Finding useful past projects | Recall@5 of 0.77, up from 0.67 with keywords only (40 test jobs, compared with Gemini's picks) |
 
 Every number comes from a script in `evals/runners` and is stored in `evals/results`.
 
-**Read these with care.** No person labelled the data. The reference is another model's opinion or errors planted on purpose, and the test sets are small.
+**Read these with care.** No person labelled the data. The reference is another model's opinion or errors planted on purpose, and the test sets are small. An AI assistant wrote the attacks, so new kinds may do better.
 
 **Not measured yet:** bid decisions, proposal quality, and whether this graph beats a single prompt.
 
