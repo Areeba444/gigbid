@@ -3,6 +3,7 @@
 Only the GigSim simulator is supported. A live marketplace would be another class with
 these same methods.
 """
+import asyncio
 import os
 from typing import Any, Dict, List, Optional, Protocol
 from urllib.parse import quote
@@ -13,9 +14,10 @@ import requests
 class MarketplacePort(Protocol):
     def search_jobs(self, query: Optional[str] = None, limit: int = 20, min_budget: Optional[float] = None) -> List[Dict[str, Any]]: ...
     def get_job(self, job_id: str) -> Dict[str, Any]: ...
+    def add_job(self, job: Dict[str, Any]) -> None: ...
     def get_client_history(self, client_id: str) -> Dict[str, Any]: ...
     def get_connects_balance(self, user_id: str = "default") -> Dict[str, Any]: ...
-    def submit_proposal(self, job_id: str, bid_amount_usd: float, cover_letter: str, screening_answers: List[str], idempotency_key: str, user_id: str = "default", dry_run: bool = False) -> Dict[str, Any]: ...
+    def submit_proposal(self, job_id: str, bid_amount_usd: float, cover_letter: str, screening_answers: List[str], idempotency_key: str, user_id: str = "default", approval_signature: str = "") -> Dict[str, Any]: ...
     def send_message(self, job_id: str, content: str, user_id: str = "default") -> Dict[str, Any]: ...
 
 
@@ -45,13 +47,16 @@ class GigSimHttpAdapter:
     def get_job(self, job_id: str) -> Dict[str, Any]:
         return self._request("GET", f"/jobs/{quote(job_id, safe='')}")
 
+    def add_job(self, job: Dict[str, Any]) -> None:
+        self._request("POST", "/jobs", json=job)
+
     def get_client_history(self, client_id: str) -> Dict[str, Any]:
         return self._request("GET", f"/clients/{quote(client_id, safe='')}")
 
     def get_connects_balance(self, user_id: str = "default") -> Dict[str, Any]:
         return self._request("GET", "/connects", params={"user_id": user_id})
 
-    def submit_proposal(self, **proposal: Any) -> Dict[str, Any]:
+    def submit_proposal(self, approval_signature: str = "", **proposal: Any) -> Dict[str, Any]:
         return self._request("POST", "/proposals", json=proposal)
 
     def send_message(self, job_id: str, content: str, user_id: str = "default") -> Dict[str, Any]:
@@ -77,13 +82,16 @@ class GigSimLocalAdapter:
     def get_job(self, job_id: str) -> Dict[str, Any]:
         return self._call("get_job", job_id)
 
+    def add_job(self, job: Dict[str, Any]) -> None:
+        self._call("add_job", job)
+
     def get_client_history(self, client_id: str) -> Dict[str, Any]:
         return self._call("get_client", client_id)
 
     def get_connects_balance(self, user_id: str = "default") -> Dict[str, Any]:
         return self._call("get_connects", user_id)
 
-    def submit_proposal(self, **proposal: Any) -> Dict[str, Any]:
+    def submit_proposal(self, approval_signature: str = "", **proposal: Any) -> Dict[str, Any]:
         from gigsim.server import ProposalSubmission
 
         return self._call("submit_proposal", ProposalSubmission(**proposal))
@@ -94,7 +102,53 @@ class GigSimLocalAdapter:
         return self._call("send_message", MessageSend(job_id=job_id, content=content, user_id=user_id))
 
 
+class McpAdapter:
+    """Reaches the marketplace through its MCP server instead of plain HTTP."""
+
+    def __init__(self, server: Any):
+        self.server = server  # a URL, or a server object in tests
+
+    def _call(self, tool: str, **arguments: Any) -> Any:
+        async def call() -> Any:
+            from mcp import Client
+
+            async with Client(self.server) as client:
+                return await client.call_tool(tool, arguments)
+
+        try:
+            result = asyncio.run(call())  # graph nodes run in worker threads with no event loop
+        except Exception as error:
+            raise MarketplaceError("The marketplace MCP server is unreachable") from error
+        if result.is_error:
+            raise MarketplaceError(" ".join(getattr(part, "text", "") for part in result.content))
+        return result.structured_content
+
+    def search_jobs(self, query: Optional[str] = None, limit: int = 20, min_budget: Optional[float] = None) -> List[Dict[str, Any]]:
+        return self._call("search_jobs", query=query, limit=limit, min_budget=min_budget)["result"]
+
+    def get_job(self, job_id: str) -> Dict[str, Any]:
+        return self._call("get_job", job_id=job_id)
+
+    def add_job(self, job: Dict[str, Any]) -> None:
+        raise MarketplaceError("Posting jobs is not available over MCP")
+
+    def get_client_history(self, client_id: str) -> Dict[str, Any]:
+        return self._call("get_client_history", client_id=client_id)
+
+    def get_connects_balance(self, user_id: str = "default") -> Dict[str, Any]:
+        return self._call("get_connects_balance", user_id=user_id)
+
+    def submit_proposal(self, **proposal: Any) -> Dict[str, Any]:
+        return self._call("submit_proposal", **proposal)
+
+    def send_message(self, job_id: str, content: str, user_id: str = "default") -> Dict[str, Any]:
+        raise MarketplaceError("Messaging is not available over MCP")
+
+
 def get_marketplace_port() -> MarketplacePort:
-    """Use the GigSim service at GIGSIM_API_URL, or the in-process simulator if unset."""
-    base_url = os.getenv("GIGSIM_API_URL")
-    return GigSimHttpAdapter(base_url) if base_url else GigSimLocalAdapter()
+    """Pick the MCP server, the GigSim service, or the in-process simulator, in that order."""
+    if mcp_url := os.getenv("MARKETPLACE_MCP_URL"):
+        return McpAdapter(mcp_url)
+    if base_url := os.getenv("GIGSIM_API_URL"):
+        return GigSimHttpAdapter(base_url)
+    return GigSimLocalAdapter()

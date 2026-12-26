@@ -1,9 +1,8 @@
-import hashlib
-import json
 from typing import Any
 
 from langgraph.types import interrupt
 
+from agent.approvals import proposal_fingerprint, sign_approval
 from agent.handoffs import HumanDecision
 from agent.marketplace_port import get_marketplace_port
 from agent.nodes.common import traced
@@ -11,15 +10,13 @@ from agent.state import BidGraphState
 
 
 def fingerprint(state: BidGraphState) -> str:
-    """Hash exactly what would be sent, so approval covers one version and no other."""
     draft = state["proposal_draft"]
-    content = {
-        "job_id": state["job_id"],
-        "cover_letter": draft["cover_letter"],
-        "screening_answers": draft["screening_answers"],
-        "bid_amount_usd": state["price_quote"]["bid_amount_usd"],
-    }
-    return hashlib.sha256(json.dumps(content, sort_keys=True).encode()).hexdigest()
+    return proposal_fingerprint(
+        state["job_id"],
+        draft["cover_letter"],
+        draft["screening_answers"],
+        state["price_quote"]["bid_amount_usd"],
+    )
 
 
 def review_payload(state: BidGraphState) -> dict[str, Any]:
@@ -67,7 +64,7 @@ def submission_node(state: BidGraphState) -> dict[str, Any]:
     approved = state.get("approved_fingerprint")
     if state.get("approval_status") != "approved" or approved != fingerprint(state):
         raise PermissionError("Refusing to submit: this exact proposal was not approved.")
-    draft = state["proposal_draft"]
+    draft, user_id = state["proposal_draft"], state.get("user_id", "default")
     try:
         result = get_marketplace_port().submit_proposal(
             job_id=state["job_id"],
@@ -75,7 +72,9 @@ def submission_node(state: BidGraphState) -> dict[str, Any]:
             cover_letter=draft["cover_letter"],
             screening_answers=draft["screening_answers"],
             # The same approval always produces the same key, so a retry cannot pay twice.
-            idempotency_key=f"submit-{approved[:32]}",
+            idempotency_key=f"submit-{user_id}-{approved[:32]}",
+            user_id=user_id,
+            approval_signature=sign_approval(approved),
         )
     except Exception as error:  # report the failure to the reviewer instead of losing the run
         return {

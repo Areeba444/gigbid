@@ -27,6 +27,8 @@ llm:
     qwen/qwen3.8-27b: [0.80, 4.00]
 
 limits:
+  runs_per_session_per_day: 5
+  runs_per_day: 25  # keeps a public demo inside Groq's free daily quota
   max_revisions: 2
   cover_letter_words: [90, 260]
 

@@ -115,6 +115,7 @@ def test_marketplace_failure_is_reported(llm, marketplace):
 
 
 def test_unsupported_claim_is_revised_then_shown_to_the_reviewer(llm):
+    llm.replies["ProposalText"]["cover_letter"] += " I spent 10 years at NASA."
     llm.replies["ClaimReport"] = {
         "claims": [
             {"claim": "10 years at NASA", "supported": True, "evidence_id": "made-up", "reason": "x"}

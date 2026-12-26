@@ -8,6 +8,8 @@ class BidGraphState(TypedDict, total=False):
     job_id: str
     job_raw: dict[str, Any]
     persona_id: str
+    user_id: str
+    style_rules: list[str]
 
     job_spec: dict[str, Any]
     risk_report: dict[str, Any]

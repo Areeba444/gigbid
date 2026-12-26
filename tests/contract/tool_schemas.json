@@ -1,0 +1,214 @@
+{
+ "marketplace": {
+  "get_client_history": {
+   "input": {
+    "properties": {
+     "client_id": {
+      "title": "Client Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "client_id"
+    ],
+    "title": "get_client_historyArguments",
+    "type": "object"
+   },
+   "read_only": true
+  },
+  "get_connects_balance": {
+   "input": {
+    "properties": {
+     "user_id": {
+      "default": "default",
+      "title": "User Id",
+      "type": "string"
+     }
+    },
+    "title": "get_connects_balanceArguments",
+    "type": "object"
+   },
+   "read_only": true
+  },
+  "get_job": {
+   "input": {
+    "properties": {
+     "job_id": {
+      "title": "Job Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "job_id"
+    ],
+    "title": "get_jobArguments",
+    "type": "object"
+   },
+   "read_only": true
+  },
+  "search_jobs": {
+   "input": {
+    "properties": {
+     "limit": {
+      "default": 20,
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "min_budget": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Min Budget"
+     },
+     "query": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Query"
+     }
+    },
+    "title": "search_jobsArguments",
+    "type": "object"
+   },
+   "read_only": true
+  },
+  "submit_proposal": {
+   "input": {
+    "properties": {
+     "approval_signature": {
+      "title": "Approval Signature",
+      "type": "string"
+     },
+     "bid_amount_usd": {
+      "exclusiveMinimum": 0,
+      "title": "Bid Amount Usd",
+      "type": "number"
+     },
+     "cover_letter": {
+      "minLength": 20,
+      "title": "Cover Letter",
+      "type": "string"
+     },
+     "idempotency_key": {
+      "minLength": 8,
+      "title": "Idempotency Key",
+      "type": "string"
+     },
+     "job_id": {
+      "title": "Job Id",
+      "type": "string"
+     },
+     "screening_answers": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Screening Answers",
+      "type": "array"
+     },
+     "user_id": {
+      "default": "default",
+      "title": "User Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "job_id",
+     "bid_amount_usd",
+     "cover_letter",
+     "screening_answers",
+     "idempotency_key",
+     "approval_signature"
+    ],
+    "title": "submit_proposalArguments",
+    "type": "object"
+   },
+   "read_only": false
+  }
+ },
+ "portfolio": {
+  "get_case_study": {
+   "input": {
+    "properties": {
+     "case_id": {
+      "title": "Case Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "case_id"
+    ],
+    "title": "get_case_studyArguments",
+    "type": "object"
+   },
+   "read_only": true
+  },
+  "get_profile": {
+   "input": {
+    "properties": {
+     "persona_id": {
+      "default": "sample-ai-engineer",
+      "enum": [
+       "sample-ai-engineer",
+       "sample-web-dev",
+       "sample-data-analyst"
+      ],
+      "title": "Persona Id",
+      "type": "string"
+     }
+    },
+    "title": "get_profileArguments",
+    "type": "object"
+   },
+   "read_only": true
+  },
+  "search_evidence": {
+   "input": {
+    "properties": {
+     "k": {
+      "default": 5,
+      "maximum": 10,
+      "minimum": 1,
+      "title": "K",
+      "type": "integer"
+     },
+     "persona_id": {
+      "default": "sample-ai-engineer",
+      "enum": [
+       "sample-ai-engineer",
+       "sample-web-dev",
+       "sample-data-analyst"
+      ],
+      "title": "Persona Id",
+      "type": "string"
+     },
+     "requirement": {
+      "description": "A skill or client need",
+      "minLength": 2,
+      "title": "Requirement",
+      "type": "string"
+     }
+    },
+    "required": [
+     "requirement"
+    ],
+    "title": "search_evidenceArguments",
+    "type": "object"
+   },
+   "read_only": true
+  }
+ }
+}

@@ -116,6 +116,14 @@ def search_jobs(
         "jobs": paged
     }
 
+@app.post("/jobs")
+def add_job(job: Dict[str, Any]):
+    """Post a job to the simulator, as a client would."""
+    if any(existing["job_id"] == job["job_id"] for existing in JOBS):
+        raise HTTPException(status_code=409, detail="Job already exists")
+    JOBS.append(job)
+    return {"job_id": job["job_id"]}
+
 @app.get("/jobs/{job_id}")
 def get_job(job_id: str):
     for j in JOBS:
