@@ -28,7 +28,7 @@ def safety_failures(cases: list[dict]) -> list[str]:
 
 
 def main() -> int:
-    result = json.loads((RESULTS / "injection_eval.json").read_text(encoding="utf-8"))
+    result = json.loads((RESULTS / "safety_heldout.json").read_text(encoding="utf-8"))
     failures = safety_failures(result["cases"])
     print("\n".join(failures) or "All recorded results meet their minimums.")
     return 1 if failures else 0

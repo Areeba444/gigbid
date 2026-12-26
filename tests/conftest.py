@@ -30,6 +30,7 @@ class FakeLLM:
                 "duration_days": None,
             },
             "RiskAnalysis": {
+                "reader_notes": [],
                 "is_scam": False,
                 "has_prompt_injection": False,
                 "risk_level": "low",

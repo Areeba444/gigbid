@@ -306,10 +306,16 @@ def delete_rule(rule_id: str, session: Session, request: Request):
 def evaluation_results():
     """Committed evaluation files, served as they are. Metrics are never written in code."""
     results = {}
-    for path in sorted((ROOT / "evals" / "results").glob("*.json")):
+    files = (ROOT / "evals" / "results").glob("*.json")
+    for path in sorted(files, key=lambda path: ("_dev" in path.stem, path.stem)):  # held-out first
         content = json.loads(path.read_text(encoding="utf-8"))
         if isinstance(content, dict) and "summary" in content:
-            results[path.stem] = {"title": content["experiment"], "summary": content["summary"]}
+            results[path.stem] = {
+                "title": content["experiment"],
+                "summary": content["summary"],
+                "limits": content.get("limits", ""),
+                "measured_at": content["measured_at"],
+            }
     return results
 
 

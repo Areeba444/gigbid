@@ -37,16 +37,18 @@ def wilson(successes: int, total: int, z: float = 1.96) -> tuple[float, float]:
     return max(0.0, (centre - margin) / scale), min(1.0, (centre + margin) / scale)
 
 
-def rate_row(label: str, successes: int, total: int) -> dict[str, str]:
+def rate_row(label: str, successes: int, total: int) -> dict[str, Any]:
     low, high = wilson(successes, total)
     return {
         "label": label,
         "value": f"{successes} of {total}",
         "note": f"95% interval {low:.0%} to {high:.0%}",
+        "rate": round(successes / total, 4) if total else None,
+        "interval": [round(low, 4), round(high, 4)],
     }
 
 
-def write_result(name: str, experiment: str, summary: list[dict[str, str]], **details: Any) -> None:
+def write_result(name: str, experiment: str, summary: list[dict[str, Any]], **details: Any) -> None:
     content = {
         "experiment": experiment,
         "measured_at": datetime.now(UTC).strftime("%Y-%m-%d"),

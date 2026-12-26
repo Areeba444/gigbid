@@ -14,7 +14,7 @@ llm:
   # Nodes are spread over models because Groq's free tier limits requests per model per day.
   nodes:
     analyst: {provider: groq, model: openai/gpt-oss-20b}
-    risk_assessor: {provider: groq, model: openai/gpt-oss-20b}
+    risk_assessor: {provider: groq, model: openai/gpt-oss-120b}
     fit_matcher: {provider: groq, model: openai/gpt-oss-20b}
     writer: {provider: groq, model: qwen/qwen3.8-27b}
     verifier: {provider: groq, model: openai/gpt-oss-120b}

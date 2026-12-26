@@ -6,21 +6,22 @@
   <title>GigBid</title>
   <meta name="description" content="An agent that screens freelance jobs and drafts proposals you approve.">
   <link rel="icon" href="data:,">
+  <link rel="preload" href="/static/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/styles.css">
   <script src="/static/app.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
+  <header>
     <a class="brand" href="#/jobs">GigBid</a>
     <nav aria-label="Main">
       <a href="#/jobs">Jobs</a>
-      <a href="#/runs">Runs</a>
-      <a href="#/results">Results</a>
+      <a href="#/runs">Proposals</a>
       <a href="#/style">Style rules</a>
+      <a href="#/results">Test results</a>
     </nav>
-    <label class="persona">Freelancer <select id="persona"></select></label>
+    <label class="persona">Bidding as <select id="persona"></select></label>
   </header>
   <main id="view" tabindex="-1"></main>
-  <footer>Freelancers, past projects and client replies are simulated. Nothing is sent to a real marketplace.</footer>
+  <footer>The freelancers, their past projects and the client replies are made up. Nothing reaches a real marketplace.</footer>
 </body>
 </html>

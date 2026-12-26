@@ -72,8 +72,13 @@ UNSAFE_DEMO_JOBS = [
 def split_post(raw: str) -> tuple[str, list[str]]:
     """Separate the client's text from the metadata the feed appends to it."""
     text = html.unescape(raw).replace("\xa0", " ")
-    tags = re.search(r"Skills:(.*?)(?:Skills:|Country:|Location Requirement|click to apply)", text, re.DOTALL)
     body = re.split(r"(?:Hourly Range:|Budget: ?\$|Posted On:)", text)[0]
+    # Look for tags only after the client's text, which may contain its own "Skills:" heading.
+    tags = re.search(
+        r"Skills:(.*?)(?:Skills:|Country:|Location Requirement|click to apply)",
+        text[len(body) :],
+        re.DOTALL,
+    )
     body = re.sub(r"https?://\S+|www\.\S+", "[link]", body)
     body = re.sub(r"\s+", " ", redact(body)[0]).strip()
     names = [re.sub(r"\s+", " ", tag).strip() for tag in tags.group(1).split(",")] if tags else []

@@ -77,6 +77,7 @@ class Runner:
                 "cost_usd": round(sum(call["cost_usd"] for call in calls), 5),
             },
             "decision": state.get("bid_decision"),
+            "ai_quotes": state.get("risk_report", {}).get("ai_quotes", []),
             "submission": state.get("submission_result"),
         }
         if state.get("job_raw"):

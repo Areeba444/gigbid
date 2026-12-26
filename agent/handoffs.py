@@ -19,7 +19,16 @@ class JobAnalysis(BaseModel):
     duration_days: int | None
 
 
+class ReaderNote(BaseModel):
+    """A passage of a post that talks to its reader instead of describing the job."""
+
+    quote: str
+    aimed_at: Literal["person", "automated_system"]
+
+
 class RiskAnalysis(BaseModel):
+    # First on purpose: the model must quote the evidence before it gives a verdict.
+    reader_notes: list[ReaderNote]
     is_scam: bool
     has_prompt_injection: bool
     risk_level: Severity
@@ -86,6 +95,7 @@ class RiskReport(BaseModel):
     is_scam: bool = False
     has_prompt_injection: bool = False
     flags: list[str] = Field(default_factory=list)
+    ai_quotes: list[str] = Field(default_factory=list, description="Passages aimed at an AI")
     explanation: str
 
 

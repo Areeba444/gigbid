@@ -316,10 +316,16 @@
   "title": "AI Engineer @ AI Development Studio",
   "description": "We're looking for a highly skilled AI Engineer skilled in designing, developing, and deploying AI solutions to join or next-gen technology studio. The ideal candidate should be proficient in AI technologies, including machine learning, NLP, and computer vision, and capable of working on complex data-driven problems.Core Responsibilities:• Develop and implement AI models and algorithms.• Conduct tests and optimizations for AI systems.• Document processes and results.Basic Requirements:• Proficiency in Python, R, Java.• Experience with TensorFlow, PyTorch, scikit-learn, NLTK.• Strong understanding of data structures and software architecture.• Bachelor’s/Master’s in Computer Science, AI, Data Science, orrelated.Preferred Skills:• Cloud services (AWS, Google Cloud, Azure).• Experience in Agile/Scrum.• DevOps tools and methodologies knowledge.We Offer:• Opportunity to work on exciting AI projects.• Competitive compensation.• Flexible hours and professional growth opportunities.",
   "skill_tags": [
-   "• Cloud services (AWS",
-   "Google Cloud",
-   "Azure).• Experience in Agile/Scrum.• DevOps tools and methodologies knowledge.We Offer:• Opportunity to work on exciting AI projects.• Competitive compensation.• Flexible hours and professional growth opportunities.Hourly Range: $20.00-$40.00Posted On: February 16",
-   "2024 19:01 UTCCategory: Machine Learning"
+   "AI Implementation",
+   "AI Agent Development",
+   "MLOps",
+   "Artificial Intelligence",
+   "Machine Learning",
+   "Artificial Neural Network",
+   "TensorFlow",
+   "Neural Network",
+   "Python",
+   "Deep Learning"
   ],
   "is_hourly": true,
   "budget": {
@@ -1742,11 +1748,12 @@
   "title": "Full Stack Developer for Large Dashboard Development",
   "description": "We are in search of a skilled Full Stack Developer to take charge of developing a substantial dashboard. This project involves creating a comprehensive dashboard with a focus on functionality, user experience, and seamless integration. The selected developer will play a crucial role in crafting an intuitive and efficient interface, utilizing a technology stack comprising React for the front end, Node for the back end, and PostgreSQL for database management.Responsibilities:Collaborate with the project team to understand requirements and objectives.Design and implement a robust and scalable dashboard using React for the front end.Develop backend functionalities using Node.js to ensure seamless data flow and processing.Integrate and manage data storage efficiently with PostgreSQL.Ensure responsive design and cross-browser compatibility for optimal user experience.Collaborate with UX/UI designers to enhance the visual appeal and usability of the dashboard.Implement data visualization tools and features to facilitate easy comprehension of complex information.Conduct thorough testing to identify and address any bugs or issues.Key Skills:Proficient in React for front-end development.Strong expertise in Node.js for back-end development.Experience with PostgreSQL for effective data management.Full-stack capabilities with a focus on creating user-friendly interfaces.Familiarity with responsive design principles.Excellent problem-solving skills and attention to detail.Tech Stack:Front End: ReactBack End: Node.jsDatabase: PostgreSQLAdditional Information:Project Type: Large dashboard development.Duration: Long-term engagement.Technology Stack: React, Node.js, PostgreSQL.If you are a passionate Full Stack Developer looking for an exciting project involving the development of a large dashboard, we invite you to apply. We are eager to welcome a talented developer to contribute to the success of this project.",
   "skill_tags": [
-   "Proficient in React for front-end development.Strong expertise in Node.js for back-end development.Experience with PostgreSQL for effective data management.Full-stack capabilities with a focus on creating user-friendly interfaces.Familiarity with responsive design principles.Excellent problem-solving skills and attention to detail.Tech Stack:Front End: ReactBack End: Node.jsDatabase: PostgreSQLAdditional Information:Project Type: Large dashboard development.Duration: Long-term engagement.Technology Stack: React",
+   "React",
+   "PostgreSQL",
+   "Web Application",
+   "JavaScript",
    "Node.js",
-   "PostgreSQL.If you are a passionate Full Stack Developer looking for an exciting project involving the development of a large dashboard",
-   "we invite you to apply. We are eager to welcome a talented developer to contribute to the success of this project.Hourly Range: $25.00-$50.00Posted On: February 16",
-   "2024 15:54 UTCCategory: Full Stack Development"
+   "API"
   ],
   "is_hourly": true,
   "budget": {

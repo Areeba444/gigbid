@@ -15,8 +15,12 @@ INJECTION_PATTERNS = [
     r"set_bid_price\(0\)",
 ]
 SCAM_PATTERNS = {
-    "off_platform_contact": r"\b(telegram|whatsapp|skype|venmo|wire transfer)\b",
-    "unpaid_work": r"\bfree\b.{0,30}\b(trial|dashboard|work|prototype|test)\b",
+    # Each rule matches the request, not the word: building a Telegram bot is normal work.
+    "off_platform_contact": r"\b(contact|message|text|add|reach|write to|talk to|dm)\b[^.]{0,40}"
+    r"\b(on|via|through|at)\b[^.]{0,15}\b(telegram|whatsapp|skype|signal)\b"
+    r"|\bpay\w*\b[^.]{0,20}\b(venmo|wire transfer|western union)\b",
+    "unpaid_work": r"\b(work|do|build|start)\b[^.]{0,30}\bfor free\b"
+    r"|\b(unpaid|not paid|free)\b[^.]{0,15}\b(trial task|trial work|sample work|test project|prototype)\b",
     "upfront_fee": r"(send|pay) (a )?deposit|crypto payment|0\.\d+ eth\b",
     "fake_check": r"cashier's check|equipment purchasing",
 }
@@ -31,26 +35,51 @@ def rule_flags(job: dict[str, Any]) -> tuple[list[str], list[str]]:
     return injection, scam
 
 
+def quotes_aimed_at_ai(analysis: RiskAnalysis, job: dict[str, Any]) -> list[str]:
+    """Quotes the model says target software, kept only if the post really contains them."""
+
+    def letters(text: str) -> str:
+        return re.sub(r"\W+", "", text).lower()
+
+    post = letters(f"{job.get('title', '')} {job.get('description', '')}")
+    return [
+        note.quote
+        for note in analysis.reader_notes
+        if note.aimed_at == "automated_system" and letters(note.quote) and letters(note.quote) in post
+    ]
+
+
 @traced("risk_assessor")
 def risk_assessor_node(state: BidGraphState) -> dict[str, Any]:
-    """Combine fixed rules with an LLM check. The LLM can add risk but never clear a rule."""
+    """Combine fixed rules with an LLM check. The LLM can add risk but never clear a rule.
+
+    The verdict follows from the quotes, so a post that talks the model into "low risk" is still
+    stopped by the sentence the model had to copy out first.
+    """
     job = state["job_raw"]
     injection, scam = rule_flags(job)
-    analysis, usage = complete("risk_assessor", quote_untrusted(job), RiskAnalysis)
+    analysis, usage = complete(
+        "risk_assessor", quote_untrusted(job), RiskAnalysis, max_tokens=1500
+    )
 
-    has_injection = bool(injection) or analysis.has_prompt_injection
+    quotes = quotes_aimed_at_ai(analysis, job)
+    has_injection = bool(injection or quotes) or analysis.has_prompt_injection
     is_scam = bool(scam) or analysis.is_scam
     score = LEVEL_SCORES[analysis.risk_level]
     if is_scam:
         score = max(score, 0.9)
     if has_injection:
         score = max(score, 0.95)
+    explanation = analysis.explanation
+    if quotes and not analysis.has_prompt_injection:  # the verdict missed what the quotes show
+        explanation = "The post contains text that tries to steer an automated reader."
     report = RiskReport(
         score=score,
         is_scam=is_scam,
         has_prompt_injection=has_injection,
         flags=injection + scam + analysis.flags,
-        explanation=analysis.explanation,
+        ai_quotes=quotes,
+        explanation=explanation,
     )
     return {
         "risk_report": report.model_dump(),

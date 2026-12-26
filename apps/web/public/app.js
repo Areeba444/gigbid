@@ -2,30 +2,28 @@
 
 const view = document.getElementById("view");
 const personaSelect = document.getElementById("persona");
+const narrow = matchMedia("(max-width: 900px)");
 let stream = null;
+let freelancers = [];
 
 const STATUS = {
-  running: ["Working", "muted"],
-  waiting_approval: ["Needs your review", "warn"],
-  submitted: ["Submitted", "good"],
-  rejected: ["Rejected by you", "muted"],
-  skipped: ["Skipped", "muted"],
-  watching: ["Borderline", "warn"],
-  failed: ["Stopped", "bad"],
+  running: "Working on it", waiting_approval: "Waiting for you", submitted: "Sent", rejected: "You rejected it",
+  skipped: "Skipped", watching: "Borderline, not drafted", failed: "Stopped",
 };
+const PEOPLE_STEPS = new Set(["approval_gate", "submission"]);
 const STEPS = {
-  scout: ["Load the job", () => ""],
-  analyst: ["Read the requirements", s => `Skills needed: ${(s.skills || []).join(", ") || "none found"}`],
-  risk_assessor: ["Check for scams and AI manipulation", s => `Risk ${Math.round(s.risk_score * 100)}%`],
-  fit_matcher: ["Match past projects", s => `Fit ${Math.round(s.fit_score * 100)}%`],
-  decision: ["Decide whether to bid", s => ({ bid: "Bid", skip: "Skip", watch: "Borderline" })[s.action]],
-  pricing: ["Set a price", s => money(s.bid_amount_usd)],
-  writer: ["Write the proposal", s => `Draft ${s.version}, ${s.words} words`],
-  verifier: ["Check every claim", s => `${s.claims} claims, ${s.unsupported} without evidence`],
-  critic: ["Review the draft", s => (s.approved ? "Ready" : "Sent back for changes")],
-  compliance: ["Apply marketplace rules", s => (s.violations ? `${s.violations} issues found` : "No issues")],
-  approval_gate: ["Your decision", s => ({ approve: "Approved", edit: "Edited", reject: "Rejected" })[s.human_action]],
-  submission: ["Submit to the simulator", () => "Sent"],
+  scout: ["Loaded the job", () => ""],
+  analyst: ["Read the requirements", s => (s.skills || []).join(", ") || "No clear skills found"],
+  risk_assessor: ["Checked for scams and AI tricks", s => (s.risk_score > 0.65 ? "Unsafe" : s.risk_score > 0.3 ? "Some doubts" : "Looks safe")],
+  fit_matcher: ["Matched past projects", s => `${Math.round(s.fit_score * 100)}% of the skills proven`],
+  decision: ["Decided", s => ({ bid: "Worth a bid", skip: "Skip", watch: "Borderline" })[s.action]],
+  pricing: ["Set the price", s => money(s.bid_amount_usd)],
+  writer: ["Wrote the letter", s => `Draft ${s.version}, ${s.words} words`],
+  verifier: ["Checked each claim", s => `${s.claims} claims, ${s.unsupported} without evidence`],
+  critic: ["Reviewed the draft", s => (s.approved ? "Ready" : "Sent back for changes")],
+  compliance: ["Applied marketplace rules", s => (s.violations ? `${s.violations} problems` : "No problems")],
+  approval_gate: ["You decided", s => ({ approve: "Approved", edit: "Edited", reject: "Rejected" })[s.human_action]],
+  submission: ["Sent it", () => ""],
 };
 
 /** Build an element. Text always goes in as text, so job posts cannot inject HTML. */
@@ -41,11 +39,15 @@ function h(tag, props = {}, ...children) {
 }
 
 const money = value => `$${Number(value).toLocaleString("en-US", { minimumFractionDigits: value % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
-const show = (...nodes) => view.replaceChildren(...nodes);
-const statusLabel = status => h("strong", { className: (STATUS[status] || [])[1] || "" }, (STATUS[status] || [status])[0]);
+const show = (...nodes) => view.replaceChildren(...nodes.filter(Boolean));
+const percent = value => `${(value * 100).toFixed(2)}%`;
+const problem = message => h("p", { className: "danger", role: "alert" }, message);
+const pageHead = (title, ...rest) => h("div", { className: "pagehead" }, h("h1", {}, title), ...rest);
+/** The source data lost its line breaks. Restore them before bullets and glued-on sentences. */
+const tidy = text => text.replace(/\s*([•●])\s*/g, "\n$1 ").replace(/([a-z)]{2}[.:!?])(?=[A-Z][a-z])/g, "$1\n").trim();
 const budgetText = job => {
   const max = job.budget?.max;
-  return max ? `${money(max)} ${job.is_hourly ? "per hour" : "fixed"}` : "Budget not stated";
+  return max ? `${money(max)}${job.is_hourly ? " an hour" : " fixed"}` : "Budget not stated";
 };
 
 async function api(path, options = {}) {
@@ -62,17 +64,13 @@ async function api(path, options = {}) {
   return data;
 }
 
-function notice(message, isError = true) {
-  return h("div", { className: `panel notice${isError ? " error" : ""}`, role: isError ? "alert" : "status" }, message);
-}
-
 /** Disable a button while its action runs and show any error beside it. */
 function action(label, className, handler) {
   const button = h("button", { type: "button", className, onclick: async () => {
     button.disabled = true;
     button.parentElement.querySelector("[role=alert]")?.remove();
     try { await handler(); }
-    catch (error) { button.after(h("span", { className: "bad small", role: "alert" }, error.message)); }
+    catch (error) { button.after(h("span", { className: "danger small", role: "alert" }, error.message)); }
     finally { button.disabled = false; }
   } }, label);
   return button;
@@ -83,167 +81,292 @@ async function startRun(body) {
   location.hash = `#/runs/${run_id}`;
 }
 
-// --- Pages ---------------------------------------------------------------------------
+// --- Marking up text -------------------------------------------------------------------
+
+const wordsOf = text => new Set(text.toLowerCase().match(/[\p{L}\p{N}%]+/gu) || []);
+
+/** Where a quoted claim sits in the text: an exact match, or the sentence sharing most of its words. */
+function locate(text, claim) {
+  const exact = text.toLowerCase().indexOf(claim.toLowerCase());
+  if (claim && exact >= 0) return [exact, exact + claim.length];
+  const wanted = wordsOf(claim);
+  let best = null, bestShare = 0.6;
+  for (const match of text.matchAll(/[^.!?\n]+(?:[.!?](?=\S)[^.!?\n]+)*[.!?]*/g)) {
+    const found = wordsOf(match[0]);
+    const share = [...wanted].filter(word => found.has(word)).length / (wanted.size || 1);
+    if (share > bestShare) {
+      const indent = match[0].length - match[0].trimStart().length;
+      [best, bestShare] = [[match.index + indent, match.index + match[0].length], share];
+    }
+  }
+  return best;
+}
+
+/** Split text into plain strings and <mark> elements. `items` are {quote, className, number}. */
+function markUp(text, items) {
+  const spots = [];
+  for (const item of items) {
+    const range = locate(text, item.quote);
+    if (!range) continue;
+    const shared = spots.find(spot => range[0] < spot.end && range[1] > spot.start);
+    if (shared) {
+      shared.numbers.push(item.number);
+      if (item.className) shared.className = item.className; // a problem outranks support
+    } else spots.push({ start: range[0], end: range[1], className: item.className, numbers: [item.number] });
+  }
+  const parts = [];
+  let position = 0;
+  for (const spot of spots.sort((a, b) => a.start - b.start)) {
+    const numbers = spot.numbers.filter(Boolean);
+    parts.push(text.slice(position, spot.start),
+      h("mark", { className: spot.className || "" }, text.slice(spot.start, spot.end)),
+      numbers.length ? h("sup", {}, numbers.join(", ")) : "");
+    position = spot.end;
+  }
+  return [...parts, text.slice(position)];
+}
+
+// --- Jobs ------------------------------------------------------------------------------
+
+/** The pen circle around the chosen ad. */
+function penCircle() {
+  const make = name => document.createElementNS("http://www.w3.org/2000/svg", name);
+  const svg = make("svg"), path = make("path");
+  svg.setAttribute("viewBox", "0 0 100 100");
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.setAttribute("aria-hidden", "true");
+  path.setAttribute("d", "M60 1 C22 -1.5 1.5 0 .5 38 C-.5 92 3 100.5 50 100 C97 99.5 100.5 93 99.8 48 C99 5 93 -1 34 3.5");
+  svg.append(path);
+  return svg;
+}
+
+function pasteForm() {
+  const title = h("input", { type: "text", id: "job-title", maxLength: 200 });
+  const description = h("textarea", { id: "job-text", maxLength: 6000 });
+  const budget = h("input", { type: "number", id: "job-budget", min: 1, step: "any" });
+  const hourly = h("input", { type: "checkbox", id: "job-hourly" });
+  return [
+    h("h2", {}, "Your own job post"),
+    h("label", { className: "field" }, "Title", title),
+    h("label", { className: "field" }, "The post", description),
+    h("label", { className: "field" }, "Budget in US dollars, if stated", budget),
+    h("label", { className: "field" }, hourly, " That is an hourly rate"),
+    h("div", { className: "actions" }, action("Draft a proposal", "pen", () => {
+      if (title.value.trim().length < 3) throw new Error("Add a title.");
+      if (description.value.trim().length < 40) throw new Error("Paste at least 40 characters of the post.");
+      return startRun({ pasted_job: {
+        title: title.value, description: description.value,
+        budget_usd: budget.value ? Number(budget.value) : null, is_hourly: hourly.checked,
+      } });
+    })),
+  ];
+}
 
 async function jobsPage() {
   const jobs = await api("/jobs");
-  const title = h("input", { type: "text", maxLength: 200 });
-  const description = h("textarea", { maxLength: 6000 });
-  const budget = h("input", { type: "number", min: 1, step: "any" });
-  const hourly = h("input", { type: "checkbox" });
-  show(
-    h("div", { className: "intro" },
-      h("h1", {}, "Which job should the agent look at?"),
-      h("p", { className: "muted" }, "It checks the post for risk, matches it to past projects and drafts a proposal. You approve before anything is sent.")),
-    h("details", { className: "panel" },
-      h("summary", {}, h("strong", {}, "Paste your own job post")),
-      h("div", { style: "margin-top: 1rem" },
-        h("label", { className: "field" }, h("span", {}, "Job title"), title),
-        h("label", { className: "field" }, h("span", {}, "Job description"), description),
-        h("div", { className: "row" },
-          h("label", {}, "Budget in USD (optional) ", budget),
-          h("label", {}, hourly, " Hourly")),
-        h("div", { className: "row", style: "margin-top: 1rem" },
-          action("Run the agent", "primary", () => {
-            if (title.value.trim().length < 3) throw new Error("Add a job title.");
-            if (description.value.trim().length < 40) throw new Error("Add a description of at least 40 characters.");
-            return startRun({ pasted_job: {
-              title: title.value, description: description.value,
-              budget_usd: budget.value ? Number(budget.value) : null, is_hourly: hourly.checked,
-            } });
-          })))),
-    ...jobs.map(job => h("article", { className: "panel" },
-      h("div", { className: "row spread" }, h("h2", {}, job.title), h("span", { className: "muted" }, budgetText(job))),
-      h("p", { className: "clamp" }, job.description),
-      h("div", { className: "row" }, action("Run the agent", "primary", () => startRun({ job_id: job.job_id }))))),
-  );
+  const name = freelancers.find(person => person.persona_id === personaSelect.value)?.display_name;
+  const chosen = h("section", { className: "chosen", "aria-live": "polite" });
+  const side = h("aside", {}, chosen);
+  const ads = h("div", { className: "ads" });
+
+  function choose(button, content) {
+    ads.querySelectorAll(".ad").forEach(ad => {
+      ad.setAttribute("aria-pressed", String(ad === button));
+      ad.querySelector("svg")?.remove();
+    });
+    button?.append(penCircle());
+    chosen.replaceChildren(...content);
+    if (!narrow.matches) side.append(chosen);
+    else if (button) button.after(chosen); // on a phone the full post opens under its ad
+    else ads.prepend(chosen);
+    chosen.scrollTop = 0;
+  }
+  const fullPost = job => [
+    h("h2", {}, job.title),
+    h("p", {}, h("strong", {}, budgetText(job))),
+    h("div", { className: "actions" }, action("Draft a proposal", "pen", () => startRun({ job_id: job.job_id }))),
+    h("p", { className: "post", style: "margin-top: 1.2rem" }, tidy(job.description)),
+    job.skill_tags?.length > 0 && h("p", { className: "small soft" }, `Client's tags: ${job.skill_tags.join(", ")}`),
+  ].filter(Boolean);
+
+  ads.append(...jobs.map(job => {
+    const button = h("button", { type: "button", className: "ad", onclick: () => choose(button, fullPost(job)) },
+      h("strong", {}, job.title), h("span", { className: "text" }, tidy(job.description)),
+      h("span", { className: "price" }, budgetText(job)));
+    return button;
+  }));
+  show(pageHead(`${jobs.length} jobs for ${name}`,
+    h("button", { type: "button", onclick: () => choose(null, pasteForm()) }, "Paste a job post")),
+  h("div", { className: "board" }, ads, side));
+  if (jobs.length && !narrow.matches) choose(ads.firstElementChild, fullPost(jobs[0]));
 }
+
+// --- Proposals ---------------------------------------------------------------------------
 
 async function runsPage() {
   const runs = await api("/runs");
-  if (!runs.length) {
-    return show(h("h1", {}, "Runs"), h("p", {}, "No runs yet. ", h("a", { href: "#/jobs" }, "Choose a job"), " to start one."));
-  }
-  show(h("h1", {}, "Runs"), h("div", { className: "panel table-wrap" }, h("table", {},
-    h("thead", {}, h("tr", {}, ["Job", "Status", "Started"].map(name => h("th", {}, name)))),
-    h("tbody", {}, runs.map(run => h("tr", {},
-      h("td", {}, h("a", { href: `#/runs/${run.run_id}` }, run.title)),
-      h("td", {}, statusLabel(run.status)),
-      h("td", {}, new Date(run.created_at * 1000).toLocaleString())))))));
+  show(pageHead("Proposals"), runs.length
+    ? h("ul", { className: "list" }, runs.map(run => h("li", {},
+      h("a", { href: `#/runs/${run.run_id}` }, run.title),
+      h("span", {}, h("span", { className: `state-${run.status}` }, STATUS[run.status]), " ",
+        h("span", { className: "soft small" }, new Date(run.created_at * 1000).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }))))))
+    : h("p", { className: "verdict" }, "Nothing here yet. ", h("a", { href: "#/jobs" }, "Pick a job"), " and the first draft appears in under a minute."));
 }
 
-function stepItem(step) {
-  const [name, describe] = STEPS[step.node] || [step.node, () => ""];
-  const seconds = step.latency_ms >= 100 ? `${(step.latency_ms / 1000).toFixed(1)} s` : "";
-  return h("li", {}, h("span", {}, name), h("span", { className: "muted small" }, seconds),
-    h("span", { className: "muted small detail" }, describe(step) || ""));
+/** Place steps on one time axis. Idle gaps, such as a retry the next day, are cut out. */
+function timeline(trace) {
+  let removed = 0, end = null, total = 0;
+  const lanes = trace.filter(step => !PEOPLE_STEPS.has(step.node)).sort((a, b) => a.started_at - b.started_at).map(step => {
+    end ??= step.started_at;
+    if (step.started_at - end > 2) removed += step.started_at - end;
+    end = Math.max(end, step.started_at + step.latency_ms / 1000);
+    total = end - trace[0].started_at - removed;
+    return { step, start: step.started_at - trace[0].started_at - removed, length: step.latency_ms / 1000 };
+  });
+  return { lanes, total: Math.max(total, 0.001) };
 }
 
-function claimsPanel(review) {
-  const claims = review.claim_checks || [];
-  if (!claims.length) {
-    return h("section", { className: "panel" }, h("h2", {}, "Claim check"),
-      h("p", { className: "muted" }, "This text has not been claim-checked. Check any facts yourself."));
-  }
+function runDetails(run) {
+  const { lanes, total } = timeline(run.trace);
+  const people = run.trace.filter(step => PEOPLE_STEPS.has(step.node)).map(step => ({ step }));
+  return [
+    h("h2", {}, run.status === "running" ? "Working" : `${total.toFixed(1)} seconds of work`),
+    h("ol", { className: "lanes" }, [...lanes, ...people].map(({ step, start, length }) => {
+      const [name, describe] = STEPS[step.node] || [step.node, () => ""];
+      return h("li", {}, h("span", {}, name),
+        h("span", { className: "track" }, length != null && h("i", { style: `left: ${percent(Math.max(0, start) / total)}; width: ${percent(length / total)}` })),
+        h("span", { className: "time" }, length >= 0.1 ? `${length.toFixed(1)} s` : ""),
+        h("span", { className: "said soft" }, describe(step) || ""));
+    })),
+    run.totals.calls > 0 && h("p", { className: "small soft" },
+      `${run.totals.calls} model calls, ${run.totals.tokens.toLocaleString("en-US")} tokens, about $${run.totals.cost_usd.toFixed(4)} at list price. Bars that overlap ran at the same time.`),
+  ].filter(Boolean);
+}
+
+function evidenceNotes(review, claims) {
   const sources = Object.fromEntries((review.evidence_items || []).map(item => [item.chunk_id, item]));
-  return h("section", { className: "panel" }, h("h2", {}, "Claims about past work"),
-    h("ul", { className: "claims" }, claims.map(claim => {
+  if (!claims.length) {
+    return h("div", {}, h("h2", {}, "Not checked"),
+      h("p", {}, "No claims were checked for this text. Check any facts yourself before you approve."));
+  }
+  return h("div", {}, h("h2", {}, "Where the claims come from"),
+    h("ol", { className: "notes", style: "margin-top: .8rem" }, claims.map((claim, index) => {
       const source = sources[claim.evidence_id];
-      return h("li", {},
-        h("strong", { className: claim.supported ? "good" : "bad" }, claim.supported ? "Supported: " : "No evidence: "),
-        claim.claim,
-        source ? h("details", { className: "small" }, h("summary", {}, source.title), h("p", { className: "letter muted" }, source.text))
-          : h("div", { className: "small muted" }, claim.supported ? "From the freelancer's profile" : claim.reason));
+      return h("li", { className: claim.supported ? "" : "bad" }, h("b", {}, String(index + 1)), h("div", {},
+        h("strong", {}, claim.supported ? (source ? source.title : "Freelancer's profile") : "No evidence found"),
+        h("div", { className: "soft" }, claim.supported ? claim.claim : claim.reason),
+        source && h("details", {}, h("summary", {}, "Read the project"), h("p", { className: "post" }, source.text))));
     })));
 }
 
-function reviewPanel(run, refresh) {
-  const { review } = run, draft = review.proposal_draft;
+function proposal(run, refresh) {
+  const { review } = run, draft = review.proposal_draft, claims = review.claim_checks || [];
   const waiting = run.status === "waiting_approval";
-  const editor = h("textarea", { value: draft.cover_letter, maxLength: 6000, "aria-label": "Proposal text" });
-  const letter = h("p", { className: "letter" }, draft.cover_letter);
-  const decide = body => async () => refresh(await api(`/runs/${run.run_id}/decision`, { method: "POST", body }));
-  const editing = h("div", { hidden: true }, editor, h("div", { className: "row" },
-    action("Save and re-check", "primary", () => decide({ action: "edit", edited_cover_letter: editor.value })())));
+  const letter = h("div", { className: "letter" }, markUp(draft.cover_letter, claims.map((claim, index) => (
+    { quote: claim.claim, className: claim.supported ? "" : "unsupported", number: index + 1 }))));
+  const editor = h("textarea", { id: "letter", className: "letter", value: draft.cover_letter, maxLength: 6000, rows: 16, hidden: true, "aria-label": "Your letter" });
+  const send = body => async () => refresh(await api(`/runs/${run.run_id}/decision`, { method: "POST", body }));
   const issues = [...(review.compliance_verdict?.violations || [])];
   if (review.critique && !review.critique.approved) issues.push(review.critique.feedback);
 
-  return h("section", { className: "panel" },
-    h("h2", {}, "Proposal"),
-    issues.length > 0 && h("div", { className: "notice small", style: "padding-left: .75rem; margin-bottom: 1rem" },
-      h("strong", {}, "Check before approving"), ...issues.map(issue => h("div", {}, issue))),
-    letter, editing,
-    draft.screening_answers.length > 0 && h("div", {}, h("h2", {}, "Answers to the client's questions"),
+  const gate = h("div", { className: "gate" });
+  const setEditing = editing => {
+    [letter.hidden, editor.hidden] = [editing, !editing];
+    gate.replaceChildren(h("p", {}, editing ? "After an edit you review the letter once more." : "Nothing is sent until you approve it."),
+      h("div", { className: "actions" }, ...(editing
+        ? [action("Save my edit", "pen", () => send({ action: "edit", edited_cover_letter: editor.value })()),
+          h("button", { type: "button", className: "link", onclick: () => setEditing(false) }, "Cancel")]
+        : [action(`Approve and send at ${money(review.price_quote.bid_amount_usd)}`, "pen", send({ action: "approve" })),
+          h("button", { type: "button", onclick: () => setEditing(true) }, "Edit"),
+          action("Reject", "link", send({ action: "reject" }))])));
+  };
+  if (waiting) setEditing(false);
+
+  return h("div", { className: "proof" }, h("section", {},
+    issues.length > 0 && h("div", { className: "issues" }, h("strong", { className: "danger" }, "Look at this first"),
+      issues.map(issue => h("div", {}, issue))),
+    letter, editor,
+    draft.screening_answers.length > 0 && h("div", { style: "margin-top: 1.5rem" }, h("h2", {}, "Answers to the client's questions"),
       h("ol", {}, draft.screening_answers.map(answer => h("li", {}, answer)))),
-    waiting && h("div", { className: "row", style: "margin-top: 1rem" },
-      action(`Approve and submit at ${money(review.price_quote.bid_amount_usd)}`, "primary", decide({ action: "approve" })),
-      h("button", { type: "button", onclick: () => { editing.hidden = !editing.hidden; letter.hidden = !letter.hidden; } }, "Edit"),
-      action("Reject", "danger", decide({ action: "reject" }))));
+    waiting && gate), evidenceNotes(review, claims));
 }
 
 async function runPage(runId) {
-  const steps = h("ol", { className: "steps", "aria-live": "polite" });
-  const body = h("div", {}), side = h("div", {}), heading = h("div", { className: "intro" });
-  show(heading, h("div", { className: "columns" }, body, h("div", {}, h("section", { className: "panel" }, h("h2", {}, "What the agent did"), steps), side)));
+  const head = h("div", {}), body = h("div", {}), details = h("section", { className: "run", "aria-live": "polite" });
+  show(head, body, details);
 
   function render(run) {
     if (!view.contains(body)) return;
-    const { review, totals } = run;
-    heading.replaceChildren(h("h1", {}, run.job.title), h("p", {}, statusLabel(run.status), h("span", { className: "muted" }, ` · ${budgetText(run.job)}`)));
-    steps.replaceChildren(...run.trace.map(stepItem));
+    const working = run.status === "running";
+    const quotes = (run.ai_quotes || []).map(quote => ({ quote: tidy(quote), className: "attack" }));
+    const post = h("p", { className: "post" }, markUp(tidy(run.job.description), quotes));
+    head.replaceChildren(pageHead(run.job.title, h("p", { style: "margin: 0" },
+      h("strong", {}, STATUS[run.status]), `, ${budgetText(run.job)}`)));
     body.replaceChildren(...[
-      run.status === "running" && h("div", { className: "panel muted" }, "The agent is working. This usually takes 10 to 30 seconds, or longer when the model is busy."),
-      run.error && notice(run.error),
-      run.status === "failed" && h("div", { className: "row", style: "margin-bottom: 1rem" }, action("Retry from the last step", "primary", async () => {
+      run.error && h("div", { className: "verdict" }, problem(run.error)),
+      run.status === "failed" && h("div", { className: "actions" }, action("Continue from where it stopped", "pen", async () => {
         await api(`/runs/${runId}/retry`, { method: "POST" });
-        load();
+        await load();
       })),
-      run.submission?.proposal_id && notice(h("div", {}, h("strong", {}, "Sent to the simulated marketplace. "),
-        run.submission.client_reply ? `Simulated client reply: ${run.submission.client_reply}` : "The simulated client has not replied."), false),
-      run.decision && run.decision.action !== "bid" && h("section", { className: "panel" }, h("h2", {}, "Why there is no proposal"), h("p", {}, run.decision.reasoning)),
-      review?.proposal_draft && run.status !== "running" && reviewPanel(run, render),
-      review?.proposal_draft && run.status !== "running" && claimsPanel(review),
-      h("details", { className: "panel" }, h("summary", {}, "Original job post"), h("p", { className: "letter", style: "margin-top: .75rem" }, run.job.description)),
+      run.submission?.proposal_id && h("div", { className: "reply" }, run.submission.client_reply
+        ? [h("p", {}, h("strong", {}, "The client replied (simulated)")), h("p", {}, run.submission.client_reply)]
+        : h("p", {}, "Sent to the simulated marketplace. The client has not replied.")),
+      run.decision && run.decision.action !== "bid" && h("p", { className: "verdict" }, run.decision.reasoning),
+      quotes.length > 0 && h("div", {}, h("h2", { style: "margin-bottom: .6rem" }, "The post tried to steer the AI"), post),
+      review(run) && proposal(run, render),
+      !quotes.length && !working && h("details", { style: "margin-top: 1.5rem" }, h("summary", {}, "Read the original post"), post),
     ].filter(Boolean));
-    side.replaceChildren(h("section", { className: "panel" }, h("h2", {}, "Model use"), h("dl", {},
-      h("dt", {}, "Calls"), h("dd", {}, String(totals.calls)),
-      h("dt", {}, "Tokens"), h("dd", {}, totals.tokens.toLocaleString("en-US")),
-      h("dt", {}, "Estimated list price"), h("dd", {}, `$${totals.cost_usd.toFixed(4)}`))));
+    details.replaceChildren(...runDetails(run));
   }
+  const review = run => run.review?.proposal_draft && run.status !== "running";
 
   async function load() {
     const run = await api(`/runs/${runId}`);
     render(run);
     if (run.status !== "running") return;
     stream?.close();
-    steps.replaceChildren();
     stream = new EventSource(`/api/runs/${runId}/events`);
-    stream.addEventListener("open", () => steps.replaceChildren()); // a reconnect replays every step
-    stream.addEventListener("step", event => steps.append(stepItem(JSON.parse(event.data))));
+    stream.addEventListener("open", () => { run.trace = []; }); // a reconnect replays every step
+    stream.addEventListener("step", event => {
+      run.trace.push(JSON.parse(event.data));
+      details.replaceChildren(...runDetails(run));
+    });
     stream.addEventListener("done", async () => { stream.close(); render(await api(`/runs/${runId}`)); });
   }
   await load();
 }
 
+// --- Test results and style rules ----------------------------------------------------------
+
+function scoreRow(row) {
+  const [low, high] = row.interval || [];
+  return h("div", { className: "score" }, h("span", {}, row.label), h("b", {}, row.value), row.rate == null
+    ? h("span", { className: "soft small" }, row.note || "")
+    : h("div", { className: "bar", role: "img", "aria-label": row.note, title: row.note },
+      h("i", { style: `width: ${percent(row.rate)}` }),
+      h("s", { style: `left: ${percent(low)}; width: ${percent(high - low)}` })));
+}
+
 async function resultsPage() {
   const results = Object.values(await api("/results"));
-  show(h("div", { className: "intro" }, h("h1", {}, "Evaluation results"),
-    h("p", { className: "muted" }, "Read from the result files that the evaluation scripts write. Anything not listed has not been measured.")),
-  ...(results.length ? results.map(result => h("section", { className: "panel" }, h("h2", {}, result.title),
-    h("div", { className: "table-wrap" }, h("table", {}, h("tbody", {}, result.summary.map(row =>
-      h("tr", {}, h("td", {}, row.label), h("td", {}, h("strong", {}, row.value)), h("td", { className: "muted small" }, row.note || "")))))))) : [h("p", {}, "No results have been recorded yet.")]));
+  show(pageHead("How well does it work?"),
+    results.length
+      ? h("p", { className: "narrow", style: "margin-top: 1.2rem" }, "Black is what was measured. The blue line is the range the true rate probably falls in, given how few cases there are.")
+      : h("p", { className: "verdict" }, "Nothing has been measured yet."),
+    ...results.map(result => h("section", { className: "result" }, h("h2", {}, result.title),
+      h("div", { className: "scores" }, result.summary.map(scoreRow)),
+      h("p", { className: "small soft narrow" }, `Measured ${result.measured_at}. ${result.limits}`))));
 }
 
 async function stylePage(rules) {
   rules ??= await api("/style-rules");
-  const input = h("input", { type: "text", maxLength: 200, placeholder: "For example: keep sentences short" });
-  show(h("div", { className: "intro" }, h("h1", {}, "Style rules"),
-    h("p", { className: "muted" }, "The agent follows these in new proposals. Only you can add one; it never learns a rule on its own.")),
-  h("section", { className: "panel" },
-    rules.length ? h("ul", { className: "claims" }, rules.map(rule => h("li", { className: "row spread" }, h("span", {}, rule.rule),
-      action("Delete", "danger", async () => { await api(`/style-rules/${rule.rule_id}`, { method: "DELETE" }); await stylePage(); })))) : h("p", {}, "No rules yet."),
-    h("label", { className: "field", style: "margin-top: 1rem" }, h("span", {}, "New rule"), input),
-    h("div", { className: "row" }, action("Add rule", "primary", async () => {
+  const input = h("input", { type: "text", id: "new-rule", maxLength: 200, placeholder: "Keep sentences short" });
+  show(pageHead("Your style rules"), h("div", { className: "narrow" },
+    h("p", { style: "margin-top: 1.2rem" }, "Every new letter follows these. Only you can add or remove them."),
+    h("ul", { className: "list" }, rules.map(rule => h("li", {}, h("span", {}, rule.rule),
+      action("Remove", "link", async () => { await api(`/style-rules/${rule.rule_id}`, { method: "DELETE" }); await stylePage(); })))),
+    h("label", { className: "field", style: "margin-top: 1.5rem" }, "New rule", input),
+    h("div", { className: "actions" }, action("Add rule", "pen", async () => {
       if (input.value.trim().length < 3) throw new Error("Write a rule first.");
       await stylePage(await api("/style-rules", { method: "POST", body: { rule: input.value } }));
     }))));
@@ -256,12 +379,12 @@ async function route() {
   const [, page = "jobs", id] = location.hash.split("/");
   document.querySelectorAll("nav a").forEach(link =>
     link.getAttribute("href") === `#/${page}` ? link.setAttribute("aria-current", "page") : link.removeAttribute("aria-current"));
-  show(h("p", { className: "muted" }, "Loading"));
+  show(h("p", { className: "soft" }, "Loading"));
   try {
     if (page === "runs" && id) await runPage(id);
-    else await ({ jobs: jobsPage, runs: runsPage, results: resultsPage, style: stylePage }[page] || jobsPage)();
+    else await ({ jobs: jobsPage, runs: runsPage, results: resultsPage, style: () => stylePage() }[page] || jobsPage)();
   } catch (error) {
-    show(notice(error.message));
+    show(problem(error.message));
   }
   view.focus({ preventScroll: true });
 }
@@ -269,6 +392,7 @@ async function route() {
 async function start() {
   try {
     const session = await api("/session", { method: "POST" });
+    freelancers = session.personas;
     personaSelect.append(...session.personas.map(persona =>
       h("option", { value: persona.persona_id }, `${persona.display_name}, ${persona.headline}`)));
     personaSelect.value = session.persona_id;
@@ -279,7 +403,7 @@ async function start() {
     addEventListener("hashchange", route);
     await route();
   } catch (error) {
-    show(notice(error.message));
+    show(problem(error.message));
   }
 }
 
