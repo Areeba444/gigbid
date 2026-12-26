@@ -1,6 +1,8 @@
 # GigBid Portfolio MCP Server
 
-Official Model Context Protocol (MCP) server for freelancers and technical contractors. Exposes verified case studies, past proposals, and skill inventories through standardized read-only MCP tools, resources, and prompt templates.
+> **Design target.** This is a plain REST service today: it does not yet speak MCP, and no `gigbid-portfolio-mcp` package has been published.
+
+Model Context Protocol (MCP) server for freelancers and technical contractors. Exposes verified case studies, past proposals, and skill inventories through standardized read-only MCP tools, resources, and prompt templates.
 
 ## 1. Quick Installation & Running
 

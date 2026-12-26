@@ -1,5 +1,7 @@
 # GigBid System Architecture & Multi-Agent Design
 
+> **Design target, not current behaviour.** See "What works today" in the [README](../README.md).
+
 ## 1. Executive Summary
 GigBid is an autonomous multi-agent copilot designed for freelancers on platforms like Upwork and the GigSim marketplace. It manages job discovery, multi-dimensional risk and fit evaluation, evidence-grounded proposal drafting, platform compliance enforcement, and client communications, while preserving strict human-in-the-loop authority through LangGraph `interrupt()` gates.
 

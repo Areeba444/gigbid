@@ -1,5 +1,7 @@
 # GigBid Tool Catalog & MCP Surface
 
+> **Design target, not current behaviour.** See "What works today" in the [README](../README.md).
+
 Every agent capability in GigBid is exposed strictly through Model Context Protocol (MCP) servers with explicit Pydantic schemas, declared input/output boundaries, and annotations.
 
 ## 1. Tool Surface Summary Table

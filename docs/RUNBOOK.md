@@ -1,5 +1,7 @@
 # GigBid Operations & Deployment Runbook
 
+> **Design target, not current behaviour.** See "What works today" in the [README](../README.md).
+
 ## 1. Quick Start Locally
 To run the complete GigBid stack locally:
 

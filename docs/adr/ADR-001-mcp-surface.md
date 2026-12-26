@@ -1,6 +1,8 @@
 # ADR 001: Separation of Concerns Across Three MCP Servers
 
-## Status: Accepted
+## Status: Accepted, protocol not implemented
+
+The three servers are plain REST services today and do not yet speak MCP.
 
 ## Context:
 Agents need access to portfolio evidence, marketplace actions (GigSim/Upwork), and calendar/email tools. Direct integration in agent nodes couples reasoning with external I/O and violates least-privilege security.

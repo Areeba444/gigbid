@@ -1,0 +1,23 @@
+{
+  "experiment": "Bid/skip decision against gold labels",
+  "timestamp": "2026-12-26T13:05:07Z",
+  "all_jobs": {
+    "jobs": 200,
+    "accuracy": 0.7,
+    "bid_precision": 0.667,
+    "bid_correct": 120,
+    "bid_wrong": 60,
+    "skip_correct": 20,
+    "skip_wrong": 0
+  },
+  "distinct_jobs": {
+    "jobs": 40,
+    "accuracy": 0.625,
+    "bid_precision": 0.5,
+    "bid_correct": 15,
+    "bid_wrong": 15,
+    "skip_correct": 10,
+    "skip_wrong": 0
+  },
+  "limitations": "Synthetic jobs from a few templates; jobs also carry warning_signals written by the generator, which makes scams easier to spot than in real posts."
+}

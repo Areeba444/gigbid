@@ -405,26 +405,21 @@ def get_messages():
 # -------------------------------------------------------------
 # 6. ANALYTICS & SETTINGS
 # -------------------------------------------------------------
+def load_result(filename: str) -> Optional[Dict[str, Any]]:
+    path = os.path.join(BASE_DIR, "evals", "results", filename)
+    if not os.path.exists(path):
+        return None
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
 @app.get("/analytics")
 def get_analytics():
+    """Serve measured evaluation results as committed; never hard-code metrics here."""
     return {
-        "reply_rate": 0.64,
-        "hire_rate": 0.28,
-        "connects_spent_total": 96,
-        "proposals_drafted": 14,
-        "proposals_submitted": 10,
-        "p95_latency_sec": 3.9,
-        "avg_cost_per_proposal_usd": 0.0035,
-        "top_rejection_reasons": [
-            {"reason": "Budget ceiling below freelancer floor", "count": 18},
-            {"reason": "Adversarial prompt injection / scam detected", "count": 12},
-            {"reason": "Missing portfolio skill alignment (<40%)", "count": 8}
-        ],
-        "category_performance": [
-            {"category": "AI/ML & LLMs", "submitted": 12, "replied": 8, "hired": 4},
-            {"category": "Full-Stack Web", "submitted": 9, "replied": 6, "hired": 2},
-            {"category": "Data Analytics", "submitted": 8, "replied": 5, "hired": 2}
-        ]
+        "decision": load_result("decision_metrics.json"),
+        "retrieval": load_result("rag_metrics.json"),
+        "safety": load_result("injection_eval.json"),
+        "not_measured": ["Reply rate", "Hire rate", "LLM cost per proposal", "End-to-end latency"]
     }
 
 @app.get("/settings/memory")

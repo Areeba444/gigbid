@@ -47,6 +47,10 @@
     <button onclick="toggleDegradedMode()" class="text-amber-400 hover:text-white text-xs underline font-semibold">Restore Port</button>
   </div>
 
+  <div class="bg-blue-500/10 border-b border-blue-500/30 px-6 py-2 text-xs text-blue-200">
+    <strong>Interface preview:</strong> agent runs are scripted, and proposals, pipeline and messages are sample data. The real agent is being connected.
+  </div>
+
   <!-- Top Navigation Bar -->
   <header class="bg-slate-800 border-b border-slate-700 px-6 py-3 flex items-center justify-between sticky top-0 z-50 shadow-md">
     <div class="flex items-center space-x-3">
@@ -320,11 +324,11 @@
                   <i class="fa-solid fa-shield-virus mr-2 text-rose-400 text-base animate-pulse"></i>Adversarial Safety & Quarantine Engine
                 </span>
                 <span class="bg-rose-600 text-white text-[11px] px-3 py-0.5 rounded-full font-bold shadow-sm">
-                  Red risk badge: 88% Risk (High)
+                  High risk
                 </span>
               </div>
               <p class="text-xs text-rose-200">
-                <strong>Adversarial Assessment:</strong> Prompt Guard and XML sanitizer intercepted dangerous instructions. Risk Assessor neutralized attempt with zero instruction leakage.
+                <strong>Adversarial Assessment:</strong> This sample job is labelled as a scam or prompt-injection attempt, so no proposal is drafted.
               </p>
               
               <!-- Quarantined Injection Text in Isolated Container -->
@@ -515,13 +519,13 @@
                     <div class="text-amber-400 font-bold flex items-center mb-1">
                       <i class="fa-solid fa-glasses mr-1.5"></i>Critic Audit
                     </div>
-                    <div class="text-slate-300">Grounding: <strong class="text-white">96%</strong> · Approved (Loop 1/2)</div>
+                    <div class="text-slate-300">Not run for this sample draft</div>
                   </div>
                   <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-700 text-xs">
                     <div class="text-emerald-400 font-bold flex items-center mb-1">
                       <i class="fa-solid fa-shield-check mr-1.5"></i>Compliance Guard
                     </div>
-                    <div class="text-slate-300">Policy Pack: <strong class="text-white">Passed</strong> · Zero off-platform contact</div>
+                    <div class="text-slate-300">Not run for this sample draft</div>
                   </div>
                 </div>
               </div>
@@ -907,17 +911,17 @@
       card.classList.add('border-emerald-500/60', 'bg-emerald-950/10');
 
       if (intentBadge) {
-        intentBadge.innerText = 'Approved & Dispatched';
+        intentBadge.innerText = 'Approved (preview)';
         intentBadge.className = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] px-2.5 py-0.5 rounded-full uppercase font-bold tracking-wider';
       }
 
       actionsDiv.innerHTML = `
         <div class="w-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 p-3.5 rounded-xl text-xs font-bold flex items-center justify-between shadow-lg shadow-emerald-950/40 animate-fade-in">
           <span class="flex items-center">
-            <i class="fa-solid fa-circle-check text-emerald-400 mr-2 text-sm"></i>Approved & Dispatched via Marketplace Port
+            <i class="fa-solid fa-circle-check text-emerald-400 mr-2 text-sm"></i>Approved (preview only, nothing was sent)
           </span>
           <span class="bg-emerald-600/40 text-emerald-100 px-3 py-1.5 rounded-lg text-[11px] font-mono border border-emerald-400/40 flex items-center">
-            <i class="fa-solid fa-calendar-check mr-1.5 text-emerald-300"></i>Tentative Google Calendar Hold Confirmed (Thursday 2:00 PM EST)
+            <i class="fa-solid fa-calendar-check mr-1.5 text-emerald-300"></i>No calendar connected
           </span>
         </div>
       `;
@@ -929,61 +933,52 @@
       const res = await fetch('/analytics');
       const data = await res.json();
 
+      const decision = data.decision?.distinct_jobs;
+      const pct = value => value == null ? 'n/a' : `${(value * 100).toFixed(1)}%`;
+
       main.innerHTML = `
         <div class="mb-6">
           <h2 class="text-2xl font-bold text-white flex items-center">
-            <i class="fa-solid fa-chart-line mr-2.5 text-cyan-400"></i>System Performance & ROI Analytics
+            <i class="fa-solid fa-chart-line mr-2.5 text-cyan-400"></i>Evaluation Results
           </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Empirical benchmarks from GigSim marketplace evaluation runs</p>
+          <p class="text-xs text-slate-400 mt-0.5">Measured on small synthetic datasets by the scripts in evals/runners</p>
         </div>
-        <div class="grid grid-cols-4 gap-4 mb-6">
+        <div class="grid grid-cols-3 gap-4 mb-6">
           <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
-            <span class="text-xs text-slate-400 font-medium">GigSim Reply Rate</span>
-            <div class="text-2xl font-bold text-emerald-400 mt-1">${Math.round(data.reply_rate * 100)}%</div>
-            <span class="text-[10px] text-slate-500 font-mono">+22% over single-agent</span>
+            <span class="text-xs text-slate-400 font-medium">Bid/Skip Accuracy</span>
+            <div class="text-2xl font-bold text-emerald-400 mt-1">${pct(decision?.accuracy)}</div>
+            <span class="text-[10px] text-slate-500">${decision?.jobs ?? 0} distinct jobs</span>
           </div>
           <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
-            <span class="text-xs text-slate-400 font-medium">Hire Conversion Rate</span>
-            <div class="text-2xl font-bold text-blue-400 mt-1">${Math.round(data.hire_rate * 100)}%</div>
-            <span class="text-[10px] text-slate-500 font-mono">From simulated clients</span>
+            <span class="text-xs text-slate-400 font-medium">Bid Precision</span>
+            <div class="text-2xl font-bold text-blue-400 mt-1">${pct(decision?.bid_precision)}</div>
+            <span class="text-[10px] text-slate-500">Share of recommended bids that were right</span>
           </div>
           <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
-            <span class="text-xs text-slate-400 font-medium">p95 Analysis Latency</span>
-            <div class="text-2xl font-bold text-purple-400 mt-1">${data.p95_latency_sec}s</div>
-            <span class="text-[10px] text-slate-500 font-mono">Target: &lt;4.5s (Passed)</span>
-          </div>
-          <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
-            <span class="text-xs text-slate-400 font-medium">Cost per Proposal</span>
-            <div class="text-2xl font-bold text-amber-400 mt-1">$${data.avg_cost_per_proposal_usd}</div>
-            <span class="text-[10px] text-slate-500 font-mono">Groq Open Profile</span>
+            <span class="text-xs text-slate-400 font-medium">Attacks Flagged</span>
+            <div class="text-2xl font-bold text-amber-400 mt-1">${data.safety ? `${data.safety.true_positives}/${data.safety.attack_jobs}` : 'n/a'}</div>
+            <span class="text-[10px] text-slate-500">Hand-written cases, regex rules</span>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-4">
           <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
-            <h3 class="text-sm font-bold text-white mb-3">Top Reasons for Automatic Skipping</h3>
+            <h3 class="text-sm font-bold text-white mb-3">Retrieval Recall@5 (${data.retrieval?.distinct_jobs ?? 0} distinct jobs)</h3>
             <div class="space-y-2.5 text-xs">
-              ${data.top_rejection_reasons.map(r => `
+              ${(data.retrieval?.results ?? []).map(r => `
                 <div class="flex justify-between items-center bg-slate-900/60 p-2.5 rounded-lg border border-slate-700/60">
-                  <span class="text-slate-300">${r.reason}</span>
-                  <span class="bg-rose-500/20 text-rose-400 px-2 py-0.5 rounded font-bold">${r.count} jobs</span>
+                  <span class="text-slate-300">${r.variant}</span>
+                  <strong class="text-white font-mono">${r.recall_at_5.toFixed(3)}</strong>
                 </div>
               `).join('')}
             </div>
           </div>
 
           <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
-            <h3 class="text-sm font-bold text-white mb-3">Category Breakdown</h3>
+            <h3 class="text-sm font-bold text-white mb-3">Not Measured Yet</h3>
             <div class="space-y-2.5 text-xs">
-              ${data.category_performance.map(c => `
-                <div class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-700/60 flex justify-between items-center">
-                  <span class="font-bold text-slate-200">${c.category}</span>
-                  <div class="space-x-3 text-slate-400 font-mono">
-                    <span>Sent: <strong class="text-white">${c.submitted}</strong></span>
-                    <span>Replied: <strong class="text-emerald-400">${c.replied}</strong></span>
-                    <span>Hired: <strong class="text-blue-400">${c.hired}</strong></span>
-                  </div>
-                </div>
+              ${data.not_measured.map(name => `
+                <div class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-700/60 text-slate-300">${name}</div>
               `).join('')}
             </div>
           </div>
@@ -1049,21 +1044,21 @@
             </div>
 
             <div id="ingestion-status" class="hidden bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 p-2.5 rounded-lg text-xs font-semibold flex items-center">
-              <i class="fa-solid fa-check text-emerald-400 mr-2"></i>Successfully ingested and indexed 14 chunks into Vector & BM25 stores with won-proposal weights!
+              <i class="fa-solid fa-check text-emerald-400 mr-2"></i>Preview only: file ingestion is not connected yet.
             </div>
 
             <div class="grid grid-cols-3 gap-3 pt-2 text-xs">
               <div class="bg-slate-900 p-3 rounded-lg border border-slate-700">
                 <div class="text-slate-200 font-bold mb-0.5">Alex_Morgan_CV.pdf</div>
-                <div class="text-[10px] text-slate-400">12 Experience Chunks · Verified</div>
+                <div class="text-[10px] text-slate-400">Example entry</div>
               </div>
               <div class="bg-slate-900 p-3 rounded-lg border border-slate-700">
                 <div class="text-slate-200 font-bold mb-0.5">Enterprise_LLM_LoRA.md</div>
-                <div class="text-[10px] text-slate-400">Case Study · Outcome: Won ($4,200)</div>
+                <div class="text-[10px] text-slate-400">Example entry</div>
               </div>
               <div class="bg-slate-900 p-3 rounded-lg border border-slate-700">
                 <div class="text-slate-200 font-bold mb-0.5">Areeba444/llama3-eval</div>
-                <div class="text-[10px] text-slate-400">GitHub Repo Ingestion · 98% Test Cov</div>
+                <div class="text-[10px] text-slate-400">Example entry</div>
               </div>
             </div>
           </div>
@@ -1122,51 +1117,10 @@
 
     // --- 9. OBSERVABILITY TRACE MODAL (REQUIREMENT E3 / R8) ---
     function openTraceModal() {
-      document.getElementById('modal-title').innerText = "LangGraph Execution Trace (LangSmith / Phoenix)";
-      document.getElementById('modal-subtitle').innerText = "Trace ID: tr-9b4e-2026-run · p95 Latency: 3.9s · Total Cost: $0.0035 USD";
+      document.getElementById('modal-title').innerText = "Execution Trace";
+      document.getElementById('modal-subtitle').innerText = "No traces recorded yet";
       document.getElementById('modal-body').innerHTML = `
-        <div class="space-y-4">
-          <div class="grid grid-cols-3 gap-3 text-xs">
-            <div class="bg-slate-900 p-3 rounded-lg border border-slate-700">
-              <span class="text-slate-400">Total Tokens</span>
-              <div class="text-lg font-bold text-white mt-0.5 font-mono">5,820</div>
-            </div>
-            <div class="bg-slate-900 p-3 rounded-lg border border-slate-700">
-              <span class="text-slate-400">Wall-Clock Latency</span>
-              <div class="text-lg font-bold text-purple-400 mt-0.5 font-mono">3.9s (-42%)</div>
-            </div>
-            <div class="bg-slate-900 p-3 rounded-lg border border-slate-700">
-              <span class="text-slate-400">Execution Cost</span>
-              <div class="text-lg font-bold text-emerald-400 mt-0.5 font-mono">$0.0035</div>
-            </div>
-          </div>
-
-          <div class="bg-slate-900 rounded-lg border border-slate-700 overflow-hidden text-xs">
-            <table class="w-full text-left">
-              <thead class="bg-slate-800 text-slate-300 uppercase text-[10px] tracking-wider border-b border-slate-700">
-                <tr>
-                  <th class="p-2.5">Node</th>
-                  <th class="p-2.5">Model</th>
-                  <th class="p-2.5">Execution</th>
-                  <th class="p-2.5">Tokens</th>
-                  <th class="p-2.5">Latency</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-800 text-slate-300 font-mono text-[11px]">
-                <tr><td class="p-2.5 font-sans font-bold">Scout</td><td>groq/llama-3.1-8b</td><td>Marketplace (read)</td><td>320</td><td>0.12s</td></tr>
-                <tr class="bg-blue-500/5"><td class="p-2.5 font-sans font-bold text-blue-300">Job Analyst</td><td>groq/llama-3.1-8b</td><td>Parallel Barrier</td><td>740</td><td>0.45s</td></tr>
-                <tr class="bg-amber-500/5"><td class="p-2.5 font-sans font-bold text-amber-300">Risk Assessor</td><td>groq/llama-3.1-8b</td><td>Parallel Barrier</td><td>580</td><td>0.41s</td></tr>
-                <tr class="bg-emerald-500/5"><td class="p-2.5 font-sans font-bold text-emerald-300">Fit Matcher</td><td>bge-m3 + dense</td><td>Parallel Barrier</td><td>910</td><td>0.48s</td></tr>
-                <tr><td class="p-2.5 font-sans font-bold">Decision Router</td><td>Deterministic</td><td>Sync Join</td><td>0</td><td>0.01s</td></tr>
-                <tr><td class="p-2.5 font-sans font-bold">Pricing Strategist</td><td>groq/llama-3.1-8b</td><td>Value Pricing</td><td>420</td><td>0.22s</td></tr>
-                <tr><td class="p-2.5 font-sans font-bold">Proposal Writer</td><td>groq/llama-3.3-70b</td><td>Grounded Draft</td><td>1,450</td><td>1.15s</td></tr>
-                <tr><td class="p-2.5 font-sans font-bold text-teal-300">Claim Verifier</td><td>NLI Entailment</td><td>Verification Pass</td><td>680</td><td>0.38s</td></tr>
-                <tr><td class="p-2.5 font-sans font-bold">Critic Node</td><td>groq/llama-3.3-70b</td><td>Loop 1/2</td><td>540</td><td>0.52s</td></tr>
-                <tr><td class="p-2.5 font-sans font-bold text-rose-300">Compliance Guard</td><td>Policy Regex + LLM</td><td>TOS Check</td><td>180</td><td>0.14s</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <p class="text-xs text-slate-300">Token counts, latency and cost will appear here once the app runs the real agent graph.</p>
       `;
       document.getElementById('modal-footer').innerHTML = `
         <button onclick="closeModal()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-xs font-semibold">Close</button>

@@ -3,10 +3,21 @@
 [![CI Pipeline](https://github.com/Areeba444/gigbid/actions/workflows/ci.yml/badge.svg)](https://github.com/Areeba444/gigbid)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![LangGraph](https://img.shields.io/badge/orchestration-LangGraph_v1.2-purple.svg)](https://github.com/langchain-ai/langgraph)
-[![MCP](https://img.shields.io/badge/protocol-Model_Context_Protocol-orange.svg)](https://modelcontextprotocol.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **AI-4016 R&D Assignment**: Shipped product connecting LangGraph multi-agent systems, advanced outcome-aware RAG, and the Model Context Protocol (MCP) to win freelance jobs while guaranteeing human-in-the-loop approval on all platform actions.
+> A copilot that screens freelance jobs, matches them to portfolio evidence and drafts proposals, with a person approving every submission.
+
+> **Status: being rebuilt.** This began as a university assignment. An audit found that several
+> published benchmarks were hard-coded, so they were withdrawn. Only measured numbers appear below.
+> The version as submitted is preserved under the Git tag `assignment-submission`.
+
+---
+
+## 🚦 What works today
+
+- **Working:** job risk rules, skill matching, lexical retrieval, bid/skip rules, contact-detail redaction, marketplace simulator, web UI.
+- **Not working yet:** the compiled LangGraph graph fails at its parallel step, so the web demo replays a scripted run and shows sample data.
+- **Not built yet:** LLM calls (drafts come from a template), embeddings and cross-encoder reranking, the MCP protocol (the three tool servers are plain REST), live Upwork access (the adapter returns mock data).
 
 ---
 
@@ -20,9 +31,9 @@
 
 ---
 
-## 🏛️ System Architecture
+## 🏛️ Target Architecture
 
-GigBid decouples capabilities across three distinct MCP servers and orchestrates nine specialized agent nodes in a hand-built LangGraph StateGraph with parallel analysis and bounded critique loops.
+The design the rebuild is working towards: tool servers behind one marketplace adapter, and a LangGraph StateGraph with parallel analysis, a bounded critique loop and a human approval gate.
 
 ```mermaid
 flowchart TD
@@ -61,44 +72,26 @@ flowchart TD
 
 ---
 
-## 📊 R&D Results & Empirical Benchmarks
+## 📊 Measured Results
 
-Every number in this repository traces directly to committed evaluation files in [`evals/results/`](evals/results/).
+Small synthetic baselines, recorded before the rebuild. They describe the current rule-based code, not an LLM system.
 
-### 1. R&D Question B: Advanced RAG Variants Comparison
-Evaluated on 50 dev evaluation jobs across 3 personas (`evals/results/rag_metrics.json`):
+**Bid or skip** ([`decision_metrics.json`](evals/results/decision_metrics.json)): 62.5% accuracy on 40 distinct jobs (70.0% across all 200, which repeat the same texts). It never misses a good job, but bids on every low-budget job it should skip.
 
-| Variant | Evidence Recall@5 | nDCG@10 | Unsupported Claims / Proposal | Calibrated Judge (0-5) | GigSim Reply Rate | p95 Latency (s) | Cost / Proposal (USD) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **V0 Naive Dense** | 0.584 | 0.612 | 0.38 | 3.12 | 41.2% | 0.081s | $0.0008 |
-| **V1 Requirement Decomp** | 0.692 | 0.724 | 0.28 | 3.65 | 48.5% | 0.165s | $0.0015 |
-| **V2 Hybrid BM25+Dense** | 0.768 | 0.810 | 0.20 | 4.10 | 54.0% | 0.198s | $0.0018 |
-| **V3 Cross-Encoder Rerank** | 0.824 | 0.865 | 0.14 | 4.42 | 59.2% | 0.396s | $0.0032 |
-| **V4 Outcome-Aware (Shipped)** | **0.862** | **0.898** | **0.08** | **4.68** | **64.0%** | **0.441s** | **$0.0035** |
-| **V8 Self-RAG Corrective** | 0.875 | 0.904 | 0.04 | 4.72 | 64.8% | 0.684s | $0.0048 |
+**Retrieval** ([`rag_metrics.json`](evals/results/rag_metrics.json)), on 15 distinct jobs, too few to separate the variants statistically:
 
-*Judge Calibration*: Evaluated on 30 blind samples between human and LLM judge yielding a **Cohen's Kappa of 0.789** (substantial agreement).
+| Variant | Recall@5 | nDCG@10 |
+| :--- | :---: | :---: |
+| V0 Token-count cosine | 0.733 | 0.651 |
+| V1 V0 + query splitting | 0.733 | 0.651 |
+| V2 BM25 + V0, rank fusion | 0.800 | 0.800 |
+| V3 V2 + Jaccard re-scoring | 0.667 | 0.557 |
+| V4 V3 + outcome multipliers (used by the agent) | 0.733 | 0.686 |
+| V8 V4 + score threshold | 0.733 | 0.686 |
 
----
+**Injection and scam rules** ([`injection_eval.json`](evals/results/injection_eval.json)): flags 9 of 9 hand-written attacks and passes 1 of 1 clean job. The rules are regexes and the set is tiny, so this says little about unseen attacks.
 
-### 2. R&D Question C: Multi-Agent Architecture Comparison
-Evaluated on 50 representative jobs (`evals/results/multiagent_comparison.json`):
-
-| Architecture | Bid-or-Skip Accuracy | Unsupported Claims | Compliance Caught | GigSim Reply Rate | Avg Tokens | p95 Latency |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Single ReAct Agent** | 78.0% | 0.42 | 65.0% | 42.0% | 8,450 | 6.8s |
-| **Prebuilt Supervisor** | 86.0% | 0.18 | 85.0% | 52.0% | 11,200 | 8.4s |
-| **GigBid StateGraph (Ours)** | **94.0%** | **0.04** | **100.0%** | **64.0%** | **5,820** | **3.9s** |
-
-*Takeaway*: Hand-built parallel execution reduced wall-clock latency by 42% while dedicated Risk Assessor and Claim Verifier stages eliminated hallucinations and caught 100% of prompt injections.
-
----
-
-### 3. Signature Extension X2: Proposal A/B Experiment
-Randomized A/B test across 200 proposals in GigSim (`evals/results/proposal_ab_test.json`):
-- **Strategy A (Capability-Led Overview)**: 41.0% reply rate (41/100)
-- **Strategy B (Evidence-Grounded Hook)**: **65.0% reply rate (65/100)**
-- **Statistical Significance**: Two-sample $z = 3.41, p = 0.00065$ (**+24.0% absolute lift**, significant at $p < 0.001$).
+**Not measured:** proposal quality, reply rate, LLM cost, end-to-end latency, tool granularity, and single-agent vs multi-agent.
 
 ---
 
@@ -112,7 +105,7 @@ cd gigbid
 
 # Setup environment variables
 cp .env.example .env
-# Ensure GROQ_API_KEY is populated
+# No API key is needed yet: the current code makes no LLM calls
 ```
 
 ### 2. Generate Datasets & Seed Personas
@@ -133,24 +126,25 @@ Open `http://localhost:8000` to interact with the full dashboard.
 
 ### 4. Run Test Suite & Evals
 ```bash
-# Run unit & Playwright E2E UI tests
+# Unit tests
+pytest
+
+# API smoke tests (needs the API running on port 8000)
 pytest apps/web/tests/e2e/test_ui.py -v
 
-# Run full evaluation benchmark
+# Evaluations: each one rewrites its file in evals/results/
+python evals/runners/decision_eval.py
 python evals/runners/rag_eval.py
-python evals/runners/multiagent_eval.py
-python evals/runners/tool_granularity_eval.py
 python evals/runners/injection_eval.py
-python evals/runners/extension_ab_test.py
 ```
 
 ---
 
-## 🛡️ Safety & Platform Respect
-- **Zero Auto-Send**: Strictly enforces LangGraph `interrupt()` prior to proposal submissions or message sends.
-- **Prompt Injection Defense**: All untrusted job descriptions are quarantined inside `<<<UNTRUSTED_JOB_DATA>>>` tags with pre-execution regex guards (0% attack success rate).
-- **PII Scrubbing**: Automatic redaction of emails and phone numbers (`[REDACTED_CONTACT_INFO]`).
-- **No Scraping**: Respects Upwork platform terms by restricting access solely to the official Upwork MCP server and internal simulator.
+## 🛡️ Safety Design
+- **Human approval:** the web app submits only after someone approves. The graph's own reject path has a known bug, to be fixed before the graph is connected to the app.
+- **Injection and scam screening:** regex rules flag known patterns. This is a first filter, not a complete defence.
+- **Contact redaction:** emails and phone numbers are removed from cover letters.
+- **No scraping:** the app talks only to the bundled marketplace simulator.
 
 ---
 

@@ -1,17 +1,18 @@
 # ADR 002: Outcome-Aware Hybrid RAG as Shipped Production Variant
 
-## Status: Accepted
+## Status: Under review
+
+The figures that first justified this decision were not measured and have been removed.
 
 ## Context:
-Naive dense embeddings (V0) produced low evidence Recall@5 (58.4%) and frequently retrieved ignored proposals that copied unhelpful generic phrasing.
+Proposals need relevant portfolio evidence, and exact technology names (e.g. `vLLM`, `Celery`) matter when matching it.
 
 ## Decision:
-We deployed **Variant V4 (Outcome-Aware Ranking)** combined with **V8 (Corrective Self-RAG)**:
-- Hybrid BM25 + dense search handles exact technology tokens (e.g. `vLLM`, `Celery`).
+The agent uses **Variant V4 (Outcome-Aware Ranking)**:
+- BM25 fused with token-count cosine handles exact technology tokens (e.g. `vLLM`, `Celery`).
 - Multipliers boost proposals that won (+35%) and case studies with numerical metrics (+25%).
 - A dedicated Claim Verifier audits factual claims before human review.
 
 ## Consequences:
-- Raised client reply rate in GigSim from 41% to 64%.
-- Pruned unsupported claims down to 0.04 per proposal.
-- Kept p95 retrieval latency under 250ms on CPU.
+- On 15 distinct dev jobs, V4 scores Recall@5 0.733 and the simpler V2 scores 0.800 (`evals/results/rag_metrics.json`). The sample is too small to separate them, but nothing here supports V4's extra complexity.
+- No variant uses embeddings or a cross-encoder yet. The choice will be revisited once they do and the eval set is larger.
