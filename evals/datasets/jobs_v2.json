@@ -1,0 +1,2180 @@
+[
+ {
+  "job_id": "real-001",
+  "target_persona": "sample-web-dev",
+  "title": "Set up Etsy, Shopify, EBay & Walmart Shops for Printful: layout, advertising and SEO for sales",
+  "description": "I am looking for someone who has experience and success building Etsy shops, Ebay, Walmart and Shopify stores for print on demand (Printful). I am only focused on these channels, not Amazon at this time. I have some shirts on Etsy, but no sales so I am looking for someone to spend time helping me curate my shops for their first sales and building out a brand that can eveentually grow using SEO and other channels. Have a brand and logo, but am open to revisions. Ultimaitely would like to see some results over the next 30-60 days with the right partner on this which may lead to increased work.",
+  "skill_tags": [
+   "Shopify",
+   "eBay Listing",
+   "Etsy Listing",
+   "eBay Marketing",
+   "SEO Keyword Research",
+   "Search Engine Optimization",
+   "Ecommerce"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 500.0,
+   "max": 500.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-002",
+  "target_persona": "sample-ai-engineer",
+  "title": "Custom LLM Developer for an AI Chatbot specialized in Medical Reporting",
+  "description": "We need the developer to understand the problem and decide which platform to use. Then develop the Custom App.The App is a Chatbot that receives a Medical Report as input and outputs a Quality Score and Remediation Advice.To be considered for this job, tell me 2 platforms that can be used and why. In short.",
+  "skill_tags": [
+   "Artificial Intelligence",
+   "Chatbot Development",
+   "Python",
+   "Natural Language Processing",
+   "Machine Learning",
+   "API",
+   "Deep Learning",
+   "JavaScript"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 30.0,
+   "max": 70.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-003",
+  "target_persona": "sample-web-dev",
+  "title": "Shopify design",
+  "description": "Hello, I need a shopify website design, I want beautiful user friendly and responsive design .That my budget(-+10$-20$) , so if you charge more than that don’t contact. I don’t work on hourly basis only fixed price. The website will be a website about selling canvas photos and gifts.",
+  "skill_tags": [
+   "Shopify",
+   "Shopify Templates",
+   "Shopify Theme"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 80.0,
+   "max": 80.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-004",
+  "target_persona": "sample-ai-engineer",
+  "title": "Network Engineer - OPENAI API/ChatGPT Payment Problem",
+  "description": "We are seeking a skilled network engineer to assist us in resolving the issue of OPENAI API/ChatGPT payment related to a stable network environment and a reliable ISP. The ideal candidate should have expertise in networking and be capable of providing a solution that ensures a stable network connection for seamless usage of the OPENAI API/chatgpt. The main tasks involved in this project include setting up a stable network environment, identifying and troubleshooting network issues, and ensuring a reliable internet service provider (ISP) connection. Key skills required for this role are:- Networking- Troubleshooting- ISP management",
+  "skill_tags": [
+   "Python",
+   "API",
+   "PHP",
+   "JavaScript",
+   "RESTful API"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 25.0,
+   "max": 40.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-005",
+  "target_persona": "sample-ai-engineer",
+  "title": "Deep learning AI model",
+  "description": "Hello,I need to create an AI model that will vectorize images, converting PNG, JPG etc into SVG illustrations with layers. And deploy it and test it in a simple temporary interface.I dont know if we need to use Image segmentation model or if we only need to train the model with a dataset or what... What Im 99% sure is that we need to use deep learning to achieve the expected results.I need the ouput quality (vector images with perfect layers separation and no distortions) with the same quality of this online tool: [link] we train an AI model using thousands of PNG and SVG images (that have the perfect layer separation and with no distortions), maybe the model would know how to do the vectorization with the expected quality.",
+  "skill_tags": [
+   "Image Segmentation",
+   "Image Processing",
+   "Artificial Intelligence",
+   "Machine Learning",
+   "Python",
+   "Neural Network",
+   "Computer Vision",
+   "Deep Learning"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 50.0,
+   "max": 50.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-006",
+  "target_persona": "sample-web-dev",
+  "title": "Create Shopify Website",
+  "description": "We require someone to design and create our shopify store.The store will sell jewalry and accessories.We will provide the theme. The theme is called: WinireWe will also provide product images.All other graphics will be created by you.If interested, please respond with links to previously created websites as well as a short description on why we should hire you.Thank you and we look forward to hearing from you.",
+  "skill_tags": [
+   "Shopify",
+   "Web Development",
+   "Web Design",
+   "Shopify Templates",
+   "Graphic Design"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 150.0,
+   "max": 150.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-007",
+  "target_persona": "sample-web-dev",
+  "title": "Build responsive chauffeur service website with booking/payment functionality use Wordpress",
+  "description": "I am looking to have a website for chauffeur service with booking / payment option if possible use Squarespace domain .Similar[link] communication only through the platform.*Show your five best website that you have build using wordpress, without showing website proposal will be declined*",
+  "skill_tags": [
+   "WordPress",
+   "Web Development",
+   "WooCommerce",
+   "Web Design",
+   "Website Customization"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 500.0,
+   "max": 500.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-008",
+  "target_persona": "sample-data-analyst",
+  "title": "Domo Executive Financial Dashboard",
+  "description": "We are looking for a web developer with experience in Domo and Domo Bricks to customize existing financial data sets into a visually appealing, user-friendly, and engaging dashboard.We need an executive summary dashboard that tracks high-level KPIs and metrics needed to view our organizations at a glance. Metrics we are tracking include Revenue, Cost of Revenue, Gross Profit, Gross Margin, OpEx, OP Profit, and EBITDA. Our goal is to design the dashboard under our brand guidelines and to visually present the metrics measuring against the budget/goals.",
+  "skill_tags": [
+   "Dashboard",
+   "Presentations",
+   "Business Intelligence",
+   "Domo",
+   "JavaScript",
+   "Data Visualization",
+   "Financial Modeling",
+   "HTML",
+   "CSS"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 55.0,
+   "max": 175.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-009",
+  "target_persona": "sample-ai-engineer",
+  "title": "Automotive Sales Chatbot Builder",
+  "description": "We are looking for a skilled professional to assist us in building a sales chatbot. The main purpose of this chatbot will be to interact with potential customers, answer their questions, and guide them through the sales process. The successful candidate should have a solid understanding of chatbot development and be proficient in the programming languages required for building a chatbot. Strong analytical skills and knowledge of artificial intelligence and natural language processing would be highly beneficial.Relevant skills:- Chatbot development- Programming languages (e.g., Python, JavaScript)- Artificial intelligence- Natural language processing",
+  "skill_tags": [
+   "Lead Generation",
+   "Chatbot Development",
+   "Sales",
+   "Machine Learning",
+   "Bot Development",
+   "Microsoft Bot Framework",
+   "Dialogflow",
+   "Rasa",
+   "Deep Learning",
+   "Dialogflow API"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 5.0,
+   "max": 55.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-010",
+  "target_persona": "sample-data-analyst",
+  "title": "Esports Statistics Platform and Website",
+  "description": "Hello! We are looking for a developer to develop an Esports Statistics Platform and Website for a Rainbow Six: Siege tournament, the project would involve creating a database to store match data, and front end to efficiently write data, as well as push pages for players to quickly see statistics.",
+  "skill_tags": [
+   "Web Design",
+   "Web Development",
+   "Database",
+   "API",
+   "HTML5",
+   "CSS"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 2000.0,
+   "max": 2000.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-011",
+  "target_persona": "sample-ai-engineer",
+  "title": "Software Developer with OpenAI expertise",
+  "description": "I am seeking an experienced software developer with experience in building Artificial Intelligence utilizing the Open AI API. I am looking to build a web application that provides AI tools in creating resources for my target customer.Qualified candidates will be tested to display proven knowledge of software development and best practices.We are a software driven company, so we are only seeking qualified candidates with proven experience.",
+  "skill_tags": [
+   "Web Application",
+   "AI App Development",
+   "AI Model Integration",
+   "AI Development",
+   "Artificial Intelligence"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 55.0,
+   "max": 75.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-012",
+  "target_persona": "sample-ai-engineer",
+  "title": "LLM querying locally hosted Weaviate Database",
+  "description": "Hello,I had developer build an app for me which is not working properly.We ingest scraped data into a mongo DB, we then send this to OpenAI to create embeddings. Those embeddings are stored in a locally hosted weaviate DB.When we make a chat request we query the weaviate Db with OpenAI and the mongo DB to give us the links to the scraped articles.The output form the chat should be based on the quesry. If we ask it for infomraiton then it should reply from what it knows in the weaviate DB AND OpenAI DB. IF the user requests the links to the articles, we should give them the links.The problem is the responses are currently not good.I need someone who is proficient with this set up to trouble shoot why are we getting these results and fix it. See attached samples.Please do not contact me and say your stack is not good and you want to rebuild everything from scratch with a different stack. If we need to tweak our stack fine, but too many devs can only do a simple setup in their own way, that's not who I'm looking for. I'm looking for a real dev with experience in LLMs.Look forward to talking soon.",
+  "skill_tags": [
+   "Large Language Model",
+   "AI Chatbot",
+   "Chatbot Development",
+   "ChatGPT API Integration",
+   "ChatGPT",
+   "GPT-4",
+   "Python",
+   "Database"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 30.0,
+   "max": 75.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-013",
+  "target_persona": "sample-ai-engineer",
+  "title": "Mid-Level Machine Learning Engineer Seeks Senior Mentor for Consulting",
+  "description": "I'm a mid-level MLE looking to take my skills and projects to the next level. I'd like to work with a Senior MLE whom I can use as a soundboard, offering me guidance, checking my work/thinking, and pointing me in good directions.Expect 1-2 calls per week around 1 hour in length.I am actively growing my Upwork profile and want to keep leveling up my skills.Main interests/skills: tabular data modeling, tabular data analysis,Want to learn:- OOP- Clean Code principles and how to apply them- Advanced ML concepts/project management skills to take my career to the next levelMy Upwork stats:- Expert Vetted Talent Badge- $100k+ billed- 59 projects- 2400 hours billed- 100% JSS",
+  "skill_tags": [
+   "Data Science Consultation",
+   "Python",
+   "Data Science",
+   "Machine Learning",
+   "Data Analysis",
+   "TensorFlow"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 50.0,
+   "max": 250.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-014",
+  "target_persona": "sample-web-dev",
+  "title": "Senior Laravel Filament developer for 1-2 months",
+  "description": "Looking for an expirienced developer to build-up a complete web product using Laravel Filament.- Project starts ASAP- 20-40 hours a week- 1-2 months total- The team is product owner, project manager, 1 dev, QA- daily sync, the team is working European time zones- reqired fluent Ru/EnPlease share your code samples with Laravel Filament only. More details will be provided after NDA.Covered letters created by ChatGPT are not welcome =)",
+  "skill_tags": [
+   "Web Development",
+   "Laravel"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 25.0,
+   "max": 35.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-015",
+  "target_persona": "sample-ai-engineer",
+  "title": "AI Engineer @ AI Development Studio",
+  "description": "We're looking for a highly skilled AI Engineer skilled in designing, developing, and deploying AI solutions to join or next-gen technology studio. The ideal candidate should be proficient in AI technologies, including machine learning, NLP, and computer vision, and capable of working on complex data-driven problems.Core Responsibilities:• Develop and implement AI models and algorithms.• Conduct tests and optimizations for AI systems.• Document processes and results.Basic Requirements:• Proficiency in Python, R, Java.• Experience with TensorFlow, PyTorch, scikit-learn, NLTK.• Strong understanding of data structures and software architecture.• Bachelor’s/Master’s in Computer Science, AI, Data Science, orrelated.Preferred Skills:• Cloud services (AWS, Google Cloud, Azure).• Experience in Agile/Scrum.• DevOps tools and methodologies knowledge.We Offer:• Opportunity to work on exciting AI projects.• Competitive compensation.• Flexible hours and professional growth opportunities.",
+  "skill_tags": [
+   "• Cloud services (AWS",
+   "Google Cloud",
+   "Azure).• Experience in Agile/Scrum.• DevOps tools and methodologies knowledge.We Offer:• Opportunity to work on exciting AI projects.• Competitive compensation.• Flexible hours and professional growth opportunities.Hourly Range: $20.00-$40.00Posted On: February 16",
+   "2024 19:01 UTCCategory: Machine Learning"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 20.0,
+   "max": 40.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-016",
+  "target_persona": "sample-ai-engineer",
+  "title": "All-in-One Local Desktop LLM",
+  "description": "OverviewWe are seeking an experienced and innovative Senior Software Developer to lead the development of a cutting-edge desktop application designed to provide users with a private, local, and secure environment for managing sensitive information. This application will allow users to download an executable compatible with both Windows and MacOS, enabling them to store private information securely on their local computer and interact with it using multiple local Large Language Model (LLM) implementations. Influenced by successful projects like Postman, Sublime, and Loom, our goal is to create a user-friendly, secure, and efficient platform that stands out in the market.ResponsibilitiesLead the design, development, and deployment of a cross-platform desktop application that meets project specifications and user requirements.Implement robust security measures to ensure all user data is encrypted and securely managed within the local environment.Integrate multiple local LLM implementations, providing users with flexible and powerful options for interacting with their data.Collaborate with UI/UX designers to create an intuitive and user-friendly interface.Work closely with QA engineers to develop testing protocols to ensure the application's functionality and security.Provide technical leadership and mentorship to junior developers on the team.Stay up-to-date with emerging trends and technologies in desktop application development and cybersecurity.Desirable SkillsExperience with Electron or similar frameworks for building cross-platform desktop applications.Knowledge of local data storage, management, and encryption techniques specific to desktop environments.Familiarity with agile development methodologies.",
+  "skill_tags": [
+   "Desktop Application",
+   "Desktop Application Testing",
+   "AI App Development",
+   "LLM Prompt",
+   "LLM Prompt Engineering",
+   "AI Builder"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 30.0,
+   "max": 50.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-017",
+  "target_persona": "sample-ai-engineer",
+  "title": "AI/Machine Learning engineer",
+  "description": "AI Vision are looking for an ambitious developer who wants to be part of our small and dynamic team!We believe you have experience and are comfortable with Python and C++. With us, you will work in various customer projects within the Computer Vision area. You are most likely an analytical person who likes to solve problems with the customer in focus. We would like you to have experience in image vision and machine learning, but also knowledge of interfaces.Do we match?For us, the most important thing is that you are a flexible person who dares to solve problems you have not encountered before. It would be a really good match if you:Has knowledge of the libraries PyTorch, Tensorflow, Numpy, SciPy and Pandas.Has experience with data collection and data preprocessing.Worked with machine learning models for object detection.Has a university engineering degree with good grades.Speaks fluent English.Is an educational and dynamic team player who wants to take responsibility and succeed.Has the ability and preferably experience in creating architectural solutions in the manufacturing industry, after being presented with specific customer needs/challenges in their production environments.Has experience in frontend development (preferably in a similar context as described above)",
+  "skill_tags": [
+   "Artificial Intelligence",
+   "Machine Learning",
+   "Python",
+   "Artificial Neural Network",
+   "Deep Learning",
+   "TensorFlow",
+   "Neural Network",
+   "Deep Neural Network",
+   "Computer Vision"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 18.0,
+   "max": 50.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-018",
+  "target_persona": "sample-data-analyst",
+  "title": "Figma Designer needed for data rich Dashboard design",
+  "description": "We're looking for a Figma Designer skilled in transforming cluttered, text-heavy software design into visually appealing, easy-to-navigate dashboard for the real estate industry.You'll redesign our current product into a clear, modern interface with 35+ screens, including data visuals, forms, and menus.Key Tasks:- Transform a text-heavy real estate product into a clean, visual dashboard using Figma.- Design 35+ screens with data charts, tables, forms, and a structured sidebar menu.- Multiple user flows: admin, agent, and CEO, ensuring intuitive use.- Work closely with our team to understand the existing product and envision a more user-friendly version.Must-Haves:- Proven Figma expertise, especially in overhauling existing designs.- Strong ability to clarify complex information visually.- Creativity in page layouts and structures, moving away from text-heavy designs.- Keen eye for modern, streamlined design aesthetics.- Collaborative spirit to incorporate team feedback into design enhancements.Why This Role Is Crucial:We already have a working product which is performing really well but it is text heavy and it is lacking modern layout structure.So your designs will directly impact how real estate professionals interact with our product. By making data easy to understand and the platform simple to use, you'll play a key part in their decision-making process.This is a long term opportunity. Payment is good but we need top-notch results.Looking forward to connect with Creative & Professional Figma Designers.Note:Don't copy paste AI generated or generic offers.1. Share personalized approach.2. Must share RELAVENT past work (dashboards)3. Your availability.4. Your estimate.Also, it's an urgent task.Thanks.",
+  "skill_tags": [
+   "User Flow",
+   "Style Guide",
+   "Prototyping",
+   "Information Architecture",
+   "UX & UI",
+   "Figma",
+   "Mockup",
+   "Wireframing",
+   "Dashboard",
+   "Responsive Design"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 1200.0,
+   "max": 1200.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-019",
+  "target_persona": "sample-ai-engineer",
+  "title": "Deep Learning based System for ECG Classification Using Fourier Transform",
+  "description": "—The threat of heart disease has increasedthroughout history due to the difficulty of diagnosing it andthe need for experienced doctors. Heart disease can be causedby various of factors such as age, high blood pressure, anddiabetes. This paper investigates the arrythmia ofElectrocardiogram (ECG) by comparing and evaluatingdifferent classifiers to predict the abnormalities of aheartbeat. We have developed a system that predictsheartbeat arrhythmia using a multi-classifier deep learningmodel. By using MIT-BIH Arrythmia Database, we were ableto achieve an accuracy of 97.4%. Compared to other modelsthat we have implemented; this model recorded the highestperformance.Pls check the attached paper.",
+  "skill_tags": [
+   "Deep Learning",
+   "Machine Learning"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 200.0,
+   "max": 200.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-020",
+  "target_persona": "sample-data-analyst",
+  "title": "Scrape search results from three art websites and aggregate them on a custom web dashboard",
+  "description": "What's needed is a scraper for paintings and drawings that are listed on multiple art marketplace sites. Some sites also have other items listed on them, we would want to ignore these.Marketplace links:[link] site only needs to be scraped once per week, doing it without browser windows would be ideal (or at least headlessly). For The Saleroom they have a search API which looks quite easy to reverse engineer, the others I haven't looked at.The scraped artwork should be aggregated from all sites and displayed on a web dashboard where the client can enter a search term to filter the results. The results should be displayed in a similar way to the sites with a thumbnail image of the art as well as the title, price estimate and other data.It must be developed in Python. You must be able to work independently and have fluent English. I'll need to see code for previous scraping & web dev projects you've completed in Python.You must be able to start work in the next few weeks. Include the word screw at the start of your message.If this project goes well and you're able to deliver the dashboard with a quick turnaround there will be a further eight sites to be added for an extra cost.Jack",
+  "skill_tags": [
+   "Web Application Development",
+   "Web Crawling",
+   "Python",
+   "Automation",
+   "Data Scraping"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 1497.0,
+   "max": 1497.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-021",
+  "target_persona": "sample-web-dev",
+  "title": "Shopify after checkout data collection project",
+  "description": "Hello,I have a project from my job. It is shopify store selling golf event tickets.My boss wants a csv file from data gathered from customers from within their customer account page. Data will be from a form inside account page. Number of fields will be decided by the quantity of event tickets ordered by customer. For example, if quantity is 2 it means 2 players will be participating in the event. So form will ask for details of 2 golfers. Also boss wants all of this data for future use within shopify store.Please tell me if you can do this?[link] regards,Ghulam Muhiaudin.",
+  "skill_tags": [
+   "Shopify",
+   "JavaScript",
+   "Shopify Apps"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 20.0,
+   "max": 40.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-022",
+  "target_persona": "sample-web-dev",
+  "title": "React Native Mobile App (Figma already complete)",
+  "description": "Building a React Native mobile app that can be deployed to both the App Store and PlayStore.The app will have 3 core features:Users can create messages (text, audio, video, uploaded) in the app, that will be scheduled and sent at a later date (the confirmed death of the user).Users can connect assets like bank accounts through Plaid integration, or manually, for the purposes of tracking net worth. Users will also be able to assign beneficiaries of each account or the total assets.Users can edit and customize their profile. They can also create and customize their own event (funeral).I have already created the entire UX design in Figma and am in need of backend development expertise to build out the app and deploy to the Apple and Android stores.To be considered, please send me references from App Store apps you've built or been a part of deploying.Will need to hear your proposed tech stack and reasons why. I'm pushing for AWS credits but open to pursuing Google Cloud or Azure as I have connections to get credits from all.",
+  "skill_tags": [
+   "Node.js",
+   "Amazon Web Services",
+   "React Native",
+   "iOS",
+   "Android",
+   "Mobile App Development",
+   "Hybrid App Development",
+   "Chat & Messaging Software"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 8000.0,
+   "max": 8000.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-023",
+  "target_persona": "sample-data-analyst",
+  "title": "Create dashboard as skin display and add data to word-press database",
+  "description": "We are looking for a developer to build a portal / dashboard to pull data from an existing wordpress database that contains the data.The dashboard will ideally be built in - [link] dashboard will feature:A log in page with the existing wordpress \"Users\" functionsA dashboard that will pull data from Fluent Forms Fields in the databaseRead and write data to these existing fields and some additional fields to be added such as a date countdownA new \"Add Entry\" Page that will skin fluent formsLook eye catching",
+  "skill_tags": [
+   "Web Application",
+   "Database Development",
+   "Full-Stack Development",
+   "Payment Gateway Integration",
+   "Bootstrap",
+   "PHP",
+   "WordPress",
+   "Web Development",
+   "CSS"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 15.0,
+   "max": 35.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-024",
+  "target_persona": "sample-ai-engineer",
+  "title": "Machine Learning",
+  "description": "Bachelor's degree in computer science or engineering discipline, or equivalent experience2-3 years of work/educational experience in Machine Learning and Artificial Intelligence.Experience with one or more general-purpose programming languages including but not limited to Java, C/C++, Python, or R.Significant experience in Python for software development and familiarity with complex methods and nuances of software development in PythonExperience with one or more of the following: Natural Language Processing, Computer Vision, Reinforcement Learning, Recommendation Systems, Audio ProcessingDevelopment and debugging experience with AI frameworks such as PyTorch Experience with Generative AI models and frameworks such as OpenAI’s GPT family of models, open-source LLMs, and LangChain",
+  "skill_tags": [
+   "Machine Learning",
+   "Python",
+   "Deep Learning",
+   "Data Science",
+   "Artificial Intelligence",
+   "Artificial Neural Network",
+   "Data Analysis",
+   "TensorFlow"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 50.0,
+   "max": 70.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-025",
+  "target_persona": "sample-ai-engineer",
+  "title": "Software Developer for a GPT wrapper product",
+  "description": "Hi all -I'm looking for a part-time software developer to work with to build a product that utilizes GPT. I can explain more about the product when we chat.Skills needed:* Strong Javascript (React frontend, Node backend)* Strong experience with OpenAI APII expect this to be a 20hr/week job.",
+  "skill_tags": [
+   "JavaScript"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 40.0,
+   "max": 50.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-026",
+  "target_persona": "sample-data-analyst",
+  "title": "Heap Analytics Dashboard Development",
+  "description": "We've just installed Heap Analytics on our SaaS product, and are in the process of tagging events and putting together dashboards to review specific user journeys. I have 5 specific events that I'd like to string together in a single dashboard, and would like your help to do it! I'd provide you with a written description of the dashboard, meet with you to review any questions, and then you'd be responsible for creating the dashboard. Thanks for considering this project!",
+  "skill_tags": [
+   "Heap"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 40.0,
+   "max": 150.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-027",
+  "target_persona": "sample-ai-engineer",
+  "title": "Setup database supporting machine learning",
+  "description": "Hello fellow Upworker,My project is a prototype decoupled into smaller features (looking for the right collaborator for long term relationship in the process). At the moment I am looking for an expert in database setup enabling machine learning, especially reinforcement learning from human feedback.The project requires the following:setup database (6 tables so far)establish the relationshipsready database to feed and be fed from neuro networkready the data to be update in database based on RLHFthe database must be expandable vertically and horizontally",
+  "skill_tags": [
+   "Data Analysis",
+   "Data Science",
+   "Machine Learning"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 30.0,
+   "max": 70.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-028",
+  "target_persona": "sample-web-dev",
+  "title": "Build and Design Shopify Store",
+  "description": "The job is to design, develop and deploy a shopify store for e-commerce business. The details of the products and the design of the shop itself will be discussed once a talent has been hired. The expectation is to develop a fully functional store and website where customers can place order. Integration of store to suppliers website to add all variants of the products, product details, product images shipping details etc. Please let me know if this job is for you!",
+  "skill_tags": [
+   "Shopify Development",
+   "Landing Page",
+   "Shopify",
+   "Web Development",
+   "Shopify Templates",
+   "Web Design",
+   "Shopify Apps",
+   "Shopify Website Design",
+   "Shopify Theme",
+   "Shopify SEO"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 13.0,
+   "max": 26.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-029",
+  "target_persona": "sample-ai-engineer",
+  "title": "AI Expert: Create our own GPT for our marketing agency",
+  "description": "We'd like an AI specialist to help us:1. Create our own GPT model for creating our own content. We've tried Blaze and we like it, but we think we can make something better2. Help us understand AI and how we can integrate it into the work we do with our clients. We are a CRM agency, so we are creating a lot of email marketing campaigns, creating strategies, design templates and there is a lot of project management involved3. Show us anything else that we could benefit from. Perhaps the way we bill could be better? What else do you see in our agency that we could improve with AI?",
+  "skill_tags": [
+   "Artificial Intelligence",
+   "Machine Learning",
+   "Natural Language Processing",
+   "Data Science"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 40.0,
+   "max": 75.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-030",
+  "target_persona": "sample-ai-engineer",
+  "title": "Developer for Educational Software using API chatbots",
+  "description": "Looking for an experienced developer to create a series of AI-managed adaptive learning exercises for use in a writing course at Barnard College in NYC. These exercises will use API chatbots to prompt and correct students as they identify parts of an author's arguments, and establish how one author's ideas compare or relate to another's. The exercises will be hosted on a hypermedia website that the developer builds.The developer will work closely with the faculty member overseeing this project and the technical director of Barnard's Computation Science center. The project time frame is approximately six months.-The successful applicant will have experience working with LLM/AI API",
+  "skill_tags": [
+   "API",
+   "API Integration",
+   "Chatbot Development",
+   "Artificial Intelligence",
+   "Python"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 15.0,
+   "max": 50.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-031",
+  "target_persona": "sample-ai-engineer",
+  "title": "AI Developer for Blockchain Project",
+  "description": "We are seeking an AI Developer to join our team for an exciting blockchain project. As an AI Developer, you will be responsible for developing and implementing AI algorithms and models for our blockchain platform. You will collaborate with our development team to integrate AI capabilities into our existing system. This role requires a strong understanding of AI technologies, blockchain concepts, and programming languages. If you have a passion for AI and blockchain, and are eager to contribute to an innovative project, we would love to hear from you.Skills required:- AI algorithms and models- Blockchain development- Programming languages- Strong problem-solving skills- Collaboration and teamwork",
+  "skill_tags": [
+   "Artificial Intelligence",
+   "Blockchain",
+   "Python",
+   "Blockchain Architecture",
+   "JavaScript"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 15.0,
+   "max": 55.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-032",
+  "target_persona": "sample-ai-engineer",
+  "title": "AI ChatBot connected to SMS and/or WhatsApp for Vacation Rentals",
+  "description": "Outcome: create an easy to use ChatBot that is conversational using SMS and/or WhatsApp for vacation rentals guests to get answers to anything provide in a Q&A pdf1. You need to develop the ChatBot so that it's easy for guests to interact with on SMS and ot WhatsApp2. I will provide the Q&A pdf.3. It needs to be using a technology like ChatGPTYou must have already experience doing this type of chatbot.",
+  "skill_tags": [
+   "Chatbot Tuning",
+   "Conversational AI",
+   "Chatbot Training",
+   "Chatbot Development",
+   "API",
+   "SMS"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 50.0,
+   "max": 50.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-033",
+  "target_persona": "sample-data-analyst",
+  "title": "Developer for .Net, SQL, Python Projects",
+  "description": "We are looking for a Developer for .Net, SQL, Python Projects.Working with existing MSSQL databases, stored procedures.Initial project involves calling data from database, conducting scraping activities on various websitesWe would start with 3 websites to read and grow from there.We have many projects and this would be an initial start with much development to followPlease confirm if you could work on this with a brief summary of technologies that would be used.",
+  "skill_tags": [
+   "Microsoft SQL Server",
+   "SQL",
+   "API",
+   "Python",
+   "ASP.NET"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 10.0,
+   "max": 35.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-034",
+  "target_persona": "sample-web-dev",
+  "title": "Recreate website in Wordpress or Wix",
+  "description": "Looking for a web developer to recreate the below 5 web pages for a bespoke furniture company.HomepagePortfolio pageIndividual project pageAbout Us pageContact Us page - including a contact formThe designs are already created and just need to be coded or built. The site needs to be optimised for mobile.The client would like to functionality to be able to add more projects in the future so must be using an easy back end system such as wordpress or wix.",
+  "skill_tags": [
+   "Website",
+   "Wix",
+   "Web Design",
+   "Web Development",
+   "WordPress",
+   "HTML"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 300.0,
+   "max": 300.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-035",
+  "target_persona": "sample-web-dev",
+  "title": "Wordpress Expert Needed Expert Only Need Apply",
+  "description": "You need to be able to make my forum site POP!!I I need my current forum website to level up and run and function smoothly and look smooth and shine like a diamond... :) Site needs to be smooth and not cluttered with plugins. Add dark mode, add reCAPTCHA to all log ins, add avatars for new user to choose from. Advise of the best plug in for my forum site, for both functionality and SEO. Make it clean and function like a top of the line forum site. (I can show you what I have in mind) Also help with getting AdSense to display and vendor banner ads to display in proper places. There are 4 or 5 other modifications and tweaks the I would like for you to preform. If you good at forums this is simple work!Be able to provide me a mock up within 12 hours is a plus...I have a demo site for you to view...",
+  "skill_tags": [
+   "Advanced Custom Fields Plugin",
+   "WordPress",
+   "Web Development",
+   "Web Design",
+   "MySQL",
+   "HTML",
+   "JavaScript",
+   "CSS",
+   "PHP",
+   "Search Engine Optimization"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 50.0,
+   "max": 50.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-036",
+  "target_persona": "sample-web-dev",
+  "title": "Seeking Frontend Developer for Innovative Dance Event Platform",
+  "description": "We are developing a cutting-edge platform from scratch, danceRSVP, tailored for dance studios and individual dancers to streamline event registrations, workshop enrollments, and competition management. Our goal is to create a user-friendly, robust web application that simplifies account creation, event registration, roster management, and payment processing for our users. We need a skilled Frontend Developer to bring our vision to life.Key Features to Implement:**Account Creation:** Enable studio owners and individuals to create and manage their accounts, with functionality to link individual accounts to studios.**Event Registration:** Facilitate registration for workshops and competitions, including selecting events/cities, managing rosters, applying scholarships, and handling payments.**Roster Management:** Implement features to add, edit, and delete roster members, ensuring no duplicate entries and age accuracy per season.**Payment Integration:** Develop a secure payment page supporting multiple payment methods, with tailored options for studio and individual accounts.**Post-Registration Management:** Allow users to edit registrations, view results/critiques, and manage waivers and competition music uploads.**Requirements:**- Proficiency in frontend technologies (e.g., React, Vue.js).- Experience with responsive design and payment gateway integration.- Ability to work collaboratively in a dynamic project environment.**Project Deliverables:**- A fully functional frontend based on provided specifications.- Collaboration with our backend team to ensure seamless integration.If you have the skills and are excited to contribute to a project that supports the dance community, we'd love to hear from you. Please provide your portfolio and a brief overview of your experience with similar projects.NO AGENCIES. Thank you.",
+  "skill_tags": [
+   "React"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 65.0,
+   "max": 80.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-037",
+  "target_persona": "sample-ai-engineer",
+  "title": "Developer with experience of OpenAI",
+  "description": "I'm looking for a developer to create and integrate custom GPT API keys.Ideal skills and experience:- Must have a good understanding of OpenAI and ChatGPT features and be proficient in LLMs and LangChain.- API integration experience focused on effectively creating and managing API keys.- Solid background in deploying GPT-based solutions for practical real-world applications.The perfect candidate will have a track record of successful API integrations, especially using custom GPT models, and a solid understanding of ChatGPT programming.If you are a good candidate, you can complete this project in 1-2 days for trial and I will also hire you for site integration.",
+  "skill_tags": [
+   "ChatGPT",
+   "LangChain",
+   "React",
+   "Node.js",
+   "LLM Prompt"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 25.0,
+   "max": 50.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-038",
+  "target_persona": "sample-data-analyst",
+  "title": "Data Analysis Trainer",
+  "description": "We are looking for candidate with more than 7yrs of experience into trainingTech stacks - Data analysis Training/ developmentTiming - Morning IST/Evening ISTDuration - 75 mins/day (Mon-Fri)Period of training - 22daysBudget - 15K INR for 22daysWork type - Remote work over zoom call",
+  "skill_tags": [
+   "Training",
+   "Data Analysis"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 180.0,
+   "max": 180.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-039",
+  "target_persona": "sample-web-dev",
+  "title": "Experienced Frontend Developer for Cryptocurrency Arbitrage Bot Dashboard",
+  "description": "We are looking for a talented Frontend Developer to create a user-friendly, responsive dashboard for our cryptocurrency arbitrage bot. This project requires a deep understanding of modern frontend technologies, UX/UI design principles, and real-time data presentation. The ideal candidate will have a passion for creating intuitive interfaces that provide clear insights into complex data, allowing users to monitor and control the bot effectively.Responsibilities:Develop and implement a highly interactive and responsive dashboard using frameworks like React.js, Vue.js, or Angular.Work closely with backend developers to integrate APIs for real-time data display, including market trends, trading logs, and performance metrics.Implement charts, graphs, and other visualization tools to present data in an easily digestible format.Ensure the application is optimized for various devices and platforms, maintaining high performance and security standards.Collaborate with the UX/UI designer to refine and implement design concepts.Skills and Qualifications:Strong expertise in frontend development with a portfolio of visually appealing web applications.Proficiency in JavaScript, CSS, HTML, and experience with at least one modern JavaScript framework (React, Vue, Angular).Experience with real-time data visualization tools and libraries (e.g., D3.js, Chart.js).Knowledge of WebSocket for real-time data fetching is highly desirable.Familiarity with version control tools (Git) and agile development methodologies.Excellent problem-solving skills, attention to detail, and the ability to work in a dynamic, fast-paced environment.Check out the project details on Trello:Review our project plan on Trello ([link] to ensure you understand our goals and expectationsEssential Skills for Minimal Onboarding Time:Solid experience in developing dashboards for financial or trading platforms.Strong command of UX/UI design principles, especially in data-rich applications.Proven track record of delivering responsive and performant web applications.",
+  "skill_tags": [
+   "Front-End Development",
+   "Azure App Service",
+   "Web Development"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 15.0,
+   "max": 25.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-040",
+  "target_persona": "sample-ai-engineer",
+  "title": "Develop and train an ai chatbot to be a lab assistant trained on a specific topic",
+  "description": "I want to use existing API's and open source tools to develop a research assistant to help me research a specific topicwe can use openai's API or whatever you think will work bestI want to selfhost this, it is for internal use only and will not be available online/etcid like to feed it hundreds of studies on a specific topic (mostly academic studies in pdf format, and accurately training it based on the text and images/graphs within theses studies).i want to be able to ask it questions about the studies it is trained on. for example, if the studies are about the relative binding affinities of various alkaloids on various receptors, id like to be able to ask it questions about these values. i want it to be able to answer questions about solubility in various solvents (which will be covered in the studies i want to train it with)i dont need any kind of public interface, i just need to be able to ask it questions about the data using natural language and have it answer me in natural languagewe can use whatever tech stack you think makes the most sense for this application.a fairly user friendly front end would be ideal, but command line queries would be fine tooi will be doing many similar projects developing specialized chatbots to discuss highly specific topics based on academic studies about a specific topic, summarize the data, etc. if you are able to help us develop this one and it meets our needs, we will also bring these other similar projects to youlet me know if you have any questions or feedback about what we are looking for",
+  "skill_tags": [
+   "Natural Language Processing",
+   "Machine Learning",
+   "Artificial Intelligence",
+   "Python",
+   "Deep Learning",
+   "Chatbot Development"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 18.0,
+   "max": 40.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-041",
+  "target_persona": "sample-web-dev",
+  "title": "Full-Stack Developer with Frontend Focus",
+  "description": "Looking for a Full-Stack developer for full time. Skilled in Laravel and focused on frontend, particularly in building landing pages. Must have good knowledge of HTML, CSS, and JavaScript. Experience with React or Vue.js is a plus. Should be able to manage projects from start to finish, ensuring responsive design. Portfolio of past work is beneficial. Good English and teamwork skills required",
+  "skill_tags": [
+   "Laravel",
+   "PHP",
+   "JavaScript",
+   "CSS",
+   "React"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 20.0,
+   "max": 30.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-042",
+  "target_persona": "sample-data-analyst",
+  "title": "Training on Power BI",
+  "description": "I am in search of someone who work with me directly for 2-5 hours to assist me in setting up a sales dashboard using Power BI. Although I have a basic understanding of how to use Power BI and have created some simple dashboards, I require guidance in comparing current data with Key Performance Indicators (KPIs) with pervious dates from previous years, months, and days. We have retail stores and I would like to be able to allow each store to look at their sales and look at all the stores.",
+  "skill_tags": [
+   "Microsoft Power BI",
+   "Data Analysis",
+   "Data Visualization",
+   "Microsoft Power BI Data Visualization"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 35.0,
+   "max": 60.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-043",
+  "target_persona": "sample-data-analyst",
+  "title": "Ebook on Business statistics",
+  "description": "This ebook should be aimed at Working professionals. The book should be in easy-to-understand language and should act as a ready reckoner. The book will be around 35000-50000 wordsFor this book, we are solely interested in proposals from people related to the field of Business statistics. As a prerequisite, we would want the bidder to prepare a rough draft of a detailed table of contents (TOC) covering the range of topics. We could set up a trial milestone for this and see if we are on the same page and then take it from there.Please note that all the illustrations/tables/charts could be handmade if the freelancer needs to save time.We also require additional content for the book like blogs, instructor resources, PowerPoints, which will be considered as part of the book and the details of which will be shared with you on DM once you get selected for the project.The freelancer needs to sign a contract that the content is not a copy-paste of an existing write-up and it is the original manuscript.If you are planning to use chatGPT, please do not apply for this project. We have softwares to check if you used any AI related app to submit the content.",
+  "skill_tags": [
+   "Statistics"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 1000.0,
+   "max": 1000.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-044",
+  "target_persona": "sample-ai-engineer",
+  "title": "Demo Connecting PyTorch, FastAPI, AWS",
+  "description": "I would like to learn to build a Machine Learning Application. Can you please create a prototype for me to learn?I want to learn how PyTorch, FastAPI would work on AWS.1. Create a PyTorch Model. It can be a simple linear regression2. Create a FastAPI Python Server that can do inference using this model.3. Dockerize the Server and Host the Docker on ECS Fargate4. You dont need to create Route53 and DNS. But please give examples on how I can call the server5. Please use CloudFormation or Terraform to create this AWS Stack.",
+  "skill_tags": [
+   "Amazon SageMaker",
+   "Python",
+   "PyTorch",
+   "Amazon Web Services",
+   "Amazon ECS"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 3.0,
+   "max": 40.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-045",
+  "target_persona": "sample-web-dev",
+  "title": "Wordpress plugin custom edits",
+  "description": "HelloI have this Favorites WP plugin installed on my site:[link] info can be found here[link] need to be able to manually input a number of favorites for each post from the post edit screen and reflect on the post page.I use custom post types using the CPT plugin so it must work with that as well.",
+  "skill_tags": [
+   "WordPress",
+   "PHP",
+   "WordPress Plugin"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 30.0,
+   "max": 30.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-046",
+  "target_persona": "sample-data-analyst",
+  "title": "Tech Support L2 - SQL Expert",
+  "description": "- Ownership of Application Support. Provide high-quality application support across a portfolio of applications utilized by our customers. Responsible for reviewing application error logs to diagnose the root cause of an issue and identify actions needed to remediate it.- Ticketing System Experience. Monitor, manage, and resolve support tickets received in our ticketing applications. Ensure the ticketing system is up to date with all support activities logged and documented- SQL Experience. Experience working in Oracle/MySQL/MSSQL database environments performing basic to moderate SQL queries. Comfortability with diving into the details whether in an application and/or databases.- Troubleshooting Skills. Analyze end-user or system-driven issues, diagnose them, identify the probable cause(s), identify potential solutions, follow escalation processes, implement solutions if applicable, and expedite resolution.Preferrably from the Philippines or India. Must be willing to work weekends.",
+  "skill_tags": [
+   "SQL",
+   "MySQL",
+   "Oracle",
+   "Windows Server"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 11.0,
+   "max": 14.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-047",
+  "target_persona": "sample-data-analyst",
+  "title": "Data analyst/SQL and Power BI Expert required",
+  "description": "I'm looking for a Data Analyst who can build a Power BI Data Dashboard for a company. Data Dashboard will be focused on Sales results and Customer loyalty KPIs.I'm looking for someone who can work as a team, is not afraid to look for and suggest solutions when not everything is clear and given, is punctual and humble, and a good communicator.This might turn into a long-term collaboration.",
+  "skill_tags": [
+   "Data Analysis",
+   "Microsoft Power BI",
+   "SQL",
+   "Data Visualization",
+   "Business Intelligence"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 25.0,
+   "max": 50.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-048",
+  "target_persona": "sample-web-dev",
+  "title": "Shopify Sales Funnel Creation",
+  "description": "We are seeking a skilled freelancer to assist us in creating a sales funnel for our Shopify store( Dried fruit & nut). The ideal candidate should have experience in Shopify development and a strong understanding of sales funnel optimization. The main responsibilities of this project include designing and implementing a visually appealing and effective sales funnel that captures customer attention, guides them towards making a purchase, and maximizes our sales potential. The successful candidate should be proficient in the following skills:- Shopify development- Sales funnel optimization- User experience design- Online retail store experienceIf you have a proven track record in creating successful sales funnels for Shopify stores and possess the required skills, we would love to hear from you.",
+  "skill_tags": [
+   "Shopify",
+   "ClickFunnels",
+   "Lead Generation",
+   "Facebook",
+   "Marketing Strategy"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 13.0,
+   "max": 26.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-049",
+  "target_persona": "sample-data-analyst",
+  "title": ".NET C#/SQL developer with react or readiness rapidly learn it",
+  "description": "Who you are:Bachelor or higher degree5+ years experience as software developerKnow and have experience with .NET, C#, REST API, Advanced SQL, MS SQL ServerAble to write frontend on vanilla JS or modern frontend frameworks. Know React or ready to learn it in a short time.Good to have experience in writing business applications, understand business processes in e-commerceYou must work alone. This project is not for agencies.What you will do:35-38 hours per week:Develop business application that automates warehouse and all other processes in ecommerce company. Support the new system after launch along with developing new functionality2-5 hours per week:Support existing legacy software until moving all functionality to the new systemWhat is inside of the new system:MS SQL, lot of stored procedures, dapper, c#, Web API, React-Admin, everything hosted in AzureStart your job application from phrase that you love sql.Work schedule:You will need to overlap Sydney time zone and be online from 9 till 17 AEST. Not necessary to work during given time. But need to present online and be ready for communication or to solve issues in reasonable time.",
+  "skill_tags": [
+   "React",
+   "SQL",
+   "C#",
+   "API",
+   ".NET Framework"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 25.0,
+   "max": 35.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-050",
+  "target_persona": "sample-web-dev",
+  "title": "Hosting of NodeJS service to AWS Lambda",
+  "description": "Make the Application live in AWS with Micro Service Architecture.What is already done -1. AWS infra is done for Web Application deployment and File Store.2. Mongo DB deployed as well.What is to be done?1. We have 4 Node JS web Services that need to be deployed in Lambda using ECS",
+  "skill_tags": [
+   "AWS Lambda",
+   "Node.js",
+   "Amazon Web Services",
+   "Amazon ECS for Kubernetes"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 80.0,
+   "max": 80.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-051",
+  "target_persona": "sample-ai-engineer",
+  "title": "Design the UX/UI for an AI-powered chatbot using Figma",
+  "description": "Our company is planning to integrate an AI-powered ChatBot feature on our website that will allow users to ask any questions they may have about our products and services. The main objective of this feature is to simplify the user experience and provide quicker access to information without the need to navigate through multiple pages. Additionally, we aim to capture the details of each user session to help our sales team provide personalized follow-ups.To make this happen, we need to build the logic and UX/UI for the ChatBot, as well as have Figma files ready for development across web, mobile, and tablet platforms. The main page will have a button or a search bar to redirect users to the page where the chat will be integrated into the UI.Before the ChatBot starts, we will ask for the user's name and email to capture data. This form will be integrated with our Hubspot. We will work closely with the designer to come up with the best flows and integrations to ensure a smooth and seamless user experience.",
+  "skill_tags": [
+   "Web Design",
+   "Figma",
+   "Prototyping",
+   "UX & UI",
+   "User Interface Design",
+   "AI Bot",
+   "GPT Chatbot"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 800.0,
+   "max": 800.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-052",
+  "target_persona": "sample-web-dev",
+  "title": "Change a WordPress site with and ad booking functionality",
+  "description": "Hello, I`m working for a bike manufacturing Startup.We are looking to restructure parts of our website, ad more links to redirect to the shop column and we need a form where customers can online book specific bikes at a specific rental shops on a specific date",
+  "skill_tags": [
+   "WordPress",
+   "Web Development"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 20.0,
+   "max": 40.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-053",
+  "target_persona": "sample-data-analyst",
+  "title": "Looker Studio Help / Training with Calculated Fields",
+  "description": "Looking for some help/training with blended data and calculated fields. I have some campaign data from our CRM (Saleforce), which has related tables of Tasks and Events/Meetings. I have created some calculated fields to count these activities based on a field within the Task or Event table. It is not working. Also looking for some help creating similar blended fields.Would like to learn where my mistakes are, so looking for a little training on the calculated field to be able to do more of these.Would expect this to take a few hours and would likely have additional follow-up questions, training, and engagement if interested, but not required.",
+  "skill_tags": [
+   "Looker Studio"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 45.0,
+   "max": 85.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-054",
+  "target_persona": "sample-data-analyst",
+  "title": "Data Analyst to analyze, clean and combine multiple csv data sets into a singular source of truth",
+  "description": "We are looking for a Data Analyst to analyze, clean and combine multiple csv data sets into a singular source of truth to prepare for a data migration for our company.We are migrating off of an old learning management system platform and have extracted a large dataset of user learning data (scores, courses, etc) from the previous providers xAPI data dump.We need to have this data analyzed due to some inconsistencies we noticed from another previous migration in summer of 2023. Therefore we have multiple datasets which need to be validated, cleaned and combined into a single source of truth so we can upload into our database in preparation for client migrations between platforms.",
+  "skill_tags": [
+   "Microsoft Excel",
+   "Data Entry",
+   "Data Analysis"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 50.0,
+   "max": 100.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-055",
+  "target_persona": "sample-data-analyst",
+  "title": "Looking For Expert Power BI Engineer To Build Reports",
+  "description": "Are you looking to get paid to build reports in Power BI?I am looking for an expert in Power BI to take data from a SQL database and create insightful reports to answer a list of mission critical business questions.If you have experience with Power BI, and SQL, then this will be a cakewalk for you because I have already built out the database you will use and will clearly define the charts and tables we'll need in each report.Still interested? Send a proposal today.",
+  "skill_tags": [
+   "SQL",
+   "Microsoft Power BI",
+   "Data Visualization",
+   "Data Analysis",
+   "Business Intelligence"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 50.0,
+   "max": 50.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-056",
+  "target_persona": "sample-web-dev",
+  "title": "Wordpress REST API quick update needed",
+  "description": "We have a script that was made by another developer. This script receives a list of posts to be published in JSON format. Right now, the script checks which posts are published and which are not, then creates the posts missing.We need to update the API so it deletes all posts and creates new posts with the ones that are in the JSON load that comes in.Should be a quick fix for some that knows what they're doing.",
+  "skill_tags": [
+   "WordPress",
+   "PHP",
+   "API",
+   "Web Development"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 25.0,
+   "max": 25.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-057",
+  "target_persona": "sample-web-dev",
+  "title": "Wordpress/WooCommerce Short Task Specialist",
+  "description": "I am looking for a skilled Wordpress/WooCommerce Short Task Specialist to tackle various technical tasks remotely. Responsibilities include implementing minor theme customizations, resolving technical issues, updating website content, and optimizing performance. Candidates must be proficient in HTML, CSS, and basic PHP, with a strong understanding of Wordpress and WooCommerce platforms. Effective problem-solving abilities, attention to detail, and remote work capabilities are essential. This freelance/contract position offers $100 per task. If you possess the necessary technical expertise and are interested in short-term opportunities, I encourage you to",
+  "skill_tags": [
+   "WordPress",
+   "WooCommerce",
+   "PHP",
+   "Web Development",
+   "WordPress Plugin",
+   "Web Design",
+   "HTML",
+   "JavaScript",
+   "CSS"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 100.0,
+   "max": 100.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-058",
+  "target_persona": "sample-data-analyst",
+  "title": "Data Analyst",
+  "description": "We are looking for a Data Analyst to join our team. The ideal candidate will have strong analytical skills and the ability to collect, organize, and analyze large volumes of data to inform decision-making processes. You will be responsible for designing and implementing data collection systems, performing statistical analysis, and creating visualizations to present findings. The successful candidate will possess excellent problem-solving skills, attention to detail, and the ability to work independently and collaboratively. A strong background in mathematics, statistics, and computer science is desired.",
+  "skill_tags": [
+   "Microsoft Excel",
+   "Data Analysis",
+   "Python",
+   "Data Entry",
+   "R",
+   "Data Mining",
+   "Data Visualization",
+   "Statistics",
+   "Data Science",
+   "Data Modeling"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 1007.0,
+   "max": 1007.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-059",
+  "target_persona": "sample-web-dev",
+  "title": "Seeking a Senior Front End Developer",
+  "description": "We are looking for a skilled frontend designer to help us improve the appearance and user experience of our homepage for our web application. As a Next.js web application, the frontend designer should have experience with React and JavaScript. The main task will involve updating the current homepage design to create a visually appealing and user-friendly interface. The successful candidate should possess strong skills in UI/UX design, along with proficiency in HTML, CSS, and JavaScript. The ability to work collaboratively with the development team and communicate design concepts effectively is also essential.Hiring Process follow:- Test Assessment- Sign NDA- Background Check- Behavioral Call with team members(including tech)- Final Call with CEOThe successful candidate will be a senior developer capable of bringing fresh ideas to the table while underlining the importance of performance and user experience. If you possess the skills and experience we're looking for and have a flair for creating visually appealing and highly functional web applications, we'd love to hear from you.",
+  "skill_tags": [
+   "React",
+   "TypeScript",
+   "Node.js",
+   "GitLab",
+   "JavaScript",
+   "Redux Saga"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 20.0,
+   "max": 60.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-060",
+  "target_persona": "sample-ai-engineer",
+  "title": "Chatbot Testing Web/Telegram/Facebook Messenger in Burmese",
+  "description": "Task DescriptionImagine you are a worker at a factory. Imagine an imaginative scenario about your working situation. Then fill out the survey. In the last question, you are asked if there is anything else, please add your scenario there. I will message you on upwork and tell you what your scenario is.Deliverables:Screenshots of your surveyFeedback from your side regarding typos, wrong/bad/weird translations, the content and any thoughts you want to share.",
+  "skill_tags": [
+   "Web Testing",
+   "Burmese",
+   "English",
+   "Facebook",
+   "Telegram"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 5.0,
+   "max": 5.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-061",
+  "target_persona": "sample-data-analyst",
+  "title": "Backend developer (no-code) with SQL skills",
+  "description": "Need a backend developer with good understanding of SQL and REST APIs to setup no-code/low-code API scrapers in Xano.io.Must have solid SQL skillsMust have database schema design skillsMust understand REST APIsExperience of no-code tools preferred.Xano.io experience ideal",
+  "skill_tags": [
+   "REST API",
+   "PostgreSQL",
+   "Database",
+   "Database Maintenance",
+   "SQL",
+   "JavaScript",
+   "API",
+   "Web Scraping"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 15.0,
+   "max": 25.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-062",
+  "target_persona": "sample-ai-engineer",
+  "title": "Fine tuning gpt or other LLM via python",
+  "description": "Assistance with the following: Write or Integrate code:Fine tune or train existing llm (open or private) on many legal clauses.Fine tuned model should ask specific question to tag the term in separate column by type based on match to trained clausesBased on tag type, model will then rewrite clause based on preferred drafting content based on classification.Preferred to use Azure OpenAi but open to falcon and other terms.Optional: propose how to pull token from MS Word, index, classify, rewrite with LLM, and re integrate into document.Optional: build table of original terms and revised versions based on training.",
+  "skill_tags": [
+   "AI Model Training",
+   "AI Model Development",
+   "Azure Machine Learning",
+   "Azure AI Vision",
+   "Python",
+   "Machine Learning",
+   "TensorFlow",
+   "Neural Network",
+   "Natural Language Processing",
+   "Deep Learning"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 30.0,
+   "max": 80.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-063",
+  "target_persona": "sample-data-analyst",
+  "title": "Ceate a HTML Dashboard for Animal disease surveillance early warning system",
+  "description": "Dashboard for an animal disease surveillance early warning system involves integrating various data sources and functionalities to provide real-time monitoring, alerting, and analysis capabilities. Below is an outline of the components and features that such a dashboard could include, designed to serve veterinarians, farmers, public health officials, and policy-makers.",
+  "skill_tags": [
+   "Dashboard",
+   "Google Maps",
+   "Web Design",
+   "HTML",
+   "JavaScript",
+   "Graphic Design",
+   "CSS",
+   "HTML5"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 500.0,
+   "max": 500.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-064",
+  "target_persona": "sample-web-dev",
+  "title": "Nextjs Developer having experience in Graphql and Directus",
+  "description": "For digitization of of CMS system of a university We are looking for a developer having experience in --Nextjs- Graphql- DirectusYou should be able to:--Write clean, efficient, and maintainable code adhering to industry best practices and coding standards.-Ensure the performance, security, and responsiveness of applications by conducting regular testing and optimization.-Troubleshoot and debug issues, addressing technical problems, and proposing effective solutionsshould be able to start the work immediately.Please describe your recent experience with such type of work.",
+  "skill_tags": [
+   "Next.js",
+   "Web Application",
+   "GraphQL",
+   "API"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 15.0,
+   "max": 25.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-065",
+  "target_persona": "sample-data-analyst",
+  "title": "Statistical Analysis of US Retail Data",
+  "description": "This is a max 2-day turnaround request; immediate availability is needed. You will receive a series of CSV files containing item, brand, and category info. I will provide you with a set of very specific insight requests, including but not limited to:- data summarization- distribution analysis-regression analysis- trend analysisI am capable of performing the analysis in Excel, but given the amount of data, it would be far faster to have someone perform the queries in R, Python or other such tool.Output-1. Summary tables of each requested deliverable, that I can drop into Excel and convert into charts and other visualizations. If the work goes well, I may ask you to perform the visualization step as well2. Written summary analysis addressing the specific requests / hypothesesData Summary (column headers)Geography | Category | Brand | Item Desc | 4-wk Ending Date | $s | Units | Promo Spend | DistributionAny demonstration you can provide regarding similar work done, particularly in Consumer-Packaged Goods (CPG) / retail settings is a big plus. Thank you very much for your time and consideration",
+  "skill_tags": [
+   "Exploratory Data Analysis",
+   "Business Intelligence",
+   "Statistics",
+   "Microsoft Excel",
+   "Quantitative Analysis",
+   "Analytics",
+   "Data Visualization",
+   "Data Analysis",
+   "Data Science"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 18.0,
+   "max": 50.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-066",
+  "target_persona": "sample-web-dev",
+  "title": "Graphic designer/web developer",
+  "description": "I need someone who can provide a map of the 5 boroughs with the option to add buildings and addresses to the map, including information of all aspects of the building. When you click on the map - it should show you all the options and building information added to the map through an input.Looking forward to speaking with someone who can have a conversation via a hone call to understand the vision of this website.This will be very similar to loopnet.comLet me know if you have any questions please.",
+  "skill_tags": [
+   "Landing Page",
+   "Signage",
+   "AI Image Generation",
+   "Sales & Marketing",
+   "Real Estate",
+   "Web Design",
+   "Graphic Design",
+   "Web Development"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 500.0,
+   "max": 500.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-067",
+  "target_persona": "sample-data-analyst",
+  "title": "Statistical analysis -- case-crossover design method",
+  "description": "Need a freelancer to complete a time-stratified case-crossover analysis. The variables will be event incidence vs. temperature.The data is currently in two Excel sheets (but 1 file) and will need to be transformed to be analyzed. Any statistical package can be used.The job will require:- A data output file- A word file of steps used- A small paragraph (2-3) lines of interruptionThere is a 2-3 day deadline/turnaround.Thank you for applying.",
+  "skill_tags": [
+   "Statistics",
+   "IBM SPSS",
+   "Data Analysis",
+   "R",
+   "Microsoft Excel",
+   "Quantitative Analysis"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 65.0,
+   "max": 65.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-068",
+  "target_persona": "sample-web-dev",
+  "title": "Build WordPress site for trucking business",
+  "description": "Looking for web designer who can wipe up a simple website using WordPress that's modern and stands out in 2 weeks.Industry: TruckingAudience: B2BRequirements: Homepage, About Us, Partner logos, responsive for mobile viewing, company achievements, contact us, address, logo, trucking imageryDeliverable: website, mobile siteYou would be working independently but collaborating with our internal marketing consultant and CEO at each stage of the build.Proactive and communicative are important qualities we are looking for as we will be working virtually.Please share your portfolio when submitting proposal. We would like to see examples of website builds.We would love to continue working together after this first version. of the website if we are happy with end result. We may have other design needs as well.",
+  "skill_tags": [
+   "User Flow",
+   "WordPress",
+   "Visual Communication",
+   "Web Development",
+   "Web Design"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 500.0,
+   "max": 500.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-069",
+  "target_persona": "sample-web-dev",
+  "title": "Redesign of Shopify Store",
+  "description": "I have set up a new German language Shopify shop but I am now particularly proficient in creating shop designs. I did some work but I am not content with it, therefore I wonder if you could help me with improving the design of my shop.The main task at hand is to redesign the store with a particular focus on mobile.There are two important issues besides redesigning the store:1) Variations of productsThere are some products with two and others with three variations. I completed the products but the variations are not presented in an attractive way in the store. Presently it is rather confusing for users which should be corrected ot make the shop and especially the product selection easy to navigate.2) Upload of photo and text by userAll users must be able to upload a photo and a name to personalize the product. Besides this there is an additional possibility to personalize the product which requires the user to give three to six short combinations of a very short text (one to two words) and a short text (one to four words).This functionality has to be integrated into the order process.If you are interested in working on this please let me know and I will send you the URL of my store and some additional important information.Greetings,Josef",
+  "skill_tags": [
+   "Shopify",
+   "Shopify Templates",
+   "Ecommerce Website Development",
+   "Shopify Theme"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 150.0,
+   "max": 150.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-070",
+  "target_persona": "sample-data-analyst",
+  "title": "Data analyst / Inventory management - Marketplaces",
+  "description": "Role Overview:As a Marketplace Analyst, you will play a crucial role in driving our clients' success across various marketplaces. Your primary responsibility will be to gather, analyse, and interpret data to identify growth opportunities, optimise returns, and ensure efficient inventory management. You will be expected to deliver insightful weekly reports to our clients, highlighting key performance metrics, market trends, and actionable strategies for continued growth.Key Responsibilities:Conduct detailed data analysis on sales, customer behaviour, market trends, and competitor activities across multiple marketplaces.Develop and present comprehensive weekly reports to clients, offering insights into performance metrics, growth opportunities, and recommendations for optimisation.Manage and optimise inventory levels across platforms to ensure availability, reduce holding costs, and prevent stockouts.Work closely with the marketing team to analyse campaign performance and suggest adjustments to improve ROI.Identify and monitor key performance indicators (KPIs) for each client account, setting benchmarks for success and areas for improvement.Stay up-to-date with marketplace policies, algorithm changes, and industry best practices to advise clients effectively.Requirements:Proven experience as a data analyst or similar role, preferably within the e-commerce or online marketplace sector.Strong analytical skills with the ability to collect, organise, analyse, and disseminate significant amounts of information with attention to detail and accuracy.Proficient in data analysis tools (e.g., Excel, Google Analytics, SQL) and marketplace management software.Experience with major online marketplaces such as Amazon, Bol.com, Kaufland, Otto, and Cdiscount.Excellent communication and presentation skills, with the ability to translate complex data into actionable insights for clients.Self-motivated and able to work independently, managing multiple projects and deadlines effectively.",
+  "skill_tags": [
+   "Amazon",
+   "Amazon FBA Product Research",
+   "Amazon FBA",
+   "Data Entry",
+   "Inventory Management",
+   "Data Analysis"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 10.0,
+   "max": 50.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-071",
+  "target_persona": "sample-web-dev",
+  "title": "Wordpress web developer",
+  "description": "I need someone to make minor copy and image changes to solarshed.com.au. Including:AddressAdd to \"Partners we work with section\"Offerings – add photosCo2 offset - update numberI will share specifics backend details when job is confirmed.I need the job completed ASAP.",
+  "skill_tags": [
+   "WordPress",
+   "Web Development",
+   "Website"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 15.0,
+   "max": 27.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-072",
+  "target_persona": "sample-ai-engineer",
+  "title": "GPT or Machine Learning Chatbot Developer",
+  "description": "We are seeking a skilled and experienced developer to build a GPT or machine learning chatbot. The chatbot should be capable of engaging in natural language conversations and providing accurate responses based on the input received. The ideal candidate should possess the following skills:- Proficiency in developing chatbots using GPT and machine learning techniques- Strong understanding of natural language processing- Experience in training and fine-tuning machine learning models- Ability to integrate the chatbot into existing systemsThis is a medium-sized project with an estimated duration of 1 to 3 months. We are seeking an expert level developer who can deliver high-quality and efficient solutions.",
+  "skill_tags": [
+   "Machine Learning",
+   "Artificial Intelligence",
+   "Python",
+   "Natural Language Processing",
+   "TensorFlow"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 2500.0,
+   "max": 2500.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-073",
+  "target_persona": "sample-web-dev",
+  "title": "Stylish Wordpress website for innovative product launch. Fluent English & Spanish required.",
+  "description": "I like to create small defined work packages and go along completing and paying for them with my collaborators; everybody happy. First we build the skeleton idea for the website, look at design alternatives, and put out an unpublished first look. We then plan for later development, which might be immediate, or postponed for later. As I have a product prototype in development, what we say and how we present ourselves will be somewhat fluid, thus the step-wise approach. Hosting company will be contracted in Spain (Hostinger), thus need for written Spanish skills. Website will be English only at first, later multilingual. Se habla español. I need a stunning design and someone clever and quick at grasping concepts in science and technology (not IT). AI tools accepted, with reservation. Does not lead to a job, but can lead to some decent work for a while and a great reference for your market... assuming you can ace this challenge.",
+  "skill_tags": [
+   "Website",
+   "Mockup",
+   "Icon Design",
+   "WordPress",
+   "Graphic Design",
+   "Web Design",
+   "Search Engine Optimization"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 15.0,
+   "max": 30.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-074",
+  "target_persona": "sample-data-analyst",
+  "title": "SEO Keyword Data Analysis Specialist Needed",
+  "description": "We are seeking a highly skilled SEO specialist or keyword research analyst to assist us in organizing and refining the data we've gathered from our top competitors. We have already extracted all the keywords and top pages from our competitors into Excel files, and we need someone to refine the keyword list, remove unnecessary or irrelevant keywords, and organize the data for further analysis.Responsibilities:Review the Excel files containing the extracted keywords and top pages from our top competitors.Refine the keyword list by removing duplicates, irrelevant terms (e.g., branded keywords, location-specific keywords), and other unnecessary keywords.Organize the refined keyword list into a structured Excel file, including columns for keyword, search volume (if available), and any additional relevant data.Create a second tab in the Excel file to list the most viewed pages from all competitors, along with their main keyword and URL, and corresponding search volume (if available).Ensure that the data is accurately organized and formatted for easy analysis and reporting.Requirements:Proven experience in SEO keyword research and data organization.Strong proficiency in Excel, including data manipulation, sorting, and filtering.Attention to detail and ability to remove duplicates and irrelevant keywords effectively.Ability to deliver accurate and well-organized results within the specified timeframe.Good communication skills and responsiveness to feedback and inquiries.",
+  "skill_tags": [
+   "Content SEO",
+   "SEO Keyword Research",
+   "SEO Audit",
+   "Competitive Analysis",
+   "Data Analysis"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 10.0,
+   "max": 30.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-075",
+  "target_persona": "sample-web-dev",
+  "title": "Shopify Landing Page Modifications",
+  "description": "This is my product page[link] my product page landing page i want the gallery to behave like here[link] I want the main image always to be the main image of the product, not the variant image.2. When I select a variant I want the main image to stay the same3. When I select a variant I want the box to have a border like on the second website I sent you.Can you do this? :)",
+  "skill_tags": [
+   "Shopify",
+   "Web Design",
+   "Web Development",
+   "Landing Page",
+   "Shopify Templates",
+   "Shopify Theme",
+   "HTML5",
+   "HTML",
+   "CSS",
+   "Graphic Design"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 13.0,
+   "max": 26.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-076",
+  "target_persona": "sample-data-analyst",
+  "title": "Power BI Developer for Candidate Screening Management Dashboard",
+  "description": "We are looking for a Power BI developer to move an existing dashboard that is used for candidate screening management to a new environment. The dashboard is connected to SharePoint lists and Dataverse, where we store the information of our candidates, their applications, and their assessments. The data structure is similar in the new environment, but some new fields have been added, so you will need to account for those and make some minor modifications to filters and visuals. About 85% of the dashboard will be the same as the original one.The dashboard helps us to track the status of our candidates, their scores, and their feedback. It has various charts, tables, and slicers that allow us to filter the data by job, stage, source, interviewer, and date range.To apply for this job, you should have the following qualifications:- Experience in developing Power BI dashboards and reports using SharePoint lists and Dataverse as data sources- Knowledge of Power Query, DAX, and Power BI Desktop- Ability to work with complex data models and relationships- Attention to detail and quality- Good communication skills and responsiveness",
+  "skill_tags": [
+   "Microsoft Power BI",
+   "Data Visualization"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 350.0,
+   "max": 350.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-077",
+  "target_persona": "sample-data-analyst",
+  "title": "Web Application Dashboard",
+  "description": "I have attached the project requirements for your review. I have also attached an Excel file that lists all the columns along with their functionalities. It might seem high-level at this point, but trust me, it's basic and straightforward. We can go through it in detail once we decide on a go/no-go decision.This project is just an MVP version, which will be used temporarily for the next 1-2 years. After this period, we plan to work on expanding this MVP into a full-fledged product. I have drafted the UI/UX to facilitate the development process:[link] expected project completion timeline ranges from 20 to 30 days. If you have any web application developed, please send that along with your proposal.",
+  "skill_tags": [
+   "Microsoft Azure",
+   "Web Application",
+   "Web Development",
+   "MySQL",
+   "JavaScript",
+   "HTML5",
+   "CSS",
+   "MERN Stack",
+   "MEAN Stack"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 550.0,
+   "max": 550.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-078",
+  "target_persona": "sample-data-analyst",
+  "title": "ETL ODI TPM- 8+ Yrs",
+  "description": "We are looking for ETL ODI Developer for long term contract role who can support us 8 hours a day from Mon- FridayExperience 7+ yearsLong TermWork Hours 10.30 am – 07.30 pm ISTRemoteKey Skills :• 7 + years’ experience in building function & store procedure using ODI too and 3+ Years in Project Management• Strong in Agile, JIRA• Design Data warehouse table and applicable documentation.• Develop table creation scripts and execute the scripts for the Database Administrator (DBA).• Analyze data sources and determine data relationships to pair with the business requirements documentation (BRD).• Familiarity with data quality issues and Exact, Transform, Load (ETL) processes• Design and develop Extract Load Transform (ELT) process and load data from source tables into staging tables and then into target fact and dimension tables utilizing Oracle Data Integrator (ODI).• Validate data loaded into various tables utilizing Structured Query Language (SQL) and other analysis.• Knowledge and understanding of the applicable tools and practices used in data governance including query and data profiling techniques• Proven skills in data analysis – including queries to calculate data quality.• Solid written, verbal, and analytical skills• Strong research and problem determination and solution skillInterested candidates please share your resume",
+  "skill_tags": [
+   "ETL",
+   "Oracle Data Integrator",
+   "Project Management"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 15.0,
+   "max": 20.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-079",
+  "target_persona": "sample-web-dev",
+  "title": "Upgrade Laravel Project from Version 5 to Version 10",
+  "description": "I am looking for an experienced Laravel developer to upgrade my old Laravel project from version 5 to version 10, ensuring compatibility with PHP 8. The successful candidate will be responsible for updating the project to the latest stable version, ensuring optimal performance and security. The main requirements for this job include:- Strong knowledge of Laravel framework- Experience with Laravel version 10- Proficiency in PHP 8- Familiarity with updating and migrating projects from older versions- Ability to test and debug the upgraded projectThis is a medium-sized project, expected to be completed within 1 to 3 months. I am seeking an intermediate-level developer who can effectively upgrade my Laravel project to the latest version and ensure its compatibility with PHP 8. Please submit your application with relevant skills and experience in Laravel development. I look forward to working with a skilled developer who can deliver a stable and performant upgraded project.",
+  "skill_tags": [
+   "PHP",
+   "Laravel",
+   "MySQL",
+   "Web Development"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 15.0,
+   "max": 35.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-080",
+  "target_persona": "sample-ai-engineer",
+  "title": "Machine Learning Researcher",
+  "description": "We are seeking a skilled Machine Learning Researcher to conduct research in the field of Machine Learning. The ideal candidate should have a strong background in research and experience in machine learning algorithms and models. The researcher will be responsible for exploring and implementing cutting-edge machine learning techniques to solve complex problems. The candidate should also have experience with data analysis, statistical modeling, and proficiency in programming languages such as Python or R. Strong analytical and problem-solving skills are essential for this role.",
+  "skill_tags": [
+   "Data Analysis",
+   "Machine Learning",
+   "Python",
+   "Data Mining",
+   "Data Science"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 2300.0,
+   "max": 2300.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-081",
+  "target_persona": "sample-ai-engineer",
+  "title": "Image processing & deep learning \\ classification",
+  "description": "i have data images (1000) of fruit in 4 grade want to build model to classify them but the image need to preprocess first ,cuse the quality of images is high , also can classify depending in the size of the fruit by calculating the areacould you help me with thatthankssuliman",
+  "skill_tags": [
+   "Computer Vision",
+   "Deep Learning",
+   "TensorFlow"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 100.0,
+   "max": 100.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-082",
+  "target_persona": "sample-data-analyst",
+  "title": "Full Stack Developer for Large Dashboard Development",
+  "description": "We are in search of a skilled Full Stack Developer to take charge of developing a substantial dashboard. This project involves creating a comprehensive dashboard with a focus on functionality, user experience, and seamless integration. The selected developer will play a crucial role in crafting an intuitive and efficient interface, utilizing a technology stack comprising React for the front end, Node for the back end, and PostgreSQL for database management.Responsibilities:Collaborate with the project team to understand requirements and objectives.Design and implement a robust and scalable dashboard using React for the front end.Develop backend functionalities using Node.js to ensure seamless data flow and processing.Integrate and manage data storage efficiently with PostgreSQL.Ensure responsive design and cross-browser compatibility for optimal user experience.Collaborate with UX/UI designers to enhance the visual appeal and usability of the dashboard.Implement data visualization tools and features to facilitate easy comprehension of complex information.Conduct thorough testing to identify and address any bugs or issues.Key Skills:Proficient in React for front-end development.Strong expertise in Node.js for back-end development.Experience with PostgreSQL for effective data management.Full-stack capabilities with a focus on creating user-friendly interfaces.Familiarity with responsive design principles.Excellent problem-solving skills and attention to detail.Tech Stack:Front End: ReactBack End: Node.jsDatabase: PostgreSQLAdditional Information:Project Type: Large dashboard development.Duration: Long-term engagement.Technology Stack: React, Node.js, PostgreSQL.If you are a passionate Full Stack Developer looking for an exciting project involving the development of a large dashboard, we invite you to apply. We are eager to welcome a talented developer to contribute to the success of this project.",
+  "skill_tags": [
+   "Proficient in React for front-end development.Strong expertise in Node.js for back-end development.Experience with PostgreSQL for effective data management.Full-stack capabilities with a focus on creating user-friendly interfaces.Familiarity with responsive design principles.Excellent problem-solving skills and attention to detail.Tech Stack:Front End: ReactBack End: Node.jsDatabase: PostgreSQLAdditional Information:Project Type: Large dashboard development.Duration: Long-term engagement.Technology Stack: React",
+   "Node.js",
+   "PostgreSQL.If you are a passionate Full Stack Developer looking for an exciting project involving the development of a large dashboard",
+   "we invite you to apply. We are eager to welcome a talented developer to contribute to the success of this project.Hourly Range: $25.00-$50.00Posted On: February 16",
+   "2024 15:54 UTCCategory: Full Stack Development"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 25.0,
+   "max": 50.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-083",
+  "target_persona": "sample-ai-engineer",
+  "title": "Generative AI NLP developer",
+  "description": "Key responsibilities:- Leverage LLMs (commercial or open-source) to develop an online healthcare application for consumers.- Work with 3rd party APIs to create a unified customer experience.- Implement web application that allows for users to sign-in.- Continuously test, refine, and enhance the AI model's performance and the web platform's functionality based on user feedback.Qualifications:- Proven experience in GenAI application development, inc. proficiency with LangChain and Azure Cognitive Services.- Strong proficiency in web development (HTML, CSS, JavaScript) and React.- Web development tools (Node.js, Git) are a must.- Strong proficiency with API integration, and SSO capabilities.",
+  "skill_tags": [
+   "Natural Language Processing",
+   "Generative AI",
+   "Avatar",
+   "React",
+   "Web Development"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 18.0,
+   "max": 40.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-084",
+  "target_persona": "sample-web-dev",
+  "title": "Wordpress expert",
+  "description": "We are seeking a talented WordPress developer to design and develop a visually stunning and user-friendly website that effectively showcases our writing services. The ideal candidate should have a strong understanding of WordPress and proficiency in front-end development tools and technologies. The developer will be responsible for creating custom themes, implementing plugins, and optimizing website performance. Attention to detail and the ability to create responsive designs that enhance the user experience are essential. This project requires strong communication skills and the ability to work collaboratively with our team to meet project deadlines.",
+  "skill_tags": [
+   "WordPress",
+   "Web Development",
+   "PHP",
+   "CSS",
+   "JavaScript",
+   "Web Design",
+   "HTML",
+   "WooCommerce",
+   "MySQL",
+   "HTML5"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 15.0,
+   "max": 27.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-085",
+  "target_persona": "sample-web-dev",
+  "title": "Shopify Site Fix and Inventory Assistance",
+  "description": "We are in need of a skilled professional who can assist us in fixing issues with our Shopify website and managing its inventory. The selected candidate will be responsible for troubleshooting and resolving technical issues, as well as ensuring accurate inventory management. The ideal candidate should possess the following skills:- Strong experience with Shopify platform- Proficiency in HTML, CSS, and JavaScript, Liquid- Familiarity with inventory management systems- Attention to detail and excellent problem-solving skillsWe are looking for an intermediate level expert who can effectively address our website issues and optimize our inventory management system fairly quickly.",
+  "skill_tags": [
+   "Liquid",
+   "Shopify",
+   "Web Development",
+   "Web Design",
+   "HTML",
+   "Ecommerce Website Development",
+   "Shopify Apps"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 13.0,
+   "max": 26.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-086",
+  "target_persona": "sample-web-dev",
+  "title": "Looking for .NET Full Stack Developer",
+  "description": "Looking for a full stack developer to join our team and support us in the development of a cloud IoT solution.Responsibilities- Full stack development of a cloud based web application- Testing of new and existing features- Bugfixing- Executing deployments of the application and monitoring of its operation- Writing documentation and knowledge exchange with the other team membersQualifications- At least 2 years of experience in frontend development with Blazor Web Assembly- At least 4 years of experience in backend development with ASP.NET- Experience with REST and gRPC APIs- Experience with NoSQL databases like Cosmos DB- Experience with Azure- Familiarity with Git- Excellent communication and problem solving skills- A passion for building high-quality software- At least 4 years of experience working in SCRUM Teams- Good knowledge of EnglishBonus- Knowledge of Bicep and Azure DevOps pipelines for deployment in Azure- Knowledge of Azure IoT Hub and Azure IoT Edge- Bulgarian",
+  "skill_tags": [
+   "Microsoft Azure",
+   "C#",
+   "ASP.NET",
+   "Blazor"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 20.0,
+   "max": 50.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-087",
+  "target_persona": "sample-data-analyst",
+  "title": "Power BI Role Creation",
+  "description": "We are looking for a Power BI expert who can assist us in role creation within the Power BI platform. The responsibilities of this role will include designing and implementing user roles, defining data-level security policies, and managing access controls within Power BI. The ideal candidate should have a strong understanding of Power BI and experience in creating and managing roles within the platform. The ability to collaborate with other team members and communicate effectively is also important.Skills required:- Power BI- Role creation- Access control- Data-level security- Collaboration",
+  "skill_tags": [
+   "Microsoft Power BI",
+   "Data Analysis",
+   "Data Visualization",
+   "Microsoft Excel"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 20.0,
+   "max": 49.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-088",
+  "target_persona": "sample-data-analyst",
+  "title": "Pivot table, Charts and Splicer Expert. Want to make dashboard from my dataset",
+  "description": "I have a data set in tabular data format. It is our KPI's and key metrics. I want to make a monthly dashboard that visualizes our metrics and can update when I switch the date range.I have a basic understanding of pivot tables and splicers and charts. Just looking for someone who is really good at making pivot tables, charts and splicers in google sheets.I want to pick their brain for 30 minutes to figure out how the best way to build these charts!",
+  "skill_tags": [
+   "Google Sheets",
+   "Data Visualization",
+   "Google Charts"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 50.0,
+   "max": 70.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-089",
+  "target_persona": "sample-data-analyst",
+  "title": "Marketing Specialist with print, web design, social media, data analysis, and email segmentation skills",
+  "description": "We are looking for a skilled marketing professional who can handle various marketing tasks and deliver exceptional results. The ideal candidate will have expertise in the following areas:- Print marketing: design and print collateral such as brochures, flyers, posters, and business cards- Web design: create visually appealing and user-friendly websites, microsites, and landing pages- Social media management: develop and implement social media marketing strategies to increase brand awareness and engagement- Data analysis: analyze data to identify market trends, track performance, and make informed decisions- Email segmentation: segment and target specific audiences with personalized emails to drive conversionsSkills required:- Proficiency in graphic design software such as Adobe Photoshop and Illustrator- Knowledge of HTML, CSS, and JavaScript- Experience with social media platforms- Strong analytical skills- Excellent communication and collaboration skillsWe are a creative team, always looking for people who are willing to work and always needing to be 100% realistic.Please send your resume and a few samples of your previous work to apply. Thank you!We are ready to start immediately.",
+  "skill_tags": [
+   "Marketing Strategy",
+   "Lead Generation",
+   "Content Writing",
+   "Social Media Marketing",
+   "Graphic Design"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 15.0,
+   "max": 50.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-090",
+  "target_persona": "sample-ai-engineer",
+  "title": "Machine Learning Specialist Needed to Product Recommendation Engine",
+  "description": "Looking for a Data / Machine Learning Specialist who can help us build an email newsletter subscriber product recommendation engineWe have a database of approx 4m email newsletter subsribers and for each of them we have subscription date, all the open and click data (engagement data) as well as purchase data(in other words, we know what they engaged/didn't engage with, what they were interested in to open/click on but not interested in enough to purchase and what they actually bought etc)We would need someone to help us build a model to help us predict the product that's most likely to convert with each subscriber, the second most likely product to convert, and so on - so we can use this model output to predict what campaigns to send each subscriber, and whenThe output of the first iteration should be a csv file with one row per email subscriber and on that row the most likely product to convert, the second most likely etcWe are looking to set this up as a fix price milestone on Upwork PLUS a bonus component as a function of the improved results we get out rolling this out to our subscriber baseWe can also send you an NDA for signature so you can start taking a look at the sample data for you to get a better idea of the projectYou MUST be familiar with email marketing / and online/ecommerce product recommendation enginesPlease provide examples of similar work you have done in the past for your applicatioon to be consideredThanks",
+  "skill_tags": [
+   "Predictive Model",
+   "Data Analysis Consultation",
+   "Data Analysis",
+   "Data Science",
+   "Statistics",
+   "Machine Learning",
+   "Data Mining"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 11.0,
+   "max": 50.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-091",
+  "target_persona": "sample-data-analyst",
+  "title": "YouTube Short Creation for SQL Based Channel",
+  "description": "I need to have someone who will create YouTube Shorts based on SQL tutorials. You do not need to use voice just create shorts and script. You will need to provide a short script for me to read. We can work together on the topics. You can use MYSQL or Microsoft SQL Server Studio. You can see my channel and shorts here:[link]",
+  "skill_tags": [
+   "YouTube Shorts",
+   "SQL"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 10.0,
+   "max": 15.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-092",
+  "target_persona": "sample-data-analyst",
+  "title": "Webflow user dashboard with memberstack",
+  "description": "Here's a loom of me rambling about what we're trying to do. --[link] dashboard with memberstack in webflow so that our customers can see their past orders, and when they click re-order it's just going to send us a notification for that order letting us know they're interested in re-ordering. The form complete should just say \"Awesome! We'll be in contact within 24 hours to get the sizes you need!\"",
+  "skill_tags": [
+   "Webflow",
+   "Web Development",
+   "JavaScript"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 40.0,
+   "max": 70.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-093",
+  "target_persona": "sample-data-analyst",
+  "title": "Qualitative Data Analyst",
+  "description": "Qualitative data analysis, preferably using Groenland's Matrix Method. The recordings are already transcribed and codes created in Astlas.ti. I will require the analysis and statistics on the data collected, insights and data interpretations into the responses given. There are a total of 12 transcriptions being used. Looking at specific research questions posted, and finding the similarities and creating themes/categories.",
+  "skill_tags": [
+   "Data Analysis",
+   "Qualitative Research",
+   "Analytics",
+   "Data Modeling",
+   "Microsoft Excel",
+   "Data Entry",
+   "Academic Research",
+   "Statistics"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 20.0,
+   "max": 30.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-094",
+  "target_persona": "sample-ai-engineer",
+  "title": "AI Engineer",
+  "description": "I am looking to hire an expert AI Developer to work with my development team based in NZ to build a new application for my recruitment business. I am looking for a real expert in this field who is able to share their knowledge and collaborate as part of the project team.The application will use media data to recommend to companies the best platforms to book their recruitment advert. We have specs for the UI and UX development, but need expertise in the AI Functionality.Development will commence in January 2024 and run for approximately 3 months full time. There may be opportunities for ongoing work thereafter.You must be available to work NZ hours, 10am to 6pm Monday to Friday. Please include with your application examples of other AI applications you have built, or been part of building.",
+  "skill_tags": [
+   "AI App Development",
+   "AI Development",
+   "Artificial Intelligence",
+   "Machine Learning",
+   "Deep Learning"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 25.0,
+   "max": 50.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-095",
+  "target_persona": "sample-web-dev",
+  "title": "Shopify Store Design",
+  "description": "We're hiring a skilled Shopify designer to craft an engaging e-commerce site for our client, focusing on one product. Responsibilities include customizing layouts, integrating apps, and ensuring mobile responsiveness. Requirements: Shopify expertise, design flair, and strong communication. Showcase your portfolio and join us in creating standout online stores!",
+  "skill_tags": [
+   "Shopify",
+   "Shopify Templates",
+   "Web Development",
+   "Web Design",
+   "Shopify Theme"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 500.0,
+   "max": 500.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-096",
+  "target_persona": "sample-web-dev",
+  "title": "Shopify designer and develpoer",
+  "description": "I hope you have read my brief :)*I need a expert the shopify designer and graphics person to create a 10 times better website than this [link] -we need fresh graphics.This is mainly a graphics job and just setting up the website. no product need to be uploaded. I just need someone to set up the website and the pages and the graphics. very simple website -we just need to make it look good and set it all upwe need to make it 10 times better than this website, and you can use all the data from the website - need a Shopify expert in design and graphics to craft a website that surpasses the quality of [link] Importantly, there's no need for product uploads; my focus is on having someone proficiently set up the website, design pages, and incorporate graphics. -Website set up is straightforward as we will have to install the theme. Anyhow, all we need is the graphics and the design of the website reason being I have gave you the proposed budget -look athow bold and morderWe also would need someone to plan all the sections needed on the homepage for the best customer experience and product pages-our budget is $400[link]",
+  "skill_tags": [
+   "Shopify",
+   "Web Design",
+   "Web Development",
+   "Graphic Design",
+   "Shopify Templates",
+   "Shopify Theme",
+   "HTML",
+   "Adobe Photoshop",
+   "CSS"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 400.0,
+   "max": 400.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-097",
+  "target_persona": "sample-ai-engineer",
+  "title": "AI RAG Development and iteration",
+  "description": "I am adding an AI component to my existing web based company which services lawyers.I have a basic LLM RAG setup and I need the following done:Phase 1:- Update the current file ingestion code- Optimize chunking strategy for my data set and use case- Optimize embedding storage and setup for my data set and use case (e.g. what meta-data to add etc.).Phase 2:- Optimize PDF parsingPhase 3:Ideally this is the same person as 1 and 2 but ok if not. If you can only do 1 and 2 STILL apply.- Integrate the above with front-end (minimal integration initially as we test with customer)- Scale the above LLM architecture to support small number of users as part of MVP - You should not overfitted the solution, to support 1m customers.There will be additional phases beyond this. I am hoping to find someone I can work with longer termAbout you:-You must have deep knowledge with building RAGs (optimizing embedding and chunks). Don't even apply otherwise.You must be a good communicator.",
+  "skill_tags": [
+   "Artificial Intelligence",
+   "Python",
+   "Full-Stack Development",
+   "Node.js"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 18.0,
+   "max": 45.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-098",
+  "target_persona": "sample-web-dev",
+  "title": "Single Page Website / Shopify store",
+  "description": "Hello!I would like to create a single page website which will be hosted on shopify. I have a clear idea of how I want it to look but need a talented designer/developer to help make it happen.This should be a very simple project for the person with the right skills.",
+  "skill_tags": [
+   "Shopify",
+   "Web Development",
+   "Web Design"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 200.0,
+   "max": 200.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-099",
+  "target_persona": "sample-data-analyst",
+  "title": "Report dashboard with domo",
+  "description": "- Dashboard report with domo, with provided json endpoint services.- Create standard dashboard template/view with 2 reports (specs would be provided before contract signed)- Integrate dashboard into existing site- Integrate domo design view into existing website for customer to create/save their own reports",
+  "skill_tags": [
+   "API Integration",
+   "Domo",
+   "Data Visualization"
+  ],
+  "is_hourly": false,
+  "budget": {
+   "min": 100.0,
+   "max": 100.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ },
+ {
+  "job_id": "real-100",
+  "target_persona": "sample-ai-engineer",
+  "title": "PyTorch Developer",
+  "description": "We are seeking a skilled PyTorch developer to join our team. The ideal candidate should have a strong background in machine learning and deep learning frameworks. The main responsibilities will include developing and implementing PyTorch-based models and algorithms for various projects. The developer should also have experience in data preprocessing, feature engineering, and model evaluation. Strong problem-solving skills and the ability to work independently are essential. The successful candidate will collaborate with cross-functional teams to develop innovative solutions that meet the project objectives.",
+  "skill_tags": [
+   "PyTorch",
+   "Python",
+   "Neural Network",
+   "Deep Learning",
+   "Machine Learning",
+   "pandas"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 16.0,
+   "max": 140.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-101",
+  "target_persona": "sample-ai-engineer",
+  "title": "AI developer to build minimum viable product",
+  "description": "We are a digital agency with 13 people focused on nonprofits.I am seeking a web developer to build a minimum viable product that would create a campaign brief for an email campaign. The campaign brief would include:- Key Messages per email- Schedule (ex 4 emails sent on this day at this time)- Imagery per email- Calls to Action per emailI am curious what this developer would recommend on how to create this. Do we integrate with OpenAI or Gemini? Can we input our past work to “train” the model?I would like to just build a simple product, that we can use internally, it does not need to be pretty. If it is successful, we can look at commercializing it for our customers.Please respond with an estimate of number of hours to make a basic product.Thank you!",
+  "skill_tags": [
+   "Web Application",
+   "Artificial Intelligence",
+   "API"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 15.0,
+   "max": 35.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "dev"
+ },
+ {
+  "job_id": "real-102",
+  "target_persona": "sample-ai-engineer",
+  "title": "Machine Learning Specialist - Pulp & Paper Mill Industry",
+  "description": "Position Overview: We are currently seeking a highly skilled Machine Learning Specialist with a strong background in implementing projects specifically in the Pulp & Paper Mill sector. This role is ideal for individuals who are passionate about leveraging their Machine Learning expertise to drive innovation and efficiency in this unique industry.Key Responsibilities:Develop and implement Machine Learning models and algorithms tailored to the needs of the Pulp & Paper Mill industry.Analyze large datasets to identify trends and insights relevant to the sector.Collaborate with cross-functional teams to integrate Machine Learning solutions into broader business processes.Continuously update knowledge of the industry's trends and advancements to ensure cutting-edge solutions.Qualifications:Proven expertise in Machine Learning, evidenced by previous project implementations in the Pulp & Paper Mill sector.Strong analytical skills with the ability to work with complex data.Excellent communication and teamwork abilities.Bachelor’s or Master’s degree in Computer Science, Data Science, or a related field. A Ph.D. is preferred.Demonstrable experience with relevant use cases in the Pulp & Paper Mill industry.Application Process: Interested candidates who meet the above criteria are encouraged to submit their application, including a resume and a portfolio showcasing relevant industry-specific projects.Please note that applications will be considered only from candidates who have direct experience and use cases in the Pulp & Paper Mill industry. We kindly request those without this specific experience to refrain from applying.",
+  "skill_tags": [
+   "pandas",
+   "Machine Learning",
+   "Data Science",
+   "Python"
+  ],
+  "is_hourly": true,
+  "budget": {
+   "min": 30.0,
+   "max": 100.0,
+   "currency": "USD"
+  },
+  "connects_cost": 8,
+  "split": "test"
+ }
+]

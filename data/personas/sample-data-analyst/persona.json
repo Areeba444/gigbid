@@ -2,8 +2,8 @@
   "freelancer_id": "sample-data-analyst",
   "display_name": "Marcus Vance",
   "headline": "Senior Data Analyst & Analytics Engineer",
-  "hourly_rate_usd": 50,
-  "minimum_project_budget_usd": 350,
+  "hourly_rate_usd": 25,
+  "minimum_project_budget_usd": 150,
   "availability_hours_per_week": 25,
   "skills": [
     "SQL",

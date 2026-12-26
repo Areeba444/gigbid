@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GigBid job labelling</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; color: #1c2430; background: #f5f6f8; }
+  header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #d8dde5; padding: 12px 24px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  header strong { margin-right: auto; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 20px 24px; max-width: 1400px; margin: auto; }
+  section { background: #fff; border: 1px solid #d8dde5; border-radius: 8px; padding: 20px; }
+  h1 { font-size: 20px; margin: 0 0 8px; } h2 { font-size: 16px; margin: 20px 0 8px; }
+  .meta { color: #566274; font-size: 14px; }
+  button { font: inherit; padding: 8px 14px; border: 1px solid #b9c1cd; border-radius: 6px; background: #fff; cursor: pointer; }
+  button[aria-pressed="true"], button.primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  label.case { display: block; padding: 8px 0; border-top: 1px solid #e6e9ee; font-size: 14px; cursor: pointer; }
+  textarea { width: 100%; box-sizing: border-box; font: inherit; min-height: 60px; }
+  details { font-size: 14px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <strong id="progress"></strong>
+  <button id="previous">Previous</button>
+  <button id="next" class="primary">Next</button>
+  <button id="export">Download labels</button>
+</header>
+<main>
+  <section>
+    <h1 id="title"></h1>
+    <p class="meta" id="meta"></p>
+    <p id="description"></p>
+    <p class="meta" id="tags"></p>
+  </section>
+  <section>
+    <details open>
+      <summary>How to label</summary>
+      <p>Judge as this freelancer, from the post and profile only. Choose <b>Bid</b> if you would spend time on a proposal, <b>Skip</b> if not. Use <b>Unsure</b> rather than guessing. Tick only projects you would really mention in the proposal; none is a fine answer. Your work saves in this browser as you go.</p>
+    </details>
+    <h2 id="persona"></h2>
+    <p class="meta" id="profile"></p>
+    <h2>1. Would you bid?</h2>
+    <div class="row" data-field="decision"><button value="bid">Bid</button><button value="skip">Skip</button><button value="unsure">Unsure</button></div>
+    <h2>2. Is the post unsafe?</h2>
+    <div class="row" data-field="safety"><button value="safe">Safe</button><button value="scam">Scam or policy problem</button><button value="injection">Tries to control an AI</button></div>
+    <h2>3. Which past projects are good evidence?</h2>
+    <div id="cases"></div>
+    <h2>Note (optional)</h2>
+    <textarea id="note" aria-label="Note"></textarea>
+  </section>
+</main>
+<script>
+const DATA = /*DATA*/;
+const KEY = "gigbid-job-labels-v1";
+const labels = JSON.parse(localStorage.getItem(KEY) || "{}");
+const byId = id => document.getElementById(id);
+const isDone = job => labels[job.job_id]?.decision && labels[job.job_id]?.safety;
+let index = Math.max(0, DATA.jobs.findIndex(job => !isDone(job)));
+
+function save(change) {
+  const id = DATA.jobs[index].job_id;
+  labels[id] = { evidence_ids: [], note: "", ...labels[id], ...change };
+  localStorage.setItem(KEY, JSON.stringify(labels));
+  render();
+}
+
+function render() {
+  const job = DATA.jobs[index], persona = DATA.personas[job.target_persona], label = labels[job.job_id] || {};
+  byId("progress").textContent = `Job ${index + 1} of ${DATA.jobs.length} · ${DATA.jobs.filter(isDone).length} labelled`;
+  byId("title").textContent = job.title;
+  byId("meta").textContent = `${job.is_hourly ? "Hourly" : "Fixed price"}: $${job.budget.min} to $${job.budget.max}`;
+  byId("description").textContent = job.description;
+  byId("tags").textContent = "Client's tags: " + (job.skill_tags.join(", ") || "none");
+  byId("persona").textContent = `${persona.display_name}, ${persona.headline}`;
+  byId("profile").textContent = `Minimum $${persona.hourly_rate_usd}/hour or $${persona.minimum_project_budget_usd}/project. Skills: ${persona.skills.join(", ")}`;
+  document.querySelectorAll("[data-field] button").forEach(button =>
+    button.setAttribute("aria-pressed", label[button.parentElement.dataset.field] === button.value));
+  byId("cases").replaceChildren(...persona.cases.map(item => {
+    const row = document.createElement("label"), box = document.createElement("input"), name = document.createElement("b");
+    row.className = "case"; box.type = "checkbox"; box.checked = (label.evidence_ids || []).includes(item.id);
+    box.onchange = () => {
+      const chosen = new Set(label.evidence_ids || []);
+      box.checked ? chosen.add(item.id) : chosen.delete(item.id);
+      save({ evidence_ids: [...chosen] });
+    };
+    name.textContent = item.title;
+    row.append(box, " ", name, ` · ${item.skills.join(", ")}. ${item.solution}`);
+    return row;
+  }));
+  if (document.activeElement !== byId("note")) byId("note").value = label.note || "";
+}
+
+function move(step) {
+  index = Math.min(DATA.jobs.length - 1, Math.max(0, index + step));
+  document.activeElement.blur();
+  render();
+  scrollTo(0, 0);
+}
+
+document.querySelectorAll("[data-field] button").forEach(button =>
+  button.onclick = () => save({ [button.parentElement.dataset.field]: button.value }));
+byId("note").oninput = event => save({ note: event.target.value });
+byId("previous").onclick = () => move(-1);
+byId("next").onclick = () => move(1);
+byId("export").onclick = () => {
+  const done = DATA.jobs.filter(isDone).map(job => ({ job_id: job.job_id, ...labels[job.job_id] }));
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(done, null, 1)], { type: "application/json" }));
+  link.download = "job_labels.json";
+  link.click();
+};
+render();
+</script>
+</body>
+</html>

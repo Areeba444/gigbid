@@ -32,6 +32,8 @@ def traced(name: str) -> Callable[[NodeFunction], NodeFunction]:
 def quote_untrusted(job: dict[str, Any]) -> str:
     """Wrap client-written text in markers it cannot close or forge."""
     text = f"Title: {job.get('title', '')}\nDescription: {job.get('description', '')}"
+    if job.get("skill_tags"):
+        text += f"\nClient's skill tags: {', '.join(job['skill_tags'])}"
     text = text.replace("<<<", "").replace(">>>", "")
     return f"<<<UNTRUSTED_JOB_DATA>>>\n{text}\n<<<END_UNTRUSTED_JOB_DATA>>>"
 

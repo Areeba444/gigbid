@@ -2,8 +2,8 @@
   "freelancer_id": "sample-web-dev",
   "display_name": "Priya Patel",
   "headline": "Lead Full-Stack TypeScript & Python Architect",
-  "hourly_rate_usd": 60,
-  "minimum_project_budget_usd": 400,
+  "hourly_rate_usd": 25,
+  "minimum_project_budget_usd": 150,
   "availability_hours_per_week": 35,
   "skills": [
     "TypeScript",

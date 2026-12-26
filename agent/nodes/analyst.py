@@ -8,14 +8,14 @@ from agent.state import BidGraphState
 
 @traced("analyst")
 def analyst_node(state: BidGraphState) -> dict[str, Any]:
-    """Turn a free-text job post into a JobSpec. Marketplace fields beat extracted ones."""
+    """Turn a free-text job post into a JobSpec. Marketplace budget and dates beat extracted ones."""
     job = state["job_raw"]
     analysis, usage = complete("analyst", quote_untrusted(job), JobAnalysis)
     budget = job.get("budget") or {}
     spec = JobSpec(
         job_id=job["job_id"],
         title=job.get("title", ""),
-        required_skills=job.get("required_skills") or analysis.required_skills,
+        required_skills=analysis.required_skills,
         deliverables=analysis.deliverables,
         screening_questions=job.get("screening_questions") or analysis.screening_questions,
         hidden_needs=analysis.hidden_needs,

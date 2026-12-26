@@ -1,0 +1,2 @@
+# SQLite side files can hold session data
+*.sqlite-*

@@ -75,7 +75,7 @@ def test_price_respects_minimum_and_missing_budget():
         state = {"job_raw": {}, "job_spec": {"budget_max": ceiling}, "persona_id": "sample-ai-engineer"}
         return pricing_node(state)["price_quote"]["bid_amount_usd"]
 
-    assert (price(2000), price(510), price(None)) == (1800, 500, 500)
+    assert (price(2000), price(260), price(None)) == (1800, 250, 250)
 
 
 def test_claims_must_come_from_the_proposal():

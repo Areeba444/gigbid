@@ -2,8 +2,8 @@
   "freelancer_id": "sample-ai-engineer",
   "display_name": "Alex Morgan",
   "headline": "Senior AI/ML & LLM Systems Engineer",
-  "hourly_rate_usd": 65,
-  "minimum_project_budget_usd": 500,
+  "hourly_rate_usd": 40,
+  "minimum_project_budget_usd": 250,
   "availability_hours_per_week": 30,
   "skills": [
     "Python",
