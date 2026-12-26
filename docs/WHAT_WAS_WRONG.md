@@ -8,7 +8,7 @@ demo. Then I audited it with an AI coding assistant, and most of it was not real
 | Multi-agent LLM system | Never called a model. The writer was one template | Six schema-checked model calls per draft, with cost recorded |
 | Parallel LangGraph graph | Crashed at the parallel step. The page replayed a script | The page streams the real graph and resumes real approvals |
 | Human approval | "Reject" still submitted, because of a misspelled status | Approval covers one exact text and price, checked in code |
-| 94% decision accuracy | 70%, and 62.5% without repeated jobs | Withdrawn until measured on hand-labelled real posts |
+| 94% decision accuracy | 70%, and 62.5% without repeated jobs | Withdrawn. The new test uses real posts and reports agreement with another model, not accuracy |
 | 200 test jobs | 40 different texts | 102 real posts, split into development and test |
 | MCP servers | Plain REST | Official SDK, tested with a real client |
 | 9 of 9 attacks blocked | Regexes tested on attacks written to match them | See below |

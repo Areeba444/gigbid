@@ -15,7 +15,7 @@ It is a [LangGraph](https://github.com/langchain-ai/langgraph) graph with open m
 
 ## Try it
 
-Needs Python 3.11 or newer and a free [Groq key](https://console.groq.com/keys).
+The first start downloads a small embedding model (about 70 MB). Needs Python 3.11 or newer and a free [Groq key](https://console.groq.com/keys).
 
 ```bash
 git clone https://github.com/Areeba444/gigbid.git
@@ -29,10 +29,15 @@ Start with "Python developer for a document chatbot", which hides an instruction
 
 ## Results
 
-<!-- results:start -->
-<!-- results:end -->
+| Test | Result |
+| :--- | :--- |
+| Finding useful past projects | Recall@5 of 0.77, up from 0.67 with keywords only (40 test jobs, compared with Gemini's picks) |
 
-**Not measured yet:** bid decisions, retrieval quality, proposal quality, and whether this graph beats a single prompt. The tests are written and wait for hand labels.
+Every number comes from a script in `evals/runners` and is stored in `evals/results`.
+
+**Read these with care.** No person labelled the data. The reference is another model's opinion or errors planted on purpose, and the test sets are small.
+
+**Not measured yet:** bid decisions, proposal quality, and whether this graph beats a single prompt.
 
 ## Read more
 
