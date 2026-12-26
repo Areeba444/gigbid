@@ -75,7 +75,14 @@ def test_portfolio_works_over_stdio():
 def test_submission_without_a_real_approval_is_refused(marketplace, signature):
     result = call(marketplace_server, "submit_proposal", **PROPOSAL, approval_signature=signature)
     assert result.is_error
+    assert "no valid human approval" in result.content[0].text
     assert marketplace.PROPOSALS == {}
+
+
+def test_marketplace_errors_reach_the_client(marketplace):
+    result = call(marketplace_server, "get_job", job_id="missing")
+    assert result.is_error
+    assert "not found" in result.content[0].text.lower()
 
 
 def test_the_agent_can_submit_through_mcp_after_approval(llm, marketplace, monkeypatch):

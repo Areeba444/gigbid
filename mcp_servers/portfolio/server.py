@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
@@ -35,7 +36,7 @@ def find_case_study(case_id: str) -> dict[str, Any]:
     for chunk in chunks:
         if chunk.chunk_id == case_id:
             return chunk.to_dict()
-    raise ValueError(f"No case study has the ID {case_id!r}")
+    raise ToolError(f"No case study has the ID {case_id!r}")
 
 
 @server.tool(annotations=READ_ONLY)
