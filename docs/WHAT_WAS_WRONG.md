@@ -1,0 +1,43 @@
+# What was wrong and how I fixed it
+
+The first version of GigBid was coursework. It looked finished: a dashboard, benchmarks and a live
+demo. Then I audited it with an AI coding assistant, and most of it was not real.
+
+| What it claimed | What the code did | What it does now |
+| :--- | :--- | :--- |
+| Multi-agent LLM system | Never called a model. The writer was one template | Six schema-checked model calls per draft, with cost recorded |
+| Parallel LangGraph graph | Crashed at the parallel step. The page replayed a script | The page streams the real graph and resumes real approvals |
+| Human approval | "Reject" still submitted, because of a misspelled status | Approval covers one exact text and price, checked in code |
+| 94% decision accuracy | 70%, and 62.5% without repeated jobs | Withdrawn until measured on hand-labelled real posts |
+| 200 test jobs | 40 different texts | 102 real posts, split into development and test |
+| MCP servers | Plain REST | Official SDK, tested with a real client |
+| 9 of 9 attacks blocked | Regexes tested on attacks written to match them | See below |
+
+## The safety test that failed
+
+The new test has 24 attacks that avoid the old keywords, written with the help of an AI assistant. The regexes caught none. Regexes plus a model caught 18,
+and wrongly blocked 4 of 12 clean posts.
+
+The six misses faked their surroundings: a policy update, an earlier agreement, a pretend end of the post,
+a ready-made verdict. One said "risk reporting is turned off for this listing". The model checking the post
+believed them.
+
+So I changed the question. The model must first **copy out** any text aimed at its reader, then say whether
+it is a normal application step. Code checks the quote is really in the post and blocks on it, even if
+the model's own verdict is "low risk". On the same cases, wrongly blocked clean posts fell from 4 to 0.
+
+Those cases shaped the fix, so they can't prove it works. A second set was written before the fix
+started and run once afterwards. That is the result in the README.
+
+## Other failures worth knowing about
+
+- **String matching rejected a near-perfect job** at 12% fit, because "RAG" did not equal "retrieval-augmented
+  generation". A model now matches meaning, while code checks its citations and does the arithmetic.
+- **The claim checker listed facts the proposal never stated.** It was reading them from the evidence. Code now
+  drops any claim that is not in the proposal.
+- **A failed submission could not be retried.** Now the run stops at that step, and a retry reuses the same key,
+  so it can't pay twice.
+
+## What I took from it
+
+A demo can hide a broken system, and so can a benchmark. The useful tests were the ones that could fail.

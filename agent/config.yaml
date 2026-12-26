@@ -19,7 +19,11 @@ llm:
     writer: {provider: groq, model: qwen/qwen3.8-27b}
     verifier: {provider: groq, model: openai/gpt-oss-120b}
     critic: {provider: groq, model: openai/gpt-oss-120b}
-    single_agent: {provider: groq, model: openai/gpt-oss-20b}  # evaluation baseline only
+    # Used only by the evaluations. Each baseline gets the strongest model its rival step uses.
+    single_agent: {provider: groq, model: openai/gpt-oss-120b}
+    single_writer: {provider: groq, model: qwen/qwen3.8-27b}
+    judge: {provider: gemini, model: gemini-3.5-flash-lite}  # another model family than the writers
+    reference: {provider: gemini, model: gemini-3.5-flash-lite}
   # USD per million tokens as [input, output]. Third-party reports, December 2026;
   # check against groq.com/pricing. Used only to estimate cost at list price.
   prices:

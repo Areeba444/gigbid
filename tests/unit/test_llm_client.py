@@ -75,3 +75,17 @@ def test_cache_avoids_a_second_request(http, monkeypatch, tmp_path):
     queue += [reply()]
     assert complete("critic", "x", CritiqueText)[1]["cached"] is False
     assert complete("critic", "x", CritiqueText)[1]["cached"] is True
+
+
+@pytest.mark.parametrize(
+    ("response", "seconds"),
+    [
+        (httpx.Response(429, headers={"retry-after": "7"}), 7),
+        (httpx.Response(429, text='[{"error": {"details": [{"retryDelay": "31s"}]}}]'), 31),
+        (httpx.Response(429, text="Quota exceeded. Please retry in 12.5s."), 12.5),
+        (httpx.Response(503, text="overloaded"), 4),
+        (None, 4),
+    ],
+)
+def test_waits_as_long_as_the_provider_asks(response, seconds):
+    assert llm_client._retry_delay(response, attempt=2) == seconds

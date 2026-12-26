@@ -30,7 +30,7 @@ server = MCPServer(
 def find_case_study(case_id: str) -> dict[str, Any]:
     persona_id = case_id.rsplit("-case-", 1)[0]
     try:
-        chunks = get_retriever("v2_hybrid", persona_id, evidence_only=True).chunks
+        chunks = get_retriever("v0_naive", persona_id, evidence_only=True).chunks
     except KeyError:
         chunks = []
     for chunk in chunks:

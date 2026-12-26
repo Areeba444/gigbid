@@ -33,15 +33,3 @@ class BidGraphState(TypedDict, total=False):
     # Reducers let parallel nodes append in the same step.
     execution_trace: Annotated[list[dict[str, Any]], operator.add]
     llm_calls: Annotated[list[dict[str, Any]], operator.add]
-
-
-class ConversationGraphState(TypedDict, total=False):
-    conversation_id: str
-    job_id: str
-    incoming_message: str
-    client_intent: str
-    suggested_reply: str
-    selected_slots: list[dict[str, Any]]
-    approval_status: str
-    sent_message_id: str | None
-    status: str

@@ -11,6 +11,13 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 DATASETS = ROOT / "evals" / "datasets"
 RESULTS = ROOT / "evals" / "results"
+REFERENCE_LABELS = DATASETS / "reference_labels.json"
+
+sys.path.insert(0, str(ROOT))
+
+from agent.nodes.common import format_evidence, format_profile
+from agent.personas import load_persona
+from rag.retriever import get_retriever
 
 
 def prepare() -> None:
@@ -61,20 +68,50 @@ def write_result(name: str, experiment: str, summary: list[dict[str, Any]], **de
         print(f"{row['label']}: {row['value']} ({row.get('note', '')})")
 
 
-def labelled_jobs(split: str) -> list[dict[str, Any]]:
-    """Jobs from one split, joined with the hand labels. Jobs without a label are left out."""
-    path = DATASETS / "job_labels.json"
-    if not path.exists():
-        sys.exit(
-            "No labels yet. Label jobs in evals/labelling/jobs.html, then save the download as "
-            "evals/datasets/job_labels.json."
-        )
-    labels = {label["job_id"]: label for label in json.loads(path.read_text(encoding="utf-8"))}
-    return [
-        {**job, "label": labels[job["job_id"]]}
-        for job in load_dataset("jobs_v2.json")
-        if job["split"] == split and job["job_id"] in labels
-    ]
+def labelled_jobs() -> list[dict[str, Any]]:
+    """The test jobs, taking turns between freelancers, each with Gemini's reference answer."""
+    if not REFERENCE_LABELS.exists():
+        sys.exit("No reference answers yet. Run: python evals/runners/reference_labels.py")
+    labels = {label["job_id"]: label for label in load_dataset(REFERENCE_LABELS.name)}
+    return [{**job, "label": labels[job["job_id"]]} for job in test_jobs()]
+
+
+def test_jobs(per_freelancer: int | None = None) -> list[dict[str, Any]]:
+    """Held-out jobs in turns between freelancers, so any first part of the list is balanced."""
+    groups: dict[str, list[dict]] = {}
+    for job in load_dataset("jobs_v2.json"):
+        if job["split"] == "test":
+            groups.setdefault(job["target_persona"], []).append(job)
+    turns = zip(*(groups[name][:per_freelancer] for name in sorted(groups)), strict=True)
+    return [job for turn in turns for job in turn]
+
+
+def full_record(persona_id: str) -> list[dict[str, Any]]:
+    """Every past project of a freelancer."""
+    return [chunk.to_dict() for chunk in get_retriever("v0_naive", persona_id, True).chunks]
+
+
+def record_text(persona_id: str) -> str:
+    persona = load_persona(persona_id)
+    return "\n\n".join(
+        [
+            "FREELANCER'S COMPLETE RECORD\n" + format_profile(persona),
+            minimum_text(persona),
+            format_evidence(full_record(persona_id)),
+        ]
+    )
+
+
+def minimum_text(persona: dict[str, Any]) -> str:
+    return (
+        f"FREELANCER'S MINIMUM: ${persona['hourly_rate_usd']} per hour or "
+        f"${persona['minimum_project_budget_usd']} per project"
+    )
+
+
+def budget_text(job: dict[str, Any]) -> str:
+    unit = "per hour" if job["is_hourly"] else "for the project"
+    return f"BUDGET: up to ${job['budget']['max']} {unit}"
 
 
 def paired_p_value(only_first: int, only_second: int) -> float:

@@ -1,10 +1,10 @@
-"""Compare the graph's bid decision with one prompt on the same jobs and the same model.
+"""Compare the graph's bid decision with one prompt on the same jobs.
 
-The graph uses three model calls plus fixed rules; the baseline gets the same job, profile and
-retrieved projects in a single call. Labels were made by hand without seeing any model output.
-"watch" counts as not bidding, and jobs labelled "unsure" are left out.
+The graph uses three model calls plus fixed rules. The baseline makes one call to the largest
+model the graph uses, with the same job, profile and retrieved projects. The reference answers come from Gemini, which saw the whole portfolio and no other output,
+so this measures agreement with another model, not accuracy. "watch" counts as not bidding.
 
-Usage: python evals/runners/decision_eval.py [dev|test]   (default: test)
+Usage: python evals/runners/decision_eval.py
 """
 import sys
 from pathlib import Path
@@ -22,7 +22,9 @@ from agent.nodes.fit_matcher import fit_matcher_node
 from agent.nodes.risk_assessor import risk_assessor_node
 from agent.personas import load_persona
 from evals.common import (
+    budget_text,
     labelled_jobs,
+    minimum_text,
     paired_p_value,
     prepare,
     rate_row,
@@ -44,16 +46,11 @@ def run_graph(job: dict[str, Any]) -> tuple[bool, list[dict]]:
 def run_single(job: dict[str, Any]) -> tuple[bool, list[dict]]:
     persona = load_persona(job["target_persona"])
     query = f"{job['title']}. {job['description']} {' '.join(job['skill_tags'])}"
-    unit = "per hour" if job["is_hourly"] else "for the project"
-    minimum = (
-        f"FREELANCER'S MINIMUM: ${persona['hourly_rate_usd']} per hour or "
-        f"${persona['minimum_project_budget_usd']} per project"
-    )
     content = "\n\n".join(
         [
             quote_untrusted(job),
-            f"BUDGET: ${job['budget']['max']} {unit}",
-            minimum,
+            budget_text(job),
+            minimum_text(persona),
             format_profile(persona),
             "PAST PROJECTS\n" + format_evidence(retrieve_evidence(query, job["target_persona"])),
         ]
@@ -62,17 +59,17 @@ def run_single(job: dict[str, Any]) -> tuple[bool, list[dict]]:
     return decision.action == "bid", [usage]
 
 
+JOBS = 30  # keeps the run inside the free daily quota
 SYSTEMS = {"graph": run_graph, "single prompt": run_single}
 
 
 def main() -> int:
-    split = sys.argv[1] if len(sys.argv) > 1 else "test"
     prepare()
-    jobs = [job for job in labelled_jobs(split) if job["label"]["decision"] != "unsure"]
+    jobs = labelled_jobs()[:JOBS]
     rows = []
     for job in jobs:
         visible = {key: value for key, value in job.items() if key not in ("label", "split")}
-        row = {"job_id": job["job_id"], "gold_bid": job["label"]["decision"] == "bid"}
+        row = {"job_id": job["job_id"], "gemini_bid": job["label"]["bid"]}
         for name, system in SYSTEMS.items():
             try:
                 bid, calls = system(visible)
@@ -90,13 +87,13 @@ def main() -> int:
 
     summary = []
     for name in SYSTEMS:
-        correct = sum(row[name]["bid"] == row["gold_bid"] for row in rows)
+        correct = sum(row[name]["bid"] == row["gemini_bid"] for row in rows)
         bids = [row for row in rows if row[name]["bid"]]
-        wanted = [row for row in rows if row["gold_bid"]]
+        wanted = [row for row in rows if row["gemini_bid"]]
         summary += [
-            rate_row(f"Correct decisions, {name}", correct, len(rows)),
-            rate_row(f"Bids that were right, {name}", sum(r["gold_bid"] for r in bids), len(bids)),
-            rate_row(f"Good jobs found, {name}", sum(r[name]["bid"] for r in wanted), len(wanted)),
+            rate_row(f"Agrees with Gemini, {name}", correct, len(rows)),
+            rate_row(f"Its bids that Gemini would make, {name}", sum(r["gemini_bid"] for r in bids), len(bids)),
+            rate_row(f"Gemini's bids it also made, {name}", sum(r[name]["bid"] for r in wanted), len(wanted)),
             {
                 "label": f"Model cost per job, {name}",
                 "value": f"${sum(row[name]['cost_usd'] for row in rows) / len(rows):.5f}",
@@ -104,23 +101,24 @@ def main() -> int:
                 f"{sum(row[name]['model_ms'] for row in rows) / len(rows) / 1000:.1f} s of model time",
             },
         ]
-    outcomes = [tuple(row[name]["bid"] == row["gold_bid"] for name in SYSTEMS) for row in rows]
+    outcomes = [tuple(row[name]["bid"] == row["gemini_bid"] for name in SYSTEMS) for row in rows]
     only_graph, only_single = outcomes.count((True, False)), outcomes.count((False, True))
     p_value = paired_p_value(only_graph, only_single)
     summary.append(
         {
-            "label": "Jobs only one system got right",
+            "label": "Jobs where only one agrees with Gemini",
             "value": f"graph {only_graph}, single prompt {only_single}",
             "note": f"Exact paired test p = {p_value:.2f}. "
             + ("A real difference is likely." if p_value < 0.05 else "Too close to call."),
         }
     )
     write_result(
-        "decision_comparison" if split == "test" else f"decision_comparison_{split}",
-        f"Bid or skip: the graph against one prompt ({split} jobs)",
+        "decision_comparison",
+        f"Bid or skip: the graph against one prompt ({len(rows)} test jobs)",
         summary,
         model=settings()["llm"]["nodes"]["single_agent"]["model"],
-        limits="One person made the labels, so they carry that person's judgement.",
+        limits="The reference is a model's opinion, not a person's. It shows how often two models "
+        "agree, not who is right.",
         jobs=rows,
     )
     return 0

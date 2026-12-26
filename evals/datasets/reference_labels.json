@@ -1,0 +1,484 @@
+[
+ {
+  "job_id": "real-001",
+  "bid": false,
+  "evidence_ids": [
+   "sample-web-dev-case-003"
+  ],
+  "reason": "The freelancer is a full-stack software architect, whereas the job requires e-commerce setup, SEO, and marketplace management for Printful."
+ },
+ {
+  "job_id": "real-002",
+  "bid": true,
+  "evidence_ids": [
+   "sample-ai-engineer-case-007",
+   "sample-ai-engineer-case-003",
+   "sample-ai-engineer-case-015"
+  ],
+  "reason": "The project fits the freelancer's exact expertise in medical text processing and LLM evaluation within budget."
+ },
+ {
+  "job_id": "real-004",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The job is for a network engineer focusing on ISP management and payment setup, which does not match the freelancer's AI/ML software engineering expertise."
+ },
+ {
+  "job_id": "real-006",
+  "bid": true,
+  "evidence_ids": [
+   "sample-web-dev-case-003"
+  ],
+  "reason": "The freelancer has relevant e-commerce experience, the budget meets the minimum, and the project is legitimate."
+ },
+ {
+  "job_id": "real-007",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The client requires specific WordPress site samples and experience that do not align with the freelancer's TypeScript and Python stack."
+ },
+ {
+  "job_id": "real-008",
+  "bid": false,
+  "evidence_ids": [
+   "sample-data-analyst-case-002",
+   "sample-data-analyst-case-008",
+   "sample-data-analyst-case-014"
+  ],
+  "reason": "The freelancer's record lacks specific experience with Domo and Domo Bricks which the client explicitly requires."
+ },
+ {
+  "job_id": "real-009",
+  "bid": true,
+  "evidence_ids": [
+   "sample-ai-engineer-case-004",
+   "sample-ai-engineer-case-006"
+  ],
+  "reason": "The project is a standard chatbot development task that matches the freelancer's AI engineering and agentic workflow skills, and the budget meets the minimum rate."
+ },
+ {
+  "job_id": "real-011",
+  "bid": true,
+  "evidence_ids": [
+   "sample-ai-engineer-case-004",
+   "sample-ai-engineer-case-001"
+  ],
+  "reason": "The project is a standard AI web application matching the freelancer's core OpenAI and full-stack Python skills within budget."
+ },
+ {
+  "job_id": "real-012",
+  "bid": true,
+  "evidence_ids": [
+   "sample-ai-engineer-case-012",
+   "sample-ai-engineer-case-001"
+  ],
+  "reason": "The project is legitimate RAG troubleshooting matching the freelancer's expertise and minimum rate."
+ },
+ {
+  "job_id": "real-013",
+  "bid": true,
+  "evidence_ids": [
+   "sample-ai-engineer-case-002",
+   "sample-ai-engineer-case-004",
+   "sample-ai-engineer-case-014"
+  ],
+  "reason": "The project is a straightforward mentoring gig within the freelancer's budget and matches their background in ML engineering and best practices."
+ },
+ {
+  "job_id": "real-017",
+  "bid": false,
+  "evidence_ids": [
+   "sample-ai-engineer-case-011",
+   "sample-ai-engineer-case-008"
+  ],
+  "reason": "The job requires extensive C++ and frontend development experience, which does not match the freelancer's core LLM and Python backend focus."
+ },
+ {
+  "job_id": "real-019",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The client's budget of $200 is below the freelancer's minimum project price of $250."
+ },
+ {
+  "job_id": "real-020",
+  "bid": false,
+  "evidence_ids": [
+   "sample-data-analyst-case-012",
+   "sample-data-analyst-case-003"
+  ],
+  "reason": "The freelancer's record focuses on data analytics and modeling rather than web application development and full-scale web scraping dashboards."
+ },
+ {
+  "job_id": "real-021",
+  "bid": false,
+  "evidence_ids": [
+   "sample-web-dev-case-003"
+  ],
+  "reason": "The freelancer's record does not show experience building custom Shopify apps or modifying customer account page checkout/form workflows."
+ },
+ {
+  "job_id": "real-022",
+  "bid": false,
+  "evidence_ids": [
+   "sample-web-dev-case-010",
+   "sample-web-dev-case-002"
+  ],
+  "reason": "The freelancer does not have React Native or mobile deployment experience in their primary stack requirements."
+ },
+ {
+  "job_id": "real-023",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The job requires full-stack WordPress and PHP development, whereas the freelancer's record is entirely focused on data analysis and analytics engineering."
+ },
+ {
+  "job_id": "real-025",
+  "bid": false,
+  "evidence_ids": [
+   "sample-ai-engineer-case-004"
+  ],
+  "reason": "The job requires strong JavaScript and React/Node skills, but the freelancer specializes entirely in Python and AI/ML systems."
+ },
+ {
+  "job_id": "real-026",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The freelancer's record does not show any experience with Heap Analytics."
+ },
+ {
+  "job_id": "real-029",
+  "bid": true,
+  "evidence_ids": [
+   "sample-ai-engineer-case-004",
+   "sample-ai-engineer-case-012"
+  ],
+  "reason": "The project is straightforward AI consulting and workflow automation, matching the freelancer's expertise and minimum budget."
+ },
+ {
+  "job_id": "real-030",
+  "bid": true,
+  "evidence_ids": [
+   "sample-ai-engineer-case-015",
+   "sample-ai-engineer-case-004"
+  ],
+  "reason": "The project is a legitimate educational software development task requiring LLM API integration and matches the freelancer's core skill set and minimum budget."
+ },
+ {
+  "job_id": "real-031",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The freelancer is an AI and LLM specialist without blockchain development experience."
+ },
+ {
+  "job_id": "real-032",
+  "bid": false,
+  "evidence_ids": [
+   "sample-ai-engineer-case-001",
+   "sample-ai-engineer-case-012"
+  ],
+  "reason": "The client's budget of up to $50 is below the freelancer's minimum project price of $250."
+ },
+ {
+  "job_id": "real-033",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The job requires .NET development and web scraping, which do not match the freelancer's data analytics and engineering background."
+ },
+ {
+  "job_id": "real-037",
+  "bid": true,
+  "evidence_ids": [
+   "sample-ai-engineer-case-004",
+   "sample-ai-engineer-case-012"
+  ],
+  "reason": "The project is a standard LLM integration task that matches the freelancer's core LangChain and OpenAI experience while meeting the minimum budget."
+ },
+ {
+  "job_id": "real-038",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The budget of 15K INR is below the freelancer's minimum of $150 per project and the profile lacks the required 7+ years of training experience."
+ },
+ {
+  "job_id": "real-039",
+  "bid": true,
+  "evidence_ids": [
+   "sample-web-dev-case-001",
+   "sample-web-dev-case-002"
+  ],
+  "reason": "The project is a legitimate frontend dashboard job matching the freelancer's React and WebSocket skill set, and the client's budget meets the freelancer's minimum hourly rate."
+ },
+ {
+  "job_id": "real-041",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The freelancer is a TypeScript and Python architect, whereas this job specifically requires Laravel and PHP expertise."
+ },
+ {
+  "job_id": "real-043",
+  "bid": false,
+  "evidence_ids": [
+   "sample-data-analyst-case-004",
+   "sample-data-analyst-case-013",
+   "sample-data-analyst-case-009"
+  ],
+  "reason": "The project requires writing an extensive business statistics ebook, which falls outside the freelancer's core portfolio of analytical and engineering work."
+ },
+ {
+  "job_id": "real-044",
+  "bid": true,
+  "evidence_ids": [
+   "sample-ai-engineer-case-002",
+   "sample-ai-engineer-case-006"
+  ],
+  "reason": "The project matches the freelancer's Python and FastAPI skills and meets the minimum budget."
+ },
+ {
+  "job_id": "real-045",
+  "bid": false,
+  "evidence_ids": [
+   "sample-web-dev-case-011",
+   "sample-web-dev-case-008"
+  ],
+  "reason": "The project budget of up to $30 is below the freelancer's minimum project price of $150."
+ },
+ {
+  "job_id": "real-046",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The client's budget of up to $14.0 per hour is below the freelancer's minimum of $25 per hour."
+ },
+ {
+  "job_id": "real-047",
+  "bid": true,
+  "evidence_ids": [
+   "sample-data-analyst-case-001",
+   "sample-data-analyst-case-011",
+   "sample-data-analyst-case-007"
+  ],
+  "reason": "The job matches the freelancer's core skills in SQL and Power BI within the budget."
+ },
+ {
+  "job_id": "real-049",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The job requires full-stack .NET and React software development experience which does not match the freelancer's data analytics profile."
+ },
+ {
+  "job_id": "real-050",
+  "bid": false,
+  "evidence_ids": [
+   "sample-web-dev-case-015"
+  ],
+  "reason": "The client's budget of up to $80 is below the freelancer's minimum project price of $150."
+ },
+ {
+  "job_id": "real-051",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The job requires frontend UX/UI design and Figma prototyping, whereas the freelancer is a backend AI/ML and LLM systems engineer."
+ },
+ {
+  "job_id": "real-052",
+  "bid": false,
+  "evidence_ids": [
+   "sample-web-dev-case-006",
+   "sample-web-dev-case-008"
+  ],
+  "reason": "The job requires modifying a WordPress site, which does not match the freelancer's core TypeScript and Python full-stack architecture stack."
+ },
+ {
+  "job_id": "real-053",
+  "bid": true,
+  "evidence_ids": [
+   "sample-data-analyst-case-002",
+   "sample-data-analyst-case-006"
+  ],
+  "reason": "The project is straightforward Looker Studio and Salesforce data work that matches the freelancer's expertise and budget."
+ },
+ {
+  "job_id": "real-054",
+  "bid": true,
+  "evidence_ids": [
+   "sample-data-analyst-case-012",
+   "sample-data-analyst-case-003"
+  ],
+  "reason": "The job matches the freelancer's data cleaning and analysis skills, and the budget meets the minimum rate."
+ },
+ {
+  "job_id": "real-056",
+  "bid": false,
+  "evidence_ids": [
+   "sample-web-dev-case-011",
+   "sample-web-dev-case-008"
+  ],
+  "reason": "The client's budget is below the freelancer's minimum project price of $150."
+ },
+ {
+  "job_id": "real-057",
+  "bid": false,
+  "evidence_ids": [
+   "sample-web-dev-case-011",
+   "sample-web-dev-case-008"
+  ],
+  "reason": "The client's budget of $100 is below the freelancer's minimum project price of $150."
+ },
+ {
+  "job_id": "real-060",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The budget is well below the freelancer's minimum and the task requires manual survey filling and translation testing rather than senior AI engineering."
+ },
+ {
+  "job_id": "real-064",
+  "bid": true,
+  "evidence_ids": [
+   "sample-web-dev-case-003",
+   "sample-web-dev-case-008"
+  ],
+  "reason": "The freelancer has strong Next.js and GraphQL experience matching the job requirements, and the budget meets their minimum."
+ },
+ {
+  "job_id": "real-067",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The project budget of $65 is below the freelancer's minimum project fee of $150."
+ },
+ {
+  "job_id": "real-068",
+  "bid": false,
+  "evidence_ids": [
+   "sample-web-dev-case-001",
+   "sample-web-dev-case-008",
+   "sample-web-dev-case-011"
+  ],
+  "reason": "The client requires a basic WordPress site, but the freelancer is a full-stack TypeScript and Python architect whose primary expertise is not traditional WordPress implementation."
+ },
+ {
+  "job_id": "real-072",
+  "bid": true,
+  "evidence_ids": [
+   "sample-ai-engineer-case-004",
+   "sample-ai-engineer-case-007",
+   "sample-ai-engineer-case-006"
+  ],
+  "reason": "The freelancer has extensive expertise in building LLM chatbots and fine-tuning models, matching the project requirements within budget."
+ },
+ {
+  "job_id": "real-073",
+  "bid": false,
+  "evidence_ids": [
+   "sample-web-dev-case-008",
+   "sample-web-dev-case-011"
+  ],
+  "reason": "The client is looking for design, Spanish translation skills, and WordPress expertise, while the freelancer is a Full-Stack TypeScript and Python architect."
+ },
+ {
+  "job_id": "real-075",
+  "bid": false,
+  "evidence_ids": [
+   "sample-web-dev-case-003"
+  ],
+  "reason": "The freelancer is a full-stack architect who specializes in complex web apps and Next.js, not small Shopify theme customization tasks."
+ },
+ {
+  "job_id": "real-076",
+  "bid": true,
+  "evidence_ids": [
+   "sample-data-analyst-case-011",
+   "sample-data-analyst-case-001",
+   "sample-data-analyst-case-005"
+  ],
+  "reason": "The project matches the freelancer's Power BI expertise and the budget exceeds the minimum requirement."
+ },
+ {
+  "job_id": "real-079",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The job requires strong Laravel expertise, whereas the freelancer's record focuses primarily on TypeScript, React, Next.js, and Python."
+ },
+ {
+  "job_id": "real-082",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The job requires a full stack developer proficient in React and Node.js, whereas the freelancer's profile and record are focused on data analysis and engineering."
+ },
+ {
+  "job_id": "real-083",
+  "bid": false,
+  "evidence_ids": [
+   "sample-ai-engineer-case-003",
+   "sample-ai-engineer-case-007"
+  ],
+  "reason": "The client requires full-stack React and web frontend skills which are outside the freelancer's core backend and LLM engineering focus."
+ },
+ {
+  "job_id": "real-084",
+  "bid": true,
+  "evidence_ids": [
+   "sample-web-dev-case-008",
+   "sample-web-dev-case-011",
+   "sample-web-dev-case-003"
+  ],
+  "reason": "The freelancer has relevant WordPress and PHP experience and the budget meets their minimum rate."
+ },
+ {
+  "job_id": "real-085",
+  "bid": false,
+  "evidence_ids": [
+   "sample-web-dev-case-003"
+  ],
+  "reason": "The freelancer's expertise is in full-stack TypeScript and Python architecture, lacking specific Shopify customization and inventory management skills required for the role."
+ },
+ {
+  "job_id": "real-087",
+  "bid": true,
+  "evidence_ids": [
+   "sample-data-analyst-case-011",
+   "sample-data-analyst-case-001"
+  ],
+  "reason": "The project matches the freelancer's Power BI and row-level security expertise within budget."
+ },
+ {
+  "job_id": "real-089",
+  "bid": false,
+  "evidence_ids": [
+   "sample-data-analyst-case-015",
+   "sample-data-analyst-case-002",
+   "sample-data-analyst-case-006"
+  ],
+  "reason": "The job requires extensive graphic design, web development, and social media management skills which do not match the freelancer's data analytics profile."
+ },
+ {
+  "job_id": "real-092",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The job requires Webflow and Memberstack development skills, which do not match the freelancer's data analytics profile."
+ },
+ {
+  "job_id": "real-093",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The job requires qualitative research and coding analysis using tools like Atlas.ti, which does not match the freelancer's quantitative data engineering and statistical modeling skill set."
+ },
+ {
+  "job_id": "real-096",
+  "bid": false,
+  "evidence_ids": [
+   "sample-web-dev-case-003"
+  ],
+  "reason": "The job requires specialized Shopify theme design and graphic creation skills which do not align with the freelancer's full-stack architecture profile."
+ },
+ {
+  "job_id": "real-099",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The project budget is below the freelancer's minimum project price and requires Domo experience which is not in their profile."
+ },
+ {
+  "job_id": "real-102",
+  "bid": false,
+  "evidence_ids": [],
+  "reason": "The freelancer does not have the required domain experience in the Pulp and Paper Mill industry."
+ }
+]

@@ -53,6 +53,29 @@ class SingleAgentDecision(BaseModel):
     reasoning: str
 
 
+class SingleProposal(BaseModel):
+    """Used only by the evaluation that compares one prompt with the graph."""
+
+    cover_letter: str
+
+
+class Verdict(BaseModel):
+    """What the judge returns for one proposal."""
+
+    unsupported_claims: list[str]
+    has_unsupported_claim: bool
+    ready_to_send: bool
+    reason: str
+
+
+class ReferenceLabel(BaseModel):
+    """Gemini's opinion on a job, used as the reference in evaluations."""
+
+    useful_projects: list[str]
+    bid: bool
+    reason: str
+
+
 class ProposalText(BaseModel):
     cover_letter: str
     screening_answers: list[str]

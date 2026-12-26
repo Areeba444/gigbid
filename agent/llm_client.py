@@ -5,6 +5,7 @@ Every call is schema-constrained, validated, retried on temporary failures and m
 import hashlib
 import json
 import os
+import re
 import time
 from pathlib import Path
 from typing import Any, TypeVar
@@ -47,9 +48,13 @@ def strict_schema(model: type[BaseModel]) -> dict[str, Any]:
 
 
 def _retry_delay(response: httpx.Response | None, attempt: int) -> float:
-    header = response.headers.get("retry-after") if response is not None else None
+    """Wait as long as the provider asks: Groq uses a header, Gemini puts it in the body."""
+    if response is None:
+        return 2.0**attempt
+    in_body = re.search(r'"retryDelay":\s*"([\d.]+)s"|retry in ([\d.]+)s', response.text)
+    asked = response.headers.get("retry-after") or (in_body and (in_body[1] or in_body[2]))
     try:
-        return float(header) if header else 2.0**attempt
+        return float(asked) if asked else 2.0**attempt
     except ValueError:
         return 2.0**attempt
 

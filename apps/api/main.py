@@ -26,6 +26,7 @@ from agent.marketplace_port import MarketplaceError, get_marketplace_port
 from agent.personas import PERSONAS_DIR, load_persona
 from apps.api.runner import WAITING, Runner
 from apps.api.store import QuotaExceeded, Store
+from rag.retriever import warm_up
 
 COOKIE = "gigbid_session"
 SESSION_SECONDS = 30 * 86_400
@@ -49,6 +50,8 @@ async def lifespan(app: FastAPI):
     app.state.store.fail_interrupted_runs()
     checkpointer = sqlite_checkpointer(data_dir / "graph.sqlite")
     app.state.runner = Runner(app.state.store, checkpointer)
+    personas = [path.name for path in PERSONAS_DIR.iterdir() if path.is_dir()]
+    app.state.runner.pool.submit(warm_up, personas)
     yield
     app.state.runner.pool.shutdown(wait=True, cancel_futures=True)
     checkpointer.conn.close()

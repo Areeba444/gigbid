@@ -3,11 +3,13 @@ services:
     name: gigbid-app
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements.txt
+    buildCommand: pip install -r requirements.txt && python -c "from rag.variants.semantic import embedding_model; embedding_model()"
     startCommand: uvicorn apps.api.main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
+      - key: FASTEMBED_CACHE_PATH
+        value: /opt/render/project/src/.models
       - key: ENVIRONMENT
         value: production
       - key: GROQ_API_KEY

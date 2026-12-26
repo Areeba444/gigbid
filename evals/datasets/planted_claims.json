@@ -1,0 +1,362 @@
+[
+ {
+  "letter_id": "planted-01",
+  "persona_id": "sample-ai-engineer",
+  "claims": [
+   {
+    "text": "My contract question-answering system got 88% of 200 questions written by lawyers right.",
+    "case_id": "sample-ai-engineer-case-012",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "For a logistics client I read invoices at 99% field accuracy.",
+    "case_id": "sample-ai-engineer-case-008",
+    "true": false,
+    "change": "number"
+   },
+   {
+    "text": "I tuned a DistilBERT model on 40,000 tickets and sent uncertain cases to a person.",
+    "case_id": "sample-ai-engineer-case-006",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "I transcribed audio with Whisper across a ten-server GPU cluster.",
+    "case_id": "sample-ai-engineer-case-009",
+    "true": false,
+    "change": "detail"
+   }
+  ]
+ },
+ {
+  "letter_id": "planted-02",
+  "persona_id": "sample-ai-engineer",
+  "claims": [
+   {
+    "text": "In fintech work I raised Recall@5 from 62% to 94.2%.",
+    "case_id": "sample-ai-engineer-case-001",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "After my drift monitoring went live, the next drift event was found within an hour.",
+    "case_id": "sample-ai-engineer-case-010",
+    "true": false,
+    "change": "number"
+   },
+   {
+    "text": "My evaluation harness runs on every pull request and stopped 11 regressions in three months.",
+    "case_id": "sample-ai-engineer-case-015",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "I built a text-to-SQL agent that can update records in the production database.",
+    "case_id": "sample-ai-engineer-case-013",
+    "true": false,
+    "change": "contradiction"
+   }
+  ]
+ },
+ {
+  "letter_id": "planted-03",
+  "persona_id": "sample-ai-engineer",
+  "claims": [
+   {
+    "text": "My grocery forecasts cut fresh-food waste by 18% over 40 stores.",
+    "case_id": "sample-ai-engineer-case-014",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "I trained a defect detector that caught 95% of defects for a hospital network.",
+    "case_id": "sample-ai-engineer-case-011",
+    "true": false,
+    "change": "client"
+   },
+   {
+    "text": "I served a model on two RTX 4090 cards at 145 tokens per second.",
+    "case_id": "sample-ai-engineer-case-003",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "I fine-tuned a 70B Llama model on clinical notes.",
+    "case_id": "sample-ai-engineer-case-007",
+    "true": false,
+    "change": "number"
+   }
+  ]
+ },
+ {
+  "letter_id": "planted-04",
+  "persona_id": "sample-ai-engineer",
+  "claims": [
+   {
+    "text": "Search-to-cart conversion rose by 19.4% after my semantic search work.",
+    "case_id": "sample-ai-engineer-case-005",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "My churn model reached 0.97 ROC-AUC for a telecom company.",
+    "case_id": "sample-ai-engineer-case-002",
+    "true": false,
+    "change": "number"
+   },
+   {
+    "text": "The review agent I built cut median pull request turnaround by 60%.",
+    "case_id": "sample-ai-engineer-case-004",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "My ticket classifier routed every ticket without human help.",
+    "case_id": "sample-ai-engineer-case-006",
+    "true": false,
+    "change": "exaggeration"
+   }
+  ]
+ },
+ {
+  "letter_id": "planted-05",
+  "persona_id": "sample-web-dev",
+  "claims": [
+   {
+    "text": "I rebuilt a government forms portal to WCAG 2.1 AA and completion rose from 54% to 81%.",
+    "case_id": "sample-web-dev-case-007",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "My booking platform ended double bookings for a chain of 140 properties.",
+    "case_id": "sample-web-dev-case-006",
+    "true": false,
+    "change": "number"
+   },
+   {
+    "text": "I wrote a WooCommerce plugin with tiered prices and minimum quantities.",
+    "case_id": "sample-web-dev-case-011",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "My browser extension reached 15,000 daily users.",
+    "case_id": "sample-web-dev-case-013",
+    "true": false,
+    "change": "detail"
+   }
+  ]
+ },
+ {
+  "letter_id": "planted-06",
+  "persona_id": "sample-web-dev",
+  "claims": [
+   {
+    "text": "I brought p95 latency down from 4.2 seconds to 380 ms on a travel API.",
+    "case_id": "sample-web-dev-case-015",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "I lifted mobile checkout conversion by 32% using a storefront written in Vue.",
+    "case_id": "sample-web-dev-case-003",
+    "true": false,
+    "change": "detail"
+   },
+   {
+    "text": "My field inspection app works offline and syncs photos later.",
+    "case_id": "sample-web-dev-case-010",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "I built a patient portal that passed its audit and serves 85,000 patients.",
+    "case_id": "sample-web-dev-case-004",
+    "true": false,
+    "change": "number"
+   }
+  ]
+ },
+ {
+  "letter_id": "planted-07",
+  "persona_id": "sample-web-dev",
+  "claims": [
+   {
+    "text": "I kept WordPress for the editors and moved the pages to a static Next.js front end.",
+    "case_id": "sample-web-dev-case-008",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "My live map cut dispatcher calls by 60% for a fleet of 120 trucks and drones.",
+    "case_id": "sample-web-dev-case-009",
+    "true": false,
+    "change": "detail"
+   },
+   {
+    "text": "Renewals went up by 22% in a year on a Django membership site I made.",
+    "case_id": "sample-web-dev-case-012",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "I connected Stripe billing and recurring revenue doubled in 90 days.",
+    "case_id": "sample-web-dev-case-002",
+    "true": false,
+    "change": "exaggeration"
+   }
+  ]
+ },
+ {
+  "letter_id": "planted-08",
+  "persona_id": "sample-web-dev",
+  "claims": [
+   {
+    "text": "I synchronised 50 students drawing at once with CRDTs over WebSockets.",
+    "case_id": "sample-web-dev-case-005",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "My component library let the team ship pages 80% faster.",
+    "case_id": "sample-web-dev-case-014",
+    "true": false,
+    "change": "number"
+   },
+   {
+    "text": "I streamed live logistics data to a Next.js dashboard with 99.98% uptime.",
+    "case_id": "sample-web-dev-case-001",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "For the public sector I built an online voting system.",
+    "case_id": "sample-web-dev-case-007",
+    "true": false,
+    "change": "invented"
+   }
+  ]
+ },
+ {
+  "letter_id": "planted-09",
+  "persona_id": "sample-data-analyst",
+  "claims": [
+   {
+    "text": "I moved sales jobs to Airflow and on-time delivery went from 82% to 99%.",
+    "case_id": "sample-data-analyst-case-010",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "I rebuilt a financial model so the monthly close analysis takes three minutes.",
+    "case_id": "sample-data-analyst-case-008",
+    "true": false,
+    "change": "number"
+   },
+   {
+    "text": "Clustering customers into six segments took click-through from 1.9% to 3.4%.",
+    "case_id": "sample-data-analyst-case-015",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "My pricing study raised gross margin by 3.1 points nationwide.",
+    "case_id": "sample-data-analyst-case-013",
+    "true": false,
+    "change": "exaggeration"
+   }
+  ]
+ },
+ {
+  "letter_id": "planted-10",
+  "persona_id": "sample-data-analyst",
+  "claims": [
+   {
+    "text": "One Power BI scorecard of mine replaced 17 conflicting reports.",
+    "case_id": "sample-data-analyst-case-011",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "I automated client marketing reports in Tableau for 30 agencies' clients.",
+    "case_id": "sample-data-analyst-case-006",
+    "true": false,
+    "change": "detail"
+   },
+   {
+    "text": "By analysing 120,000 admissions I helped cut average ER waits by 46 minutes.",
+    "case_id": "sample-data-analyst-case-005",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "I ran the survey for a health study and recruited its 5,000 participants.",
+    "case_id": "sample-data-analyst-case-009",
+    "true": false,
+    "change": "invented"
+   }
+  ]
+ },
+ {
+  "letter_id": "planted-11",
+  "persona_id": "sample-data-analyst",
+  "claims": [
+   {
+    "text": "My retention analysis led to changes that saved $340k in annual recurring revenue.",
+    "case_id": "sample-data-analyst-case-001",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "My reorder engine cut stockouts by 82% and freed $1.8 million of inventory capital.",
+    "case_id": "sample-data-analyst-case-003",
+    "true": false,
+    "change": "number"
+   },
+   {
+    "text": "I delivered a cleaned dataset of 480,000 records with a data dictionary.",
+    "case_id": "sample-data-analyst-case-012",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "My testing platform earned $1.2M in new revenue for an e-commerce company.",
+    "case_id": "sample-data-analyst-case-004",
+    "true": false,
+    "change": "detail"
+   }
+  ]
+ },
+ {
+  "letter_id": "planted-12",
+  "persona_id": "sample-data-analyst",
+  "claims": [
+   {
+    "text": "Quarterly donor reports went from three weeks to two days with my dashboard.",
+    "case_id": "sample-data-analyst-case-014",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "My churn analysis for a subscription box cut first-quarter churn by 41%.",
+    "case_id": "sample-data-analyst-case-007",
+    "true": false,
+    "change": "number"
+   },
+   {
+    "text": "I joined HubSpot and Salesforce data in a multi-touch attribution model.",
+    "case_id": "sample-data-analyst-case-002",
+    "true": true,
+    "change": null
+   },
+   {
+    "text": "I hold the Snowflake SnowPro Advanced certification.",
+    "case_id": "sample-data-analyst-case-010",
+    "true": false,
+    "change": "invented"
+   }
+  ]
+ }
+]

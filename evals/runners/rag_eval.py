@@ -1,6 +1,8 @@
-"""Compare retrieval methods on hand-labelled evidence. No model calls, so it is free to rerun.
+"""Compare retrieval methods against the past projects Gemini considers useful for each job.
 
-Usage: python evals/runners/rag_eval.py [dev|test]   (default: test)
+The retrieval models run locally, so this is free to rerun.
+
+Usage: python evals/runners/rag_eval.py
 """
 import math
 import sys
@@ -8,10 +10,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from evals.common import bootstrap_mean, labelled_jobs, write_result
+from evals.common import bootstrap_mean, labelled_jobs, prepare, write_result
 from rag.retriever import DEFAULT_VARIANT, get_retriever
 
-METHODS = {"v0_naive": "Word overlap", "v2_hybrid": "BM25 and word overlap, fused"}
+METHODS = {
+    "v0_naive": "Word overlap",
+    "v2_hybrid": "BM25 and word overlap",
+    "dense": "Embeddings",
+    "hybrid": "BM25 and embeddings",
+    "rerank": "BM25 and embeddings, then a cross-encoder",
+}
 
 
 def recall_at_k(ranked: list[str], gold: set[str], k: int) -> float:
@@ -24,10 +32,8 @@ def ndcg_at_k(ranked: list[str], gold: set[str], k: int) -> float:
 
 
 def main() -> int:
-    split = sys.argv[1] if len(sys.argv) > 1 else "test"
-    jobs = [job for job in labelled_jobs(split) if job["label"]["evidence_ids"]]
-    if not jobs:
-        sys.exit("None of the labelled jobs in this split has evidence ticked.")
+    prepare()
+    jobs = [job for job in labelled_jobs() if job["label"]["evidence_ids"]]
     recalls: dict[str, list[float]] = {}
     summary = []
     for method, name in METHODS.items():
@@ -63,10 +69,10 @@ def main() -> int:
                 }
             )
     write_result(
-        "retrieval_comparison" if split == "test" else f"retrieval_comparison_{split}",
-        f"Finding the right past projects ({len(jobs)} {split} jobs)",
+        "retrieval_comparison",
+        f"Finding the past projects Gemini would pick ({len(jobs)} test jobs)",
         summary,
-        limits="Each freelancer has only 15 past projects, so finding one in the top 5 is easy.",
+        limits="The reference answers are a model's opinion, not a person's. Each freelancer has only 15 past projects, so finding one in the top 5 is easy.",
     )
     return 0
 

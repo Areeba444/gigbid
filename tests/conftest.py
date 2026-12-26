@@ -99,3 +99,9 @@ def marketplace(monkeypatch):
     monkeypatch.setattr(gigsim, "MESSAGES", [])
     monkeypatch.setattr(gigsim, "USER_CONNECTS", {"default": 120})
     return gigsim
+
+
+@pytest.fixture(autouse=True)
+def keyword_retrieval(monkeypatch):
+    """Tests must not download the embedding model."""
+    monkeypatch.setattr("rag.retriever.DEFAULT_VARIANT", "v2_hybrid")
