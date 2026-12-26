@@ -1,15 +1,14 @@
-import os
-import json
 import time
 import uuid
-from typing import Optional, List, Dict, Any
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from typing import Any
+
+from fastapi import FastAPI
+from pydantic import BaseModel
 
 app = FastAPI(title="GigBid Workspace MCP Server", version="1.0.0")
 
-INTERVIEW_HOLDS: List[Dict[str, Any]] = []
-EMAIL_DRAFTS: List[Dict[str, Any]] = []
+INTERVIEW_HOLDS: list[dict[str, Any]] = []
+EMAIL_DRAFTS: list[dict[str, Any]] = []
 
 @app.get("/tools")
 def list_tools():

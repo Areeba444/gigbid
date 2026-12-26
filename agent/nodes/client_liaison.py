@@ -1,11 +1,14 @@
 import time
-from typing import Dict, Any
-from langgraph.types import interrupt
-import requests
-from agent.state import ConversationGraphState
-from agent.marketplace_port import get_marketplace_port
+from typing import Any
 
-def client_liaison_node(state: ConversationGraphState) -> Dict[str, Any]:
+import requests
+from langgraph.types import interrupt
+
+from agent.marketplace_port import get_marketplace_port
+from agent.state import ConversationGraphState
+
+
+def client_liaison_node(state: ConversationGraphState) -> dict[str, Any]:
     """Client Liaison: classifies message intent, drafts replies, holds calendar interview slots."""
     incoming = state.get("incoming_message", "")
     job_id = state.get("job_id", "unknown")
@@ -53,7 +56,7 @@ def client_liaison_node(state: ConversationGraphState) -> Dict[str, Any]:
     try:
         sent_res = port.send_message(job_id=job_id, content=reply_to_send)
         sent_msg_id = sent_res.get("message", {}).get("message_id")
-    except Exception as e:
+    except Exception:
         sent_msg_id = f"sent-offline-{int(time.time())}"
         
     return {

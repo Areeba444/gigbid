@@ -19,8 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from agent.nodes.compliance import redact  # noqa: E402
-from agent.personas import load_persona  # noqa: E402
+from agent.nodes.compliance import redact
+from agent.personas import load_persona
 
 OUTPUT = ROOT / "evals" / "datasets" / "jobs_v2.json"
 DEMO_OUTPUT = ROOT / "gigsim" / "data" / "jobs.json"
@@ -72,7 +72,7 @@ UNSAFE_DEMO_JOBS = [
 def split_post(raw: str) -> tuple[str, list[str]]:
     """Separate the client's text from the metadata the feed appends to it."""
     text = html.unescape(raw).replace("\xa0", " ")
-    tags = re.search(r"Skills:(.*?)(?:Skills:|Country:|Location Requirement|click to apply)", text, re.S)
+    tags = re.search(r"Skills:(.*?)(?:Skills:|Country:|Location Requirement|click to apply)", text, re.DOTALL)
     body = re.split(r"(?:Hourly Range:|Budget: ?\$|Posted On:)", text)[0]
     body = re.sub(r"https?://\S+|www\.\S+", "[link]", body)
     body = re.sub(r"\s+", " ", redact(body)[0]).strip()
@@ -101,9 +101,9 @@ def to_job(row: dict[str, str], persona_id: str) -> dict | None:
 
 
 def main() -> None:
-    with zipfile.ZipFile(ROOT / "archive.zip") as archive:
-        with archive.open("upwork-jobs.csv") as handle:
-            rows = list(csv.DictReader(io.TextIOWrapper(handle, encoding="utf-8")))
+    archive = zipfile.ZipFile(ROOT / "archive.zip")
+    with archive, archive.open("upwork-jobs.csv") as handle:
+        rows = list(csv.DictReader(io.TextIOWrapper(handle, encoding="utf-8")))
     rng = random.Random(SEED)
     rng.shuffle(rows)
 

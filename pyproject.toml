@@ -35,4 +35,15 @@ norecursedirs = ["starter_kit", ".venv", "build", "dist"]
 
 [tool.ruff]
 line-length = 100
-exclude = ["starter_kit", ".venv"]
+exclude = [
+  "starter_kit",
+  ".venv",
+  # Unused assignment code that is waiting to be deleted.
+  "data/build_datasets.py",
+  "agent/memory",
+  "agent/nodes/client_liaison.py",
+  "agent/graphs/conversation_graph.py",
+  "mcp_servers/workspace",
+  "rag/verify.py",
+  "apps/web/tests",
+]

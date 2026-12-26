@@ -1,12 +1,12 @@
-import os
 import json
-from typing import List, Dict, Any
+import os
+from typing import Any
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PERSONAS_DIR = os.path.join(BASE_DIR, "data", "personas")
 
 class CorpusChunk:
-    def __init__(self, chunk_id: str, persona_id: str, doc_type: str, title: str, text: str, metadata: Dict[str, Any]):
+    def __init__(self, chunk_id: str, persona_id: str, doc_type: str, title: str, text: str, metadata: dict[str, Any]):
         self.chunk_id = chunk_id
         self.persona_id = persona_id
         self.doc_type = doc_type  # 'case_study', 'proposal', 'review', 'cv'
@@ -24,7 +24,7 @@ class CorpusChunk:
             "metadata": self.metadata
         }
 
-def load_all_chunks(persona_id: str = "sample-ai-engineer") -> List[CorpusChunk]:
+def load_all_chunks(persona_id: str = "sample-ai-engineer") -> list[CorpusChunk]:
     chunks = []
     p_dir = os.path.join(PERSONAS_DIR, persona_id)
     if not os.path.exists(p_dir):

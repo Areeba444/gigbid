@@ -1,72 +1,56 @@
-# GigBid System Architecture & Multi-Agent Design
+# Architecture
 
-> **Design target, not current behaviour.** See "What works today" in the [README](../README.md).
-
-## 1. Executive Summary
-GigBid is an autonomous multi-agent copilot designed for freelancers on platforms like Upwork and the GigSim marketplace. It manages job discovery, multi-dimensional risk and fit evaluation, evidence-grounded proposal drafting, platform compliance enforcement, and client communications, while preserving strict human-in-the-loop authority through LangGraph `interrupt()` gates.
+## The bid graph
 
 ```mermaid
 flowchart TD
-    subgraph Market ["Marketplace Tool Layer"]
-        M1["GigSim Simulator :8001"]
-        M2["Live Upwork MCP Server"]
-        Port["MarketplacePort Adapter"]
-        M1 --> Port
-        M2 --> Port
-    end
-
-    subgraph BidGraph ["Bid Graph - One Thread per Job"]
-        Scout["Scout Node"] --> Fork{"Parallel Barrier"}
-        Fork --> Analyst["Job Analyst"]
-        Fork --> Risk["Risk Assessor"]
-        Fork --> Fit["Fit Matcher"]
-        Analyst --> Join{"Barrier Sync"}
-        Risk --> Join
-        Fit --> Join
-        Join --> Decision{"Bid Decision Node"}
-        Decision -- "action == 'skip'" --> EndSkip(["End: Auto-Skip"])
-        Decision -- "action == 'bid'" --> Pricing["Pricing Strategist"]
-        Pricing --> Writer["Proposal Writer"]
-        Writer --> Verifier["Claim Verifier"]
-        Verifier --> Critic{"Critic Loop <= 2"}
-        Critic -- "Revision Needed" --> Writer
-        Critic -- "Approved" --> Compliance["Compliance Guard"]
-        Compliance --> Gate["Human Approval Gate"]
-        Gate --> Submit["Marketplace Submission"]
-        Submit --> EndDone(["End: Completed"])
-    end
-
-    subgraph ConversationGraph ["Conversation Graph"]
-        Liaison["Client Liaison"] --> Intent{"Intent Classification"}
-        Intent --> WorkMCP["Workspace MCP :8004"]
-        WorkMCP --> ReplyGate["Human Approval Gate"]
-        ReplyGate --> SendMsg["Send Message"]
-    end
-
-    Port --> Scout
-    Submit --> Port
+    Scout[Scout: load the job] --> Analyst[Analyst: read requirements]
+    Scout --> Risk[Risk: scams and AI manipulation]
+    Analyst --> Fit[Fit: match past projects]
+    Risk --> Decision{Decision}
+    Fit --> Decision
+    Decision -- skip or borderline --> End([End])
+    Decision -- bid --> Pricing[Pricing] --> Writer[Writer]
+    Writer --> Verifier[Verifier: check each claim] --> Critic{Critic}
+    Critic -- revise, at most twice --> Writer
+    Critic -- ready --> Compliance[Compliance]
+    Compliance --> Gate{{Person approves, edits or rejects}}
+    Gate -- edit --> Compliance
+    Gate -- reject --> End
+    Gate -- approve --> Submit[Submission] --> End
 ```
 
-## 2. Why Each Agent Exists
+Risk runs in parallel with analysis and matching. Matching waits for the analyst, because real
+posts have no reliable skill list.
 
-| Agent Node | Responsibility | MCP Tool Access |
+| Step | Model or code | Why |
 | :--- | :--- | :--- |
-| **Scout** | Ingests job stream on schedule, de-duplicates postings, queues work | Marketplace (read) |
-| **Job Analyst** | Extracts structured `JobSpec`: deliverables, technical skills, budget limits, screening questions, hidden needs | None (pure reasoning) |
-| **Risk Assessor** | Detects scams, free work trials, off-platform solicitations (Telegram/WhatsApp), and adversarial prompt injections | Marketplace (read) |
-| **Fit Matcher** | Maps requirements to verified portfolio projects; produces 0.0–1.0 score with grounded reasons | Portfolio (read) |
-| **Bid Decision** | Barrier synchronization node; enforces policy thresholds (Fit >= 0.50, Risk <= 0.65) to skip low ROI jobs | None |
-| **Pricing Strategist**| Calculates competitive value-based quote using client spend history and 1,500 historical pricing records | Marketplace (read) |
-| **Proposal Writer** | Drafts evidence-hooked cover letters and screening answers using style memory rules | Portfolio (read) |
-| **Claim Verifier** | Splits proposal into atomic claims; excises or rewrites unsupported statements before Critic review | Portfolio (read) |
-| **Critic** | Bounded audit loop (<= 2 iterations); evaluates grounding, personalization, and length (120-250 words) | Portfolio (read) |
-| **Compliance Guard**| Enforces platform terms of service; redacts direct emails, phone numbers, and unauthorized guarantees | None |
-| **Client Liaison** | Handles client replies; classifies intent; schedules interview holds via Workspace MCP | Marketplace + Workspace |
+| Analyst, Risk, Fit | small model (`gpt-oss-20b`) | Reading and classifying short text |
+| Decision, Pricing, Compliance | code | Rules must be explainable and testable |
+| Writer | `qwen3.8-27b` | Drafting |
+| Verifier, Critic | larger model (`gpt-oss-120b`) | A different model from the writer checks its work |
 
-## 3. State Discipline & Long-Term Memory Separation
-GigBid maintains strict segregation between three tiers of state:
-1. **Thread State (`BidGraphState`)**: Transient working memory needed for the specific job or conversation (JobSpec, drafts, critiques).
-2. **Execution Trace**: Append-only log of timestamps, node latency, and tool invocations retained for observability and audit logging.
-3. **Long-Term Memory**: Stored in `data/memory_store.json` and updated ONLY via explicit promotion rules:
-   - **Style Memory**: Learned phrasing preferences promoted when human edits repeat >= 2 times.
-   - **Outcome Memory**: Category-level win/reply conversion data mapped to pricing ratios.
+Models are set in `agent/config.yaml`. Every call goes through `agent/llm_client.py`, which
+requires output that matches a schema, retries temporary failures and records tokens and cost.
+
+## Where trust ends
+
+Job posts are written by strangers, so the design assumes a model can be fooled:
+
+1. Post text is wrapped in markers it cannot forge, and prompts call it data.
+2. Fixed rules and a model both check for risk. The model can add risk but never clear a rule.
+3. Code checks that every evidence ID a model cites exists, and works out the fit score.
+4. **No model can submit.** Approval stores a fingerprint of the exact text and price, and
+   submission refuses anything else. An edited proposal needs a new approval.
+5. The marketplace MCP server checks a signature only the approval step can create, so another
+   MCP client cannot submit either.
+
+## State
+
+- **Graph state** is saved to SQLite after every step. A restart, crash or used-up model quota
+  resumes from the last finished step, and a pending approval survives.
+- **App data** (guest sessions, runs, style rules) is in a second SQLite file. Every query is
+  limited to the visitor's own rows. The session cookie is random, HttpOnly and stored hashed.
+- **Style rules** change only when the person adds or deletes one.
+
+SQLite fits one server process. Several would need Postgres and a shared job queue.

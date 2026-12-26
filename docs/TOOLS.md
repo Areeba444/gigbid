@@ -1,28 +1,43 @@
-# GigBid Tool Catalog & MCP Surface
+# MCP servers
 
-> **Design target, not current behaviour.** See "What works today" in the [README](../README.md).
+Both use the official Python SDK. `tests/contract/` calls them through a real MCP client and
+fails if a tool's schema changes by accident.
 
-Every agent capability in GigBid is exposed strictly through Model Context Protocol (MCP) servers with explicit Pydantic schemas, declared input/output boundaries, and annotations.
+| Server | Tool | Access |
+| :--- | :--- | :--- |
+| Portfolio | `search_evidence`, `get_case_study`, `get_profile` | read only |
+| Marketplace | `search_jobs`, `get_job`, `get_client_history`, `get_connects_balance` | read only |
+| Marketplace | `submit_proposal` | write, needs a signed human approval |
 
-## 1. Tool Surface Summary Table
+The portfolio server also offers the resource `portfolio://case/{case_id}` and the prompt
+`answer_screening_question`.
 
-| Tool Name | Server | Read / Write | Annotations | Authentication | Trust & Security Rationale |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `search_evidence` | `portfolio` (:8002) | Read | `readOnlyHint`, `idempotentHint` | Local Session | Read-only semantic search over verified local persona corpus. |
-| `get_case_study` | `portfolio` (:8002) | Read | `readOnlyHint`, `idempotentHint` | Local Session | Returns verified historical project metrics. |
-| `list_skills` | `portfolio` (:8002) | Read | `readOnlyHint`, `idempotentHint` | Local Session | Reads freelancer skill list without external egress. |
-| `search_jobs` | `marketplace` (:8003)| Read | `readOnlyHint`, `idempotentHint` | Bearer Token | Reads jobs stream from GigSim or Upwork adapter with rate limiting. |
-| `get_job` | `marketplace` (:8003)| Read | `readOnlyHint`, `idempotentHint` | Bearer Token | Fetches single job spec. |
-| `get_client_history`| `marketplace` (:8003)| Read | `readOnlyHint`, `idempotentHint` | Bearer Token | Inspects verified client spend and feedback. |
-| `get_connects_balance`| `marketplace` (:8003)| Read | `readOnlyHint`, `idempotentHint` | Bearer Token | Checks wallet balance. |
-| `submit_proposal` | `marketplace` (:8003)| Write | `destructiveHint`, `idempotentHint` | Bearer + Human Gate | Requires idempotency key; supports `dry_run=True`; only called after human approval. |
-| `send_message` | `marketplace` (:8003)| Write | `destructiveHint` | Bearer + Human Gate | Sends approved client replies; bounded rate limits. |
-| `get_free_calendar_slots`| `workspace` (:8004)| Read | `readOnlyHint`, `idempotentHint` | Local / OAuth | Reads mock or official Google Calendar availability. |
-| `create_tentative_interview_hold`| `workspace` (:8004)| Write | `destructiveHint`, `idempotentHint` | Local / OAuth | Temporarily blocks slot on calendar pending confirmation. |
-| `create_email_draft`| `workspace` (:8004)| Write | `idempotentHint` | Local / OAuth | Creates draft email without auto-sending. |
+## Use it from Claude Desktop
 
-## 2. Third-Party Servers Trust Rationale
-1. **Official Upwork MCP Server (`https://mcp.upwork.com/mcp`)**:
-   - *Trust Rationale*: Upwork's official OAuth 2.1 protected server. Never receives raw platform credentials; tokens are encrypted at rest per tenant; write actions only produce unsubmitted drafts on Upwork.
-2. **GitHub MCP Server (`github.com/modelcontextprotocol/servers/tree/main/src/github`)**:
-   - *Trust Rationale*: Official MCP reference server for ingesting open-source repository READMEs and code chunks. Read-only scope is enforced (`repo:read`); no write or administrative permissions granted.
+Add this to `claude_desktop_config.json`, with your own path:
+
+```json
+{
+  "mcpServers": {
+    "gigbid-portfolio": {
+      "command": "python",
+      "args": ["C:/path/to/gigbid/mcp_servers/portfolio/server.py"]
+    }
+  }
+}
+```
+
+Then ask: "Which past projects show experience with legal documents?"
+
+## Run the agent through MCP
+
+Set the same `APPROVAL_SECRET` in both terminals:
+
+```bash
+python mcp_servers/marketplace/server.py --http
+MARKETPLACE_MCP_URL=http://127.0.0.1:8003/mcp python apps/api/main.py
+```
+
+Pasting your own job is not available in this mode, because the server has no tool for posting jobs.
+The app uses the simulator directly by default: MCP adds a process and a network hop, and is worth
+it only when another client needs the same tools.

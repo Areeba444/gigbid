@@ -1,35 +1,17 @@
-"""Retrieval benchmark for the RAG variants. Every number written here is measured.
+"""Compare retrieval methods on hand-labelled evidence. No model calls, so it is free to rerun.
 
-The dev set repeats a few job templates many times, so jobs are de-duplicated by text
-first; otherwise repeats would make the sample look larger than it is.
-
-Not measured here: proposal quality, reply rate and cost. The variants are lexical
-(token overlap, BM25, Jaccard); none uses embeddings or a cross-encoder yet.
-
-Usage: python evals/runners/rag_eval.py
+Usage: python evals/runners/rag_eval.py [dev|test]   (default: test)
 """
-import json
 import math
 import sys
-import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from rag.retriever import get_retriever  # noqa: E402
+from evals.common import bootstrap_mean, labelled_jobs, write_result
+from rag.retriever import DEFAULT_VARIANT, get_retriever
 
-DATASET = ROOT / "evals" / "datasets" / "dev_eval_jobs_200.json"
-OUTPUT = ROOT / "evals" / "results" / "rag_metrics.json"
-
-VARIANTS = {
-    "v0_naive": "V0 token-count cosine",
-    "v1_decomp": "V1 V0 + query splitting",
-    "v2_hybrid": "V2 BM25 + V0, rank fusion",
-    "v3_rerank": "V3 V2 + Jaccard re-scoring",
-    "v4_outcome": "V4 V3 + outcome multipliers (used by the agent)",
-    "v8_self_rag": "V8 V4 + score threshold",
-}
+METHODS = {"v0_naive": "Word overlap", "v2_hybrid": "BM25 and word overlap, fused"}
 
 
 def recall_at_k(ranked: list[str], gold: set[str], k: int) -> float:
@@ -38,53 +20,56 @@ def recall_at_k(ranked: list[str], gold: set[str], k: int) -> float:
 
 def ndcg_at_k(ranked: list[str], gold: set[str], k: int) -> float:
     dcg = sum(1 / math.log2(i + 2) for i, doc in enumerate(ranked[:k]) if doc in gold)
-    ideal = sum(1 / math.log2(i + 2) for i in range(min(len(gold), k)))
-    return dcg / ideal
+    return dcg / sum(1 / math.log2(i + 2) for i in range(min(len(gold), k)))
 
 
-def load_distinct_jobs() -> list[dict]:
-    """Return one job per distinct text, keeping only jobs with gold evidence."""
-    jobs = json.loads(DATASET.read_text(encoding="utf-8"))
-    distinct = {}
-    for job in jobs:
-        if job["gold_labels"]["gold_evidence_ids"]:
-            distinct.setdefault((job["target_persona"], job["title"], job["description"]), job)
-    return list(distinct.values())
-
-
-def evaluate(variant: str, jobs: list[dict]) -> dict:
-    retrievers = {p: get_retriever(variant, p) for p in {j["target_persona"] for j in jobs}}
-    recalls, ndcgs, latencies = [], [], []
-    for job in jobs:
-        gold = set(job["gold_labels"]["gold_evidence_ids"])
-        query = f"{job['title']}. {job['description']}"
-        start = time.perf_counter()
-        hits = retrievers[job["target_persona"]].retrieve(query, k=10)
-        latencies.append((time.perf_counter() - start) * 1000)
-        ranked = [hit["chunk_id"] for hit in hits]
-        recalls.append(recall_at_k(ranked, gold, 5))
-        ndcgs.append(ndcg_at_k(ranked, gold, 10))
-    return {
-        "variant": VARIANTS[variant],
-        "recall_at_5": round(sum(recalls) / len(jobs), 3),
-        "ndcg_at_10": round(sum(ndcgs) / len(jobs), 3),
-        "mean_retrieval_ms": round(sum(latencies) / len(jobs), 2),
-    }
-
-
-def main() -> None:
-    jobs = load_distinct_jobs()
-    report = {
-        "experiment": "Retrieval on distinct dev jobs with gold evidence",
-        "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "distinct_jobs": len(jobs),
-        "limitations": "Tiny synthetic sample with one template-assigned gold document per job. "
-        "Differences between variants are not statistically meaningful.",
-        "results": [evaluate(variant, jobs) for variant in VARIANTS],
-    }
-    OUTPUT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(report, indent=2))
+def main() -> int:
+    split = sys.argv[1] if len(sys.argv) > 1 else "test"
+    jobs = [job for job in labelled_jobs(split) if job["label"]["evidence_ids"]]
+    if not jobs:
+        sys.exit("None of the labelled jobs in this split has evidence ticked.")
+    recalls: dict[str, list[float]] = {}
+    summary = []
+    for method, name in METHODS.items():
+        rankings = [
+            [
+                hit["chunk_id"]
+                for hit in get_retriever(method, job["target_persona"], evidence_only=True).retrieve(
+                    f"{job['title']}. {job['description']} {' '.join(job['skill_tags'])}", k=10
+                )
+            ]
+            for job in jobs
+        ]
+        gold = [set(job["label"]["evidence_ids"]) for job in jobs]
+        recalls[method] = [recall_at_k(r, g, 5) for r, g in zip(rankings, gold, strict=True)]
+        ndcg = sum(ndcg_at_k(r, g, 10) for r, g in zip(rankings, gold, strict=True)) / len(jobs)
+        low, high = bootstrap_mean(recalls[method])
+        summary.append(
+            {
+                "label": f"{name}: Recall@5",
+                "value": f"{sum(recalls[method]) / len(jobs):.2f}",
+                "note": f"95% interval {low:.2f} to {high:.2f}; nDCG@10 {ndcg:.2f}",
+            }
+        )
+    for method, name in METHODS.items():
+        if method != DEFAULT_VARIANT:
+            gains = [a - b for a, b in zip(recalls[DEFAULT_VARIANT], recalls[method], strict=True)]
+            low, high = bootstrap_mean(gains)
+            summary.append(
+                {
+                    "label": f"Gain of the method in use over: {name}",
+                    "value": f"{sum(gains) / len(gains):+.2f} Recall@5",
+                    "note": f"Paired 95% interval {low:+.2f} to {high:+.2f}",
+                }
+            )
+    write_result(
+        "retrieval_comparison" if split == "test" else f"retrieval_comparison_{split}",
+        f"Finding the right past projects ({len(jobs)} {split} jobs)",
+        summary,
+        limits="Each freelancer has only 15 past projects, so finding one in the top 5 is easy.",
+    )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

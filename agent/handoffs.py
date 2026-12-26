@@ -1,5 +1,5 @@
 """Typed hand-offs between graph nodes, and the schemas each LLM call must return."""
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
@@ -14,9 +14,9 @@ class JobAnalysis(BaseModel):
     deliverables: list[str]
     screening_questions: list[str]
     hidden_needs: list[str]
-    budget_min: Optional[float]
-    budget_max: Optional[float]
-    duration_days: Optional[int]
+    budget_min: float | None
+    budget_max: float | None
+    duration_days: int | None
 
 
 class RiskAnalysis(BaseModel):
@@ -30,11 +30,18 @@ class RiskAnalysis(BaseModel):
 class SkillMatch(BaseModel):
     skill: str
     matched: bool
-    evidence_id: Optional[str]
+    evidence_id: str | None
 
 
 class FitAnalysis(BaseModel):
     skills: list[SkillMatch]
+
+
+class SingleAgentDecision(BaseModel):
+    """Used only by the evaluation that compares one prompt with the graph."""
+
+    action: Literal["bid", "skip"]
+    reasoning: str
 
 
 class ProposalText(BaseModel):
@@ -46,7 +53,7 @@ class ProposalText(BaseModel):
 class ClaimCheck(BaseModel):
     claim: str
     supported: bool
-    evidence_id: Optional[str]
+    evidence_id: str | None
     reason: str
 
 
@@ -69,9 +76,9 @@ class JobSpec(BaseModel):
     deliverables: list[str] = Field(default_factory=list)
     screening_questions: list[str] = Field(default_factory=list)
     hidden_needs: list[str] = Field(default_factory=list)
-    budget_min: Optional[float] = None
-    budget_max: Optional[float] = None
-    duration_days: Optional[int] = None
+    budget_min: float | None = None
+    budget_max: float | None = None
+    duration_days: int | None = None
 
 
 class RiskReport(BaseModel):
@@ -127,4 +134,4 @@ class HumanDecision(BaseModel):
 
     action: Literal["approve", "edit", "reject"]
     feedback: str = ""
-    edited_cover_letter: Optional[str] = None
+    edited_cover_letter: str | None = None

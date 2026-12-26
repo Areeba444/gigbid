@@ -8,7 +8,7 @@ separate process, set the same APPROVAL_SECRET here and in the app.
 """
 import sys
 from pathlib import Path
-from typing import Annotated, Any, Optional
+from typing import Annotated, Any
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -41,9 +41,9 @@ def backend() -> MarketplacePort:
 
 @server.tool(annotations=READ_ONLY)
 def search_jobs(
-    query: Optional[str] = None,
+    query: str | None = None,
     limit: Annotated[int, Field(ge=1, le=100)] = 20,
-    min_budget: Optional[float] = None,
+    min_budget: float | None = None,
 ) -> list[dict[str, Any]]:
     """List open jobs, optionally filtered by text and minimum budget in USD."""
     return backend().search_jobs(query, limit, min_budget)

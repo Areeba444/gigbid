@@ -1,20 +1,22 @@
 import math
-from typing import List, Dict, Any
 from collections import Counter
+from typing import Any
+
 from rag.ingest.chunker import CorpusChunk
 
-def tokenize(text: str) -> List[str]:
+
+def tokenize(text: str) -> list[str]:
     import re
     return re.findall(r'\b[a-zA-Z0-9_\-\.]{2,}\b', text.lower())
 
 class V0NaiveRetriever:
     """Baseline V0: Naive dense/term similarity on the full raw job post."""
-    def __init__(self, chunks: List[CorpusChunk]):
+    def __init__(self, chunks: list[CorpusChunk]):
         self.chunks = chunks
         self.doc_tokens = [tokenize(c.text) for c in chunks]
-        self.vocab = set(t for tokens in self.doc_tokens for t in tokens)
+        self.vocab = {t for tokens in self.doc_tokens for t in tokens}
 
-    def retrieve(self, query: str, k: int = 5) -> List[Dict[str, Any]]:
+    def retrieve(self, query: str, k: int = 5) -> list[dict[str, Any]]:
         q_tokens = tokenize(query)
         if not q_tokens:
             return [c.to_dict() for c in self.chunks[:k]]

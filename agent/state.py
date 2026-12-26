@@ -1,5 +1,5 @@
 import operator
-from typing import Annotated, Any, Optional, TypedDict
+from typing import Annotated, Any, TypedDict
 
 
 class BidGraphState(TypedDict, total=False):
@@ -26,7 +26,7 @@ class BidGraphState(TypedDict, total=False):
 
     approval_status: str  # 'approved', 'edited' or 'rejected'
     human_feedback: str
-    approved_fingerprint: Optional[str]
+    approved_fingerprint: str | None
     submission_result: dict[str, Any]
     status: str
 
@@ -43,5 +43,5 @@ class ConversationGraphState(TypedDict, total=False):
     suggested_reply: str
     selected_slots: list[dict[str, Any]]
     approval_status: str
-    sent_message_id: Optional[str]
+    sent_message_id: str | None
     status: str

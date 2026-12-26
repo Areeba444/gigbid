@@ -65,23 +65,17 @@ def submission_node(state: BidGraphState) -> dict[str, Any]:
     if state.get("approval_status") != "approved" or approved != fingerprint(state):
         raise PermissionError("Refusing to submit: this exact proposal was not approved.")
     draft, user_id = state["proposal_draft"], state.get("user_id", "default")
-    try:
-        result = get_marketplace_port().submit_proposal(
-            job_id=state["job_id"],
-            bid_amount_usd=state["price_quote"]["bid_amount_usd"],
-            cover_letter=draft["cover_letter"],
-            screening_answers=draft["screening_answers"],
-            # The same approval always produces the same key, so a retry cannot pay twice.
-            idempotency_key=f"submit-{user_id}-{approved[:32]}",
-            user_id=user_id,
-            approval_signature=sign_approval(approved),
-        )
-    except Exception as error:  # report the failure to the reviewer instead of losing the run
-        return {
-            "submission_result": {"status": "error", "detail": str(error)},
-            "status": "failed",
-            "trace": {"result": "error"},
-        }
+    # A marketplace error stops the run here, so a retry resumes at this step. The same approval
+    # always produces the same key, so that retry cannot pay twice.
+    result = get_marketplace_port().submit_proposal(
+        job_id=state["job_id"],
+        bid_amount_usd=state["price_quote"]["bid_amount_usd"],
+        cover_letter=draft["cover_letter"],
+        screening_answers=draft["screening_answers"],
+        idempotency_key=f"submit-{user_id}-{approved[:32]}",
+        user_id=user_id,
+        approval_signature=sign_approval(approved),
+    )
     return {
         "submission_result": result,
         "status": "submitted",

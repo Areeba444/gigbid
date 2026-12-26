@@ -1,19 +1,21 @@
-from typing import List, Dict, Any
+from typing import Any
+
 from rag.ingest.chunker import CorpusChunk
-from rag.variants.v0_naive import V0NaiveRetriever, tokenize
+from rag.variants.v0_naive import V0NaiveRetriever
+
 
 class V1RequirementDecompositionRetriever:
     """V1: Requirement decomposition - decomposes query into separate requirements and merges."""
-    def __init__(self, chunks: List[CorpusChunk]):
+    def __init__(self, chunks: list[CorpusChunk]):
         self.base_retriever = V0NaiveRetriever(chunks)
 
-    def retrieve(self, query: str, k: int = 5) -> List[Dict[str, Any]]:
+    def retrieve(self, query: str, k: int = 5) -> list[dict[str, Any]]:
         # Split query by bullet points, sentences, or commas
         sub_queries = [s.strip() for s in query.replace('\n', ';').split(';') if len(s.strip()) > 5]
         if not sub_queries:
             sub_queries = [query]
 
-        merged_scores: Dict[str, Dict[str, Any]] = {}
+        merged_scores: dict[str, dict[str, Any]] = {}
         for sub_q in sub_queries:
             hits = self.base_retriever.retrieve(sub_q, k=k)
             for h in hits:

@@ -1,18 +1,12 @@
-# ADR 001: Separation of Concerns Across Three MCP Servers
+# ADR 001: Two MCP servers, split by what they can do
 
-## Status: Accepted, protocol not implemented
+**Status:** accepted, implemented
 
-The three servers are plain REST services today and do not yet speak MCP.
+**Decision.** One read-only portfolio server and one marketplace server. Only the marketplace server
+can write, and its one write tool needs a signature from the approval step.
 
-## Context:
-Agents need access to portfolio evidence, marketplace actions (GigSim/Upwork), and calendar/email tools. Direct integration in agent nodes couples reasoning with external I/O and violates least-privilege security.
+**Why.** A client that only needs evidence, such as Claude Desktop, never gets a tool that spends
+money. A signature is checked by code, so it holds even if a model is tricked into calling the tool.
 
-## Decision:
-We partitioned capabilities into three distinct MCP servers:
-1. `portfolio` (:8002): Strictly read-only access to CVs, case studies, and past proposals.
-2. `marketplace` (:8003): Single port adapter wrapping GigSim and Upwork Live with idempotency keys and dry-run preview.
-3. `workspace` (:8004): Calendar free slots and draft email holds.
-
-## Consequences:
-- High modularity: external tools like Claude Desktop can reuse the Portfolio server independently.
-- Clean degraded mode: if Marketplace server is killed, Portfolio and Workspace remain operational.
+**Trade-off.** The app calls the simulator directly by default. Going through MCP works and is tested,
+but adds a process and a network hop with no benefit when there is only one client.

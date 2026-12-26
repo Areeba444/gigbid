@@ -1,18 +1,12 @@
-# ADR 002: Outcome-Aware Hybrid RAG as Shipped Production Variant
+# ADR 002: Plain hybrid keyword retrieval until something beats it
 
-## Status: Under review
+**Status:** accepted for now
 
-The figures that first justified this decision were not measured and have been removed.
+**Decision.** Use BM25 fused with word overlap, over past projects only.
 
-## Context:
-Proposals need relevant portfolio evidence, and exact technology names (e.g. `vLLM`, `Celery`) matter when matching it.
+**Why.** The assignment shipped a more complex version with outcome multipliers. On 15 distinct old jobs
+it scored Recall@5 of 0.73 against 0.80 for this simpler one: too few to prove a difference, and no
+support for the extra complexity. Old proposals are left out because they are sales copy, not proof.
 
-## Decision:
-The agent uses **Variant V4 (Outcome-Aware Ranking)**:
-- BM25 fused with token-count cosine handles exact technology tokens (e.g. `vLLM`, `Celery`).
-- Multipliers boost proposals that won (+35%) and case studies with numerical metrics (+25%).
-- A dedicated Claim Verifier audits factual claims before human review.
-
-## Consequences:
-- On 15 distinct dev jobs, V4 scores Recall@5 0.733 and the simpler V2 scores 0.800 (`evals/results/rag_metrics.json`). The sample is too small to separate them, but nothing here supports V4's extra complexity.
-- No variant uses embeddings or a cross-encoder yet. The choice will be revisited once they do and the eval set is larger.
+**Next.** Compare embeddings and a real cross-encoder on the hand-labelled jobs. Either one stays only
+if its paired improvement is clear. With 15 projects per freelancer, it may not be.

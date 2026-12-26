@@ -19,6 +19,7 @@ llm:
     writer: {provider: groq, model: qwen/qwen3.8-27b}
     verifier: {provider: groq, model: openai/gpt-oss-120b}
     critic: {provider: groq, model: openai/gpt-oss-120b}
+    single_agent: {provider: groq, model: openai/gpt-oss-20b}  # evaluation baseline only
   # USD per million tokens as [input, output]. Third-party reports, December 2026;
   # check against groq.com/pricing. Used only to estimate cost at list price.
   prices:

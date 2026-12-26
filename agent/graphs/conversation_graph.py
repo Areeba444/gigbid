@@ -1,8 +1,9 @@
-from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.memory import MemorySaver
+from langgraph.graph import END, START, StateGraph
 
-from agent.state import ConversationGraphState
 from agent.nodes.client_liaison import client_liaison_node
+from agent.state import ConversationGraphState
+
 
 def build_conversation_graph(checkpointer=None):
     """Conversation graph: Client Liaison handles client replies, intent classification,

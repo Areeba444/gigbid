@@ -9,7 +9,7 @@ import time
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Annotated, Any, Literal, Optional
+from typing import Annotated, Any, Literal
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:  # allows `python apps/api/main.py`
@@ -146,13 +146,13 @@ class PastedJob(BaseModel):
     description: Annotated[
         str, StringConstraints(strip_whitespace=True, min_length=40, max_length=6000)
     ]
-    budget_usd: Optional[float] = Field(default=None, gt=0, le=1_000_000)
+    budget_usd: float | None = Field(default=None, gt=0, le=1_000_000)
     is_hourly: bool = False
 
 
 class NewRun(BaseModel):
-    job_id: Optional[str] = None
-    pasted_job: Optional[PastedJob] = None
+    job_id: str | None = None
+    pasted_job: PastedJob | None = None
 
 
 def resolve_job(request: NewRun) -> dict[str, Any]:
@@ -261,9 +261,7 @@ def retry_run(run: OwnedRun, session: Session, request: Request):
 class Decision(BaseModel):
     action: Literal["approve", "edit", "reject"]
     feedback: Annotated[str, StringConstraints(max_length=1000)] = ""
-    edited_cover_letter: Optional[
-        Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=6000)]
-    ] = None
+    edited_cover_letter: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=6000)] | None = None
 
 
 @app.post("/api/runs/{run_id}/decision")

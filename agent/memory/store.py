@@ -1,18 +1,18 @@
-import os
 import json
+import os
 import time
 import uuid
-from typing import List, Dict, Any, Optional
+from typing import Any
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MEMORY_STORE_FILE = os.path.join(BASE_DIR, "data", "memory_store.json")
 
 class MemoryStore:
     """Durable long-term memory store enforcing explicit promotion rules."""
-    def __init__(self, filepath: Optional[str] = None):
+    def __init__(self, filepath: str | None = None):
         self.filepath = filepath or MEMORY_STORE_FILE
-        self.style_memory: List[Dict[str, Any]] = []
-        self.outcome_memory: List[Dict[str, Any]] = []
+        self.style_memory: list[dict[str, Any]] = []
+        self.outcome_memory: list[dict[str, Any]] = []
         self.load()
 
     def load(self):
@@ -91,7 +91,7 @@ class MemoryStore:
             return True
         return False
 
-    def record_job_outcome(self, category: str, outcome: str, bid_ratio: float, key_skills: List[str]):
+    def record_job_outcome(self, category: str, outcome: str, bid_ratio: float, key_skills: list[str]):
         rec = {
             "id": f"out-{uuid.uuid4().hex[:6]}",
             "category": category,

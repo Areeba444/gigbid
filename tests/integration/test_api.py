@@ -112,6 +112,30 @@ def test_failed_run_resumes_without_repeating_finished_steps(client, llm):
     assert llm.requests.count("JobAnalysis") == 1
 
 
+def test_failed_submission_can_be_retried_without_paying_twice(client, marketplace, monkeypatch):
+    from agent.marketplace_port import GigSimLocalAdapter, MarketplaceError
+
+    submit = GigSimLocalAdapter.submit_proposal
+
+    def lose_the_reply(self, **proposal):
+        submit(self, **proposal)  # the marketplace accepted it, but the answer never arrived
+        raise MarketplaceError("The marketplace did not answer")
+
+    run_id = wait(client, start(client))["run_id"]
+    balance = dict(marketplace.USER_CONNECTS)
+    with monkeypatch.context() as patch:
+        patch.setattr(GigSimLocalAdapter, "submit_proposal", lose_the_reply)
+        run = client.post(f"/api/runs/{run_id}/decision", json={"action": "approve"}).json()
+        assert run["status"] == "failed"
+        spent = dict(marketplace.USER_CONNECTS)
+        assert spent != balance
+
+    assert client.post(f"/api/runs/{run_id}/retry").status_code == 202
+    assert wait(client, run_id)["status"] == "submitted"
+    assert marketplace.USER_CONNECTS == spent
+    assert len(marketplace.PROPOSALS) == 1
+
+
 def test_daily_limit(client, monkeypatch):
     monkeypatch.setitem(main.settings()["limits"], "runs_per_session_per_day", 1)
     wait(client, start(client))

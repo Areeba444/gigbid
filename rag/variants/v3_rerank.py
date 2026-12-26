@@ -1,14 +1,16 @@
-from typing import List, Dict, Any
+from typing import Any
+
 from rag.ingest.chunker import CorpusChunk
-from rag.variants.v2_hybrid import V2HybridRRFRetriever
 from rag.variants.v0_naive import tokenize
+from rag.variants.v2_hybrid import V2HybridRRFRetriever
+
 
 class V3CrossEncoderRerankRetriever:
     """V3: Cross-encoder reranker over hybrid candidate pool."""
-    def __init__(self, chunks: List[CorpusChunk]):
+    def __init__(self, chunks: list[CorpusChunk]):
         self.candidate_retriever = V2HybridRRFRetriever(chunks)
 
-    def retrieve(self, query: str, k: int = 5) -> List[Dict[str, Any]]:
+    def retrieve(self, query: str, k: int = 5) -> list[dict[str, Any]]:
         # Fetch top 3*k candidates
         candidates = self.candidate_retriever.retrieve(query, k=min(k * 3, 20))
         q_tokens = set(tokenize(query))

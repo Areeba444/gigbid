@@ -12,4 +12,6 @@ lint:
 	ruff check .
 
 eval:
-	python -m evals.runners.run_demo_eval
+	python evals/runners/injection_eval.py
+	python evals/runners/decision_eval.py
+	python evals/runners/rag_eval.py

@@ -3,6 +3,7 @@ from langgraph.types import Command
 
 from agent.checkpoints import sqlite_checkpointer
 from agent.graphs.bid_graph import build_bid_graph
+from agent.marketplace_port import MarketplaceError
 
 CONFIG = {"configurable": {"thread_id": "t1"}}
 START = {"job_id": "job-1", "persona_id": "sample-ai-engineer"}
@@ -105,13 +106,16 @@ def test_pending_approval_survives_a_restart(llm, marketplace, tmp_path):
     assert len(llm.requests) == calls_before  # no work repeated
 
 
-def test_marketplace_failure_is_reported(llm, marketplace):
+def test_marketplace_failure_stops_the_run_so_it_can_be_retried(llm, marketplace):
     marketplace.USER_CONNECTS["default"] = 2
     graph = build_bid_graph()
     run(graph)
-    state = run(graph, Command(resume={"action": "approve"}))
-    assert state["status"] == "failed"
-    assert "Insufficient connects" in state["submission_result"]["detail"]
+    with pytest.raises(MarketplaceError, match="Insufficient connects"):
+        run(graph, Command(resume={"action": "approve"}))
+    assert marketplace.PROPOSALS == {}
+
+    marketplace.USER_CONNECTS["default"] = 20
+    assert run(graph, None)["status"] == "submitted"
 
 
 def test_unsupported_claim_is_revised_then_shown_to_the_reviewer(llm):

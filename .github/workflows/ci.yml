@@ -1,17 +1,32 @@
 name: CI
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
-  checks:
+  test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install dependencies
+          cache: pip
+      - run: pip install -r requirements.txt ruff
+      - name: Lint
+        run: ruff check .
+      - name: Unit, integration and contract tests (no API key needed)
+        run: pytest -q
+      - name: Recorded evaluation results meet the minimums
+        run: python evals/gate.py
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image and check that it starts
         run: |
-          pip install --upgrade pip
-          pip install -r requirements.txt
-      - name: Run unit tests
-        run: |
-          python -m pytest tests/unit/ -v
+          docker build -f infra/docker/Dockerfile -t gigbid .
+          docker run -d --name gigbid -p 8000:8000 gigbid
+          curl --retry 20 --retry-delay 1 --retry-all-errors --fail http://localhost:8000/health

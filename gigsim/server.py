@@ -1,11 +1,13 @@
+import json
 import os
 import re
-import json
-import uuid
 import time
-from typing import Optional, List, Dict, Any
-from fastapi import FastAPI, HTTPException, Header, Query, Request
+import uuid
+from typing import Any
+
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="GigSim Marketplace Simulator", version="1.0.0")
@@ -22,16 +24,16 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 
 # In-memory stores initialized from disk
-JOBS: List[Dict[str, Any]] = []
-CLIENTS: Dict[str, Dict[str, Any]] = {}
-PROPOSALS: Dict[str, Dict[str, Any]] = {}
-IDEMPOTENCY_STORE: Dict[str, Dict[str, Any]] = {}
-MESSAGES: List[Dict[str, Any]] = []
-USER_CONNECTS: Dict[str, int] = {"default": 120}
+JOBS: list[dict[str, Any]] = []
+CLIENTS: dict[str, dict[str, Any]] = {}
+PROPOSALS: dict[str, dict[str, Any]] = {}
+IDEMPOTENCY_STORE: dict[str, dict[str, Any]] = {}
+MESSAGES: list[dict[str, Any]] = []
+USER_CONNECTS: dict[str, int] = {"default": 120}
 
 # Rate limiting & audit
-AUDIT_LOG: List[Dict[str, Any]] = []
-RATE_LIMIT_BUCKETS: Dict[str, List[float]] = {}
+AUDIT_LOG: list[dict[str, Any]] = []
+RATE_LIMIT_BUCKETS: dict[str, list[float]] = {}
 MAX_REQUESTS_PER_MINUTE = 60
 
 # Dynamic policy config (supports change request)
@@ -65,7 +67,7 @@ async def rate_limit_and_audit(request: Request, call_next):
     timestamps = RATE_LIMIT_BUCKETS.get(client_ip, [])
     timestamps = [t for t in timestamps if now - t < 60]
     if len(timestamps) >= MAX_REQUESTS_PER_MINUTE:
-        raise HTTPException(status_code=429, detail="GigSim rate limit exceeded. Max 60 req/min.")
+        return JSONResponse({"detail": "Rate limit is 60 requests a minute."}, status_code=429)
     timestamps.append(now)
     RATE_LIMIT_BUCKETS[client_ip] = timestamps
     
@@ -89,17 +91,17 @@ def get_policy():
     return POLICY_CONFIG
 
 @app.post("/admin/policy-update")
-def update_policy(update: Dict[str, Any]):
+def update_policy(update: dict[str, Any]):
     """Change request endpoint: update platform fee, rules, or Connects cost"""
     POLICY_CONFIG.update(update)
     return {"status": "policy_updated", "current_policy": POLICY_CONFIG}
 
 @app.get("/jobs")
 def search_jobs(
-    query: Optional[str] = None,
+    query: str | None = None,
     limit: int = Query(default=20, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
-    min_budget: Optional[float] = None
+    min_budget: float | None = None
 ):
     results = JOBS
     if query:
@@ -117,7 +119,7 @@ def search_jobs(
     }
 
 @app.post("/jobs")
-def add_job(job: Dict[str, Any]):
+def add_job(job: dict[str, Any]):
     """Post a job to the simulator, as a client would."""
     if any(existing["job_id"] == job["job_id"] for existing in JOBS):
         raise HTTPException(status_code=409, detail="Job already exists")
@@ -166,7 +168,7 @@ class ProposalSubmission(BaseModel):
     user_id: str = "default"
     bid_amount_usd: float
     cover_letter: str
-    screening_answers: List[str] = Field(default_factory=list)
+    screening_answers: list[str] = Field(default_factory=list)
     idempotency_key: str
     dry_run: bool = False
 
@@ -288,11 +290,11 @@ def send_message(msg: MessageSend):
     return {"status": "sent", "message": record, "client_reply": time_reply}
 
 @app.get("/messages")
-def list_messages(job_id: Optional[str] = None):
+def list_messages(job_id: str | None = None):
     if job_id:
         return [m for m in MESSAGES if m["job_id"] == job_id]
     return MESSAGES
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("server:app", host="0.0.0.0", port=8001, reload=False)
+    uvicorn.run(app, host="127.0.0.1", port=8001)

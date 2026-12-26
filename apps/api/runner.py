@@ -7,6 +7,7 @@ from langgraph.types import Command
 
 from agent.graphs.bid_graph import build_bid_graph
 from agent.llm_client import LLMError
+from agent.marketplace_port import MarketplaceError
 from agent.nodes.approval import review_payload
 from apps.api.store import Store
 
@@ -53,13 +54,15 @@ class Runner:
             log.warning("run %s: model error: %s", run_id, error)
             message = "The daily model quota is used up." if "429" in str(error) else "The model did not respond."
             self.store.finish_run(run_id, "failed", f"{message} You can retry later.")
+        except MarketplaceError as error:
+            log.warning("run %s: marketplace error: %s", run_id, error)
+            self.store.finish_run(run_id, "failed", f"{error}. You can retry.")
         except Exception:
             log.exception("run %s failed", run_id)
             self.store.finish_run(run_id, "failed", "Something went wrong. You can retry.")
         else:
             status = WAITING if state.get("__interrupt__") else state["status"]
-            detail = state.get("submission_result", {}).get("detail") if status == "failed" else None
-            self.store.finish_run(run_id, status, detail)
+            self.store.finish_run(run_id, status)
 
     def details(self, run_id: str) -> dict[str, Any]:
         """Everything the page shows for a run, read from the graph's own saved state."""

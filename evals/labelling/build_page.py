@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from agent.personas import PERSONAS_DIR, load_persona  # noqa: E402
+from agent.personas import PERSONAS_DIR, load_persona
 
 HERE = Path(__file__).parent
 

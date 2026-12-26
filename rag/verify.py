@@ -1,7 +1,8 @@
 import re
-from typing import List, Dict, Any, Tuple
+from typing import Any
 
-def split_into_claims(text: str) -> List[str]:
+
+def split_into_claims(text: str) -> list[str]:
     """Splits text into atomic sentences / factual claim segments."""
     # Split on sentence boundaries (. ! ?) while keeping abbreviations intact
     raw_sentences = re.split(r'(?<=[.!?])\s+', text.strip())
@@ -12,7 +13,7 @@ def split_into_claims(text: str) -> List[str]:
             claims.append(clean)
     return claims
 
-def check_claim_support(claim: str, evidence: List[Dict[str, Any]]) -> Dict[str, Any]:
+def check_claim_support(claim: str, evidence: list[dict[str, Any]]) -> dict[str, Any]:
     """Evaluates whether an individual claim is grounded in the provided portfolio evidence."""
     claim_lower = claim.lower()
     words = re.findall(r'\b[a-zA-Z0-9_\-\.]{3,}\b', claim_lower)
@@ -65,7 +66,7 @@ def check_claim_support(claim: str, evidence: List[Dict[str, Any]]) -> Dict[str,
             "matched_evidence_id": None
         }
 
-def verify_claims(draft: str, evidence: List[Dict[str, Any]]) -> Dict[str, Any]:
+def verify_claims(draft: str, evidence: list[dict[str, Any]]) -> dict[str, Any]:
     claims = split_into_claims(draft)
     evaluations = [check_claim_support(c, evidence) for c in claims]
     

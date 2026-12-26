@@ -1,13 +1,15 @@
-from typing import List, Dict, Any
+from typing import Any
+
 from rag.ingest.chunker import CorpusChunk
 from rag.variants.v3_rerank import V3CrossEncoderRerankRetriever
 
+
 class V4OutcomeAwareRetriever:
     """V4: Outcome-aware ranking boosting evidence and phrasing from proposals that won or replied."""
-    def __init__(self, chunks: List[CorpusChunk]):
+    def __init__(self, chunks: list[CorpusChunk]):
         self.rerank_retriever = V3CrossEncoderRerankRetriever(chunks)
 
-    def retrieve(self, query: str, k: int = 5) -> List[Dict[str, Any]]:
+    def retrieve(self, query: str, k: int = 5) -> list[dict[str, Any]]:
         candidates = self.rerank_retriever.retrieve(query, k=min(k * 2, 15))
         for cand in candidates:
             outcome = cand.get("metadata", {}).get("outcome")
@@ -31,10 +33,10 @@ class V8SelfRAGRetriever:
     """V8: Corrective / Self-RAG loop that grades candidate evidence relevance,
     filters sub-threshold items, and refuses or triggers expansion query when weak.
     """
-    def __init__(self, chunks: List[CorpusChunk]):
+    def __init__(self, chunks: list[CorpusChunk]):
         self.retriever = V4OutcomeAwareRetriever(chunks)
 
-    def retrieve(self, query: str, k: int = 5, relevance_threshold: float = 0.45) -> List[Dict[str, Any]]:
+    def retrieve(self, query: str, k: int = 5, relevance_threshold: float = 0.45) -> list[dict[str, Any]]:
         candidates = self.retriever.retrieve(query, k=k)
         graded = []
         for cand in candidates:

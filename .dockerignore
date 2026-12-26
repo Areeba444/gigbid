@@ -1,0 +1,12 @@
+# Send only what the Dockerfile copies, so secrets and archives never reach the build.
+*
+!requirements.txt
+!agent
+!apps
+!data/personas
+!evals/results
+!gigsim
+!mcp_servers
+!rag
+**/__pycache__
+**/.env*

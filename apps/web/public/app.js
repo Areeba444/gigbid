@@ -25,7 +25,7 @@ const STEPS = {
   critic: ["Review the draft", s => (s.approved ? "Ready" : "Sent back for changes")],
   compliance: ["Apply marketplace rules", s => (s.violations ? `${s.violations} issues found` : "No issues")],
   approval_gate: ["Your decision", s => ({ approve: "Approved", edit: "Edited", reject: "Rejected" })[s.human_action]],
-  submission: ["Submit to the simulator", s => (s.result === "error" ? "Failed" : "Sent")],
+  submission: ["Submit to the simulator", () => "Sent"],
 };
 
 /** Build an element. Text always goes in as text, so job posts cannot inject HTML. */

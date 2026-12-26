@@ -1,3 +1,22 @@
-# TODO: Define web, API, worker, MCP servers, GigSim, Postgres, Redis,
-# vector store and local model service as appropriate.
-services: {}
+# From the project root: docker compose -f infra/docker-compose.yml up --build
+services:
+  gigsim:
+    build: {context: .., dockerfile: infra/docker/Dockerfile}
+    command: uvicorn gigsim.server:app --host 0.0.0.0 --port 8001
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: {context: .., dockerfile: infra/docker/Dockerfile}
+    environment:
+      GROQ_API_KEY: ${GROQ_API_KEY:?Set GROQ_API_KEY in .env}
+      GIGSIM_API_URL: http://gigsim:8001
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["app-data:/data"]
+    depends_on:
+      gigsim: {condition: service_healthy}
+
+volumes:
+  app-data:
