@@ -16,21 +16,21 @@ dependencies = [
   "pydantic",
   "pyyaml",
   "langgraph",
+  "langgraph-checkpoint-sqlite",
   "langchain-core",
   "mcp",
   "httpx",
   "requests",
   "rank-bm25",
-  "sse-starlette",
-  "reportlab",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests/unit"]
+testpaths = ["tests"]
 pythonpath = ["."]
+addopts = "--import-mode=importlib"
 norecursedirs = ["starter_kit", ".venv", "build", "dist"]
 
 [tool.ruff]

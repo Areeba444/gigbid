@@ -1,107 +1,90 @@
-import time
-import uuid
-from typing import Dict, Any
+import hashlib
+import json
+from typing import Any
+
 from langgraph.types import interrupt
-from agent.state import BidGraphState
+
+from agent.handoffs import HumanDecision
 from agent.marketplace_port import get_marketplace_port
-from agent.memory.store import memory_store
+from agent.nodes.common import traced
+from agent.state import BidGraphState
 
-def approval_gate_node(state: BidGraphState) -> Dict[str, Any]:
-    """Human-in-the-Loop Approval Gate: triggers interrupt() before any proposal or Connects spend."""
-    draft = state.get("proposal_draft") or {}
-    price = state.get("price_quote") or {}
-    evidence = state.get("evidence_items") or []
-    risk = state.get("risk_report") or {}
-    job_id = state.get("job_id", "unknown")
-    
-    # 1. Fetch dry_run preview from marketplace port
-    port = get_marketplace_port()
-    try:
-        preview = port.submit_proposal(
-            job_id=job_id,
-            bid_amount_usd=price.get("bid_amount_usd", 500.0),
-            cover_letter=draft.get("cover_letter", ""),
-            screening_answers=draft.get("screening_answers", []),
-            idempotency_key=f"preview-{job_id}",
-            dry_run=True
-        )
-    except Exception as e:
-        preview = {"status": "dry_run_offline", "detail": str(e), "connects_cost": 8}
-        
-    approval_payload = {
-        "job_id": job_id,
-        "proposal_draft": draft,
-        "price_quote": price,
-        "evidence_citations": evidence[:3],
-        "risk_report": risk,
-        "dry_run_preview": preview,
-        "message": "Human approval required before submitting proposal and spending Connects."
+
+def fingerprint(state: BidGraphState) -> str:
+    """Hash exactly what would be sent, so approval covers one version and no other."""
+    draft = state["proposal_draft"]
+    content = {
+        "job_id": state["job_id"],
+        "cover_letter": draft["cover_letter"],
+        "screening_answers": draft["screening_answers"],
+        "bid_amount_usd": state["price_quote"]["bid_amount_usd"],
     }
-    
-    # Trigger LangGraph interrupt - pauses thread execution until resumed with human input
-    human_decision = interrupt(approval_payload)
-    
-    action = human_decision.get("action", "approve")  # 'approve', 'edit', 'reject'
-    feedback = human_decision.get("feedback", "")
-    edited_text = human_decision.get("edited_draft")
-    
-    # If user edited text, record diff into style memory
-    if action == "edit" and edited_text:
-        draft["cover_letter"] = edited_text
-        memory_store.promote_style_rule(f"User modified proposal wording to prioritize: '{edited_text[:80]}...'")
-        
-    trace = {
-        "node": "approval_gate",
-        "timestamp": time.time(),
-        "human_action": action,
-        "feedback": feedback
-    }
-    
+    return hashlib.sha256(json.dumps(content, sort_keys=True).encode()).hexdigest()
+
+
+def review_payload(state: BidGraphState) -> dict[str, Any]:
+    keys = (
+        "job_id",
+        "proposal_draft",
+        "price_quote",
+        "evidence_items",
+        "claim_checks",
+        "risk_report",
+        "fit_report",
+        "compliance_verdict",
+    )
     return {
-        "approval_status": action,
-        "human_feedback": feedback,
-        "human_edited_draft": edited_text,
-        "proposal_draft": draft,
-        "execution_trace": [trace],
-        "step_count": state.get("step_count", 0) + 1
+        **{key: state.get(key) for key in keys},
+        "title": state["job_raw"].get("title", ""),
+        "critique": (state.get("critique_history") or [None])[-1],
     }
 
-def submission_node(state: BidGraphState) -> Dict[str, Any]:
-    """Submission node: executes actual marketplace submission if approved."""
-    approval_status = state.get("approval_status", "pending")
-    if approval_status in ["rejected", "skipped"]:
+
+@traced("approval_gate")
+def approval_gate_node(state: BidGraphState) -> dict[str, Any]:
+    """Pause until a person decides. An edit is re-checked and shown to them again."""
+    decision = HumanDecision.model_validate(interrupt(review_payload(state)))
+    base = {"human_feedback": decision.feedback, "trace": {"human_action": decision.action}}
+
+    if decision.action == "reject":
+        return {**base, "approval_status": "rejected", "status": "rejected"}
+    if decision.action == "edit":
+        text = (decision.edited_cover_letter or "").strip()
+        draft = {**state["proposal_draft"], **({"cover_letter": text} if text else {})}
+        # The claim checks described the old text, so they no longer apply.
+        return {**base, "approval_status": "edited", "proposal_draft": draft, "claim_checks": []}
+    return {
+        **base,
+        "approval_status": "approved",
+        "approved_fingerprint": fingerprint(state),
+        "status": "submitting",
+    }
+
+
+@traced("submission")
+def submission_node(state: BidGraphState) -> dict[str, Any]:
+    """Submit once, and only the exact content a person approved."""
+    approved = state.get("approved_fingerprint")
+    if state.get("approval_status") != "approved" or approved != fingerprint(state):
+        raise PermissionError("Refusing to submit: this exact proposal was not approved.")
+    draft = state["proposal_draft"]
+    try:
+        result = get_marketplace_port().submit_proposal(
+            job_id=state["job_id"],
+            bid_amount_usd=state["price_quote"]["bid_amount_usd"],
+            cover_letter=draft["cover_letter"],
+            screening_answers=draft["screening_answers"],
+            # The same approval always produces the same key, so a retry cannot pay twice.
+            idempotency_key=f"submit-{approved[:32]}",
+        )
+    except Exception as error:  # report the failure to the reviewer instead of losing the run
         return {
-            "status": "rejected",
-            "submission_result": {"status": "not_submitted", "reason": "Rejected by human reviewer"}
+            "submission_result": {"status": "error", "detail": str(error)},
+            "status": "failed",
+            "trace": {"result": "error"},
         }
-        
-    draft = state.get("proposal_draft") or {}
-    price = state.get("price_quote") or {}
-    job_id = state.get("job_id", "unknown")
-    idempotency_key = f"submit-{job_id}-{uuid.uuid4().hex[:6]}"
-    
-    port = get_marketplace_port()
-    try:
-        res = port.submit_proposal(
-            job_id=job_id,
-            bid_amount_usd=price.get("bid_amount_usd", 500.0),
-            cover_letter=draft.get("cover_letter", ""),
-            screening_answers=draft.get("screening_answers", []),
-            idempotency_key=idempotency_key,
-            dry_run=False
-        )
-    except Exception as e:
-        res = {"status": "error", "detail": str(e)}
-        
-    trace = {
-        "node": "submission",
-        "timestamp": time.time(),
-        "result_status": res.get("status", "unknown")
-    }
-    
     return {
-        "submission_result": res,
-        "status": "completed",
-        "execution_trace": [trace],
-        "step_count": state.get("step_count", 0) + 1
+        "submission_result": result,
+        "status": "submitted",
+        "trace": {"result": result.get("status", "unknown")},
     }

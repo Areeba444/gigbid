@@ -1,56 +1,45 @@
-import time
-from typing import Dict, Any
-from agent.state import BidGraphState
-from agent.handoffs import Critique
+from typing import Any
 
-def critic_node(state: BidGraphState) -> Dict[str, Any]:
-    """Critic: audits draft proposal grounding, personalization and word count limits."""
-    draft_dict = state.get("proposal_draft") or {}
-    cover_letter = draft_dict.get("cover_letter", "")
-    critique_history = state.get("critique_history") or []
-    current_iteration = len(critique_history) + 1
-    
-    words = cover_letter.split()
-    word_count = len(words)
-    
-    length_verdict = "optimal"
-    if word_count < 60:
-        length_verdict = "too_short"
-    elif word_count > 300:
-        length_verdict = "too_long"
-        
-    has_evidence_mention = "deployed" in cover_letter.lower() or "achieved" in cover_letter.lower()
-    grounding_score = 0.95 if has_evidence_mention else 0.60
-    personalization_score = 0.90 if len(words) > 50 else 0.50
-    
-    # Loop limit: at most 2 loops
-    needs_revision = (length_verdict != "optimal" or grounding_score < 0.70) and current_iteration <= 2
-    approved = not needs_revision
-    
-    feedback = "Draft is grounded, concise, and ready for compliance check."
-    if not approved:
-        feedback = f"Draft returned for revision {current_iteration}/2: improve grounding and adjust length ({word_count} words)."
-        
+from agent.config import settings
+from agent.handoffs import Critique, CritiqueText
+from agent.llm_client import complete
+from agent.nodes.common import quote_untrusted, traced
+from agent.state import BidGraphState
+
+
+@traced("critic")
+def critic_node(state: BidGraphState) -> dict[str, Any]:
+    """Apply hard checks first; ask the LLM about quality only once those pass."""
+    letter = state["proposal_draft"]["cover_letter"]
+    words = len(letter.split())
+    shortest, longest = settings()["limits"]["cover_letter_words"]
+    unsupported = [check for check in state["claim_checks"] if not check["supported"]]
+
+    problems = [
+        f'Remove or correct this unsupported claim: "{check["claim"]}" ({check["reason"]})'
+        for check in unsupported
+    ]
+    if not shortest <= words <= longest:
+        problems.append(f"The letter has {words} words; keep it between {shortest} and {longest}.")
+
+    calls = []
+    if problems:
+        approved, feedback = False, "\n".join(problems)
+    else:
+        content = f"{quote_untrusted(state['job_raw'])}\n\nPROPOSAL\n{letter}"
+        text, usage = complete("critic", content, CritiqueText)
+        approved, feedback = text.approved, text.feedback
+        calls = [usage]
+
     critique = Critique(
         approved=approved,
-        grounding_score=grounding_score,
-        personalization_score=personalization_score,
-        length_verdict=length_verdict,
         feedback=feedback,
-        iteration=current_iteration
+        word_count=words,
+        unsupported_claims=len(unsupported),
+        iteration=len(state.get("critique_history") or []) + 1,
     )
-    
-    trace = {
-        "node": "critic",
-        "timestamp": time.time(),
-        "iteration": current_iteration,
-        "approved": approved,
-        "length_verdict": length_verdict
-    }
-    
     return {
-        "critique_history": [critique.dict()],
-        "critic_iteration": current_iteration,
-        "execution_trace": [trace],
-        "step_count": state.get("step_count", 0) + 1
+        "critique_history": [critique.model_dump()],
+        "llm_calls": calls,
+        "trace": {"approved": approved, "iteration": critique.iteration},
     }

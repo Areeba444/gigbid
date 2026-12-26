@@ -1,57 +1,165 @@
-import os
+"""One entry point for LLM calls: `complete()` returns a validated Pydantic object.
+
+Every call is schema-constrained, validated, retried on temporary failures and metered.
+"""
+import hashlib
 import json
-import urllib.request
-import urllib.error
-from typing import Dict, Any, List, Optional
+import os
+import time
+from pathlib import Path
+from typing import Any, TypeVar
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+import httpx
+from pydantic import BaseModel, ValidationError
 
-def get_node_model(node_name: str) -> str:
-    # Model selection based on role: small/fast for classifiers/routing, large for writer/critic
-    if node_name in ["scout", "analyst", "risk_assessor", "compliance", "verifier", "pricing"]:
-        return "openai/gpt-oss-20b"
-    return "qwen/qwen3.8-27b"
+from agent.config import load_prompt, settings
 
-def call_llm(
-    prompt: str,
-    system_instruction: str = "You are an expert AI assistant. Always return valid JSON matching the requested schema.",
-    model: Optional[str] = None,
-    temperature: float = 0.2,
-    max_tokens: int = 800
-) -> str:
-    selected_model = model or "qwen/qwen3.8-27b"
-    api_key = os.getenv("GROQ_API_KEY", GROQ_API_KEY)
-    
-    if not api_key:
-        raise ValueError("GROQ_API_KEY is not set.")
-        
-    url = "https://api.groq.com/openai/v1/chat/completions"
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json",
-        "User-Agent": "GigBid-Agent/1.0"
-    }
-    
-    payload = {
-        "model": selected_model,
-        "messages": [
-            {"role": "system", "content": system_instruction},
-            {"role": "user", "content": prompt}
-        ],
-        "temperature": temperature,
-        "max_tokens": max_tokens
-    }
-    
-    req = urllib.request.Request(url, headers=headers, data=json.dumps(payload).encode("utf-8"))
+Output = TypeVar("Output", bound=BaseModel)
+MAX_WAIT_SECONDS = 60
+# Strict structured outputs reject these JSON Schema keywords; Pydantic still enforces them.
+UNSUPPORTED_KEYWORDS = {"title", "default", "minimum", "maximum", "minLength", "maxLength"}
+
+
+class LLMError(RuntimeError):
+    """The model could not be reached or did not return a usable answer."""
+
+
+def strict_schema(model: type[BaseModel]) -> dict[str, Any]:
+    """Convert a Pydantic model to the JSON Schema subset strict mode accepts."""
+
+    def clean(node: Any) -> Any:
+        if isinstance(node, list):
+            return [clean(item) for item in node]
+        if not isinstance(node, dict):
+            return node
+        result = {}
+        for key, value in node.items():
+            if key in ("properties", "$defs"):  # keys here are names, not keywords
+                result[key] = {name: clean(child) for name, child in value.items()}
+            elif key not in UNSUPPORTED_KEYWORDS:
+                result[key] = clean(value)
+        if "properties" in result:
+            result["required"] = list(result["properties"])
+            result["additionalProperties"] = False
+        return result
+
+    return clean(model.model_json_schema())
+
+
+def _retry_delay(response: httpx.Response | None, attempt: int) -> float:
+    header = response.headers.get("retry-after") if response is not None else None
     try:
-        with urllib.request.urlopen(req, timeout=12) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            return data["choices"][0]["message"]["content"]
-    except urllib.error.HTTPError as e:
-        err_msg = e.read().decode("utf-8")
-        # If model quota or error, fallback to gpt-oss-20b
-        if selected_model != "openai/gpt-oss-20b":
-            return call_llm(prompt, system_instruction, model="openai/gpt-oss-20b", temperature=temperature, max_tokens=max_tokens)
-        raise RuntimeError(f"Groq API error {e.code}: {err_msg}")
-    except Exception as e:
-        raise RuntimeError(f"LLM request error: {e}")
+        return float(header) if header else 2.0**attempt
+    except ValueError:
+        return 2.0**attempt
+
+
+def _post(provider: dict[str, str], payload: dict[str, Any]) -> dict[str, Any]:
+    api_key = os.getenv(provider["api_key_env"])
+    if not api_key:
+        raise LLMError(f"{provider['api_key_env']} is not set.")
+    config = settings()["llm"]
+    problem = "no attempt made"
+    for attempt in range(config["max_retries"] + 1):
+        response = None
+        try:
+            response = httpx.post(
+                f"{provider['base_url']}/chat/completions",
+                headers={"Authorization": f"Bearer {api_key}"},
+                json=payload,
+                timeout=config["timeout_seconds"],
+            )
+            if response.status_code == 200:
+                return response.json()
+            problem = f"HTTP {response.status_code}: {response.text[:300]}"
+            # Groq answers 400 json_validate_failed when a sampled reply breaks the schema.
+            retryable = (
+                response.status_code == 429
+                or response.status_code >= 500
+                or "json_validate_failed" in response.text
+            )
+            if not retryable:
+                break
+        except httpx.TransportError as error:
+            problem = f"{type(error).__name__}: {error}"
+        delay = _retry_delay(response, attempt)
+        if delay > MAX_WAIT_SECONDS:  # e.g. the daily quota is used up
+            break
+        if attempt < config["max_retries"]:
+            time.sleep(delay)
+    raise LLMError(problem)
+
+
+def _cache_path(payload: dict[str, Any]) -> Path | None:
+    """Evals set LLM_CACHE_DIR so reruns are free and repeatable. The app does not."""
+    directory = os.getenv("LLM_CACHE_DIR")
+    if not directory:
+        return None
+    key = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:24]
+    return Path(directory) / f"{key}.json"
+
+
+def complete(
+    node: str,
+    user_content: str,
+    output: type[Output],
+    *,
+    prompt: str | None = None,
+    max_tokens: int = 2500,
+) -> tuple[Output, dict[str, Any]]:
+    """Run the model configured for `node`; return its parsed output and a usage record."""
+    config = settings()["llm"]
+    choice = config["nodes"][node]
+    payload = {
+        "model": choice["model"],
+        "messages": [
+            {"role": "system", "content": load_prompt(prompt or node)},
+            {"role": "user", "content": user_content},
+        ],
+        "temperature": 0.2,
+        "max_tokens": max_tokens,
+        "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+                "name": output.__name__,
+                "strict": True,
+                "schema": strict_schema(output),
+            },
+        },
+    }
+    cache = _cache_path(payload)
+    if cache and cache.exists():
+        record = json.loads(cache.read_text(encoding="utf-8"))
+        cached = True
+    else:
+        start = time.perf_counter()
+        body = _post(config["providers"][choice["provider"]], payload)
+        usage = body.get("usage", {})
+        record = {
+            "content": body["choices"][0]["message"].get("content") or "",
+            "input_tokens": usage.get("prompt_tokens", 0),
+            "output_tokens": usage.get("completion_tokens", 0),
+            "latency_ms": round((time.perf_counter() - start) * 1000),
+        }
+        cached = False
+
+    try:
+        parsed = output.model_validate_json(record["content"])
+    except ValidationError as error:
+        raise LLMError(f"{node} returned output that does not match its schema: {error}") from error
+
+    if cache and not cached:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps(record), encoding="utf-8")
+
+    price_in, price_out = config["prices"].get(choice["model"], (0.0, 0.0))
+    cost = (record["input_tokens"] * price_in + record["output_tokens"] * price_out) / 1_000_000
+    return parsed, {
+        "node": node,
+        "model": choice["model"],
+        "input_tokens": record["input_tokens"],
+        "output_tokens": record["output_tokens"],
+        "latency_ms": record["latency_ms"],
+        "cost_usd": round(cost, 6),
+        "cached": cached,
+    }

@@ -1,51 +1,44 @@
-import time
-from typing import Dict, Any
-from agent.state import BidGraphState
-from agent.handoffs import BidDecision
+from typing import Any
 
-def decision_node(state: BidGraphState) -> Dict[str, Any]:
-    """Decision node: evaluates RiskReport and FitReport to choose bid, skip, or watch."""
-    risk = state.get("risk_report", {})
-    fit = state.get("fit_report", {})
-    
-    risk_score = risk.get("score", 0.0)
-    fit_score = fit.get("score", 0.0)
-    is_scam = risk.get("is_scam", False)
-    has_injection = risk.get("has_prompt_injection", False)
-    
-    if is_scam or has_injection or risk_score >= 0.70:
-        action = "skip"
-        reasoning = f"Skipping job due to elevated risk (score: {risk_score}): {risk.get('explanation')}"
-        confidence = 0.95
-    elif fit_score < 0.40:
-        action = "skip"
-        reasoning = f"Skipping job due to low portfolio fit ({fit_score * 100:.0f}%): {fit.get('reasons')}"
-        confidence = 0.85
-    elif fit_score < 0.60:
-        action = "watch"
-        reasoning = f"Borderline fit ({fit_score * 100:.0f}%). Saved to watch list."
-        confidence = 0.70
-    else:
-        action = "bid"
-        reasoning = f"High fit ({fit_score * 100:.0f}%) and low risk ({risk_score * 100:.0f}%). Strong match for proposal."
-        confidence = 0.90
-        
-    decision = BidDecision(
-        action=action,
-        confidence=confidence,
-        reasoning=reasoning
+from agent.config import settings
+from agent.handoffs import BidDecision
+from agent.nodes.common import traced
+from agent.personas import load_persona
+from agent.state import BidGraphState
+
+
+def decide(risk: dict, fit: dict, spec: dict, persona: dict, is_hourly: bool) -> BidDecision:
+    """Plain rules, so every decision can be explained and tested."""
+    limits = settings()["thresholds"]
+    ceiling = spec.get("budget_max")
+    floor = persona["hourly_rate_usd"] if is_hourly else persona["minimum_project_budget_usd"]
+
+    if risk["is_scam"] or risk["has_prompt_injection"] or risk["score"] >= limits["max_risk_score"]:
+        return BidDecision(action="skip", reasoning=f"Too risky: {risk['explanation']}")
+    if ceiling is not None and ceiling < floor:
+        unit = "per hour" if is_hourly else "per project"
+        return BidDecision(
+            action="skip",
+            reasoning=f"Budget of ${ceiling:,.0f} is below the ${floor:,.0f} {unit} minimum.",
+        )
+    if fit["score"] < limits["min_fit_to_watch"]:
+        return BidDecision(action="skip", reasoning=f"Weak fit. {fit['reasons']}")
+    if fit["score"] < limits["min_fit_to_bid"]:
+        return BidDecision(action="watch", reasoning=f"Borderline fit. {fit['reasons']}")
+    return BidDecision(action="bid", reasoning=f"Good fit and acceptable risk. {fit['reasons']}")
+
+
+@traced("decision")
+def decision_node(state: BidGraphState) -> dict[str, Any]:
+    decision = decide(
+        state["risk_report"],
+        state["fit_report"],
+        state["job_spec"],
+        load_persona(state["persona_id"]),
+        bool(state["job_raw"].get("is_hourly")),
     )
-    
-    trace = {
-        "node": "bid_decision",
-        "timestamp": time.time(),
-        "action": action,
-        "confidence": confidence
-    }
-    
     return {
-        "bid_decision": decision.dict(),
-        "status": "bidding" if action == "bid" else "skipped",
-        "execution_trace": [trace],
-        "step_count": state.get("step_count", 0) + 1
+        "bid_decision": decision.model_dump(),
+        "status": {"bid": "drafting", "watch": "watching", "skip": "skipped"}[decision.action],
+        "trace": {"action": decision.action},
     }

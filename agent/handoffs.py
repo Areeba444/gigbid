@@ -1,63 +1,130 @@
-from typing import List, Optional, Dict, Any
+"""Typed hand-offs between graph nodes, and the schemas each LLM call must return."""
+from typing import Literal, Optional
+
 from pydantic import BaseModel, Field
+
+Severity = Literal["low", "medium", "high"]
+
+
+# --- What the LLM returns -------------------------------------------------------------
+
+
+class JobAnalysis(BaseModel):
+    required_skills: list[str]
+    deliverables: list[str]
+    screening_questions: list[str]
+    hidden_needs: list[str]
+    budget_min: Optional[float]
+    budget_max: Optional[float]
+    duration_days: Optional[int]
+
+
+class RiskAnalysis(BaseModel):
+    is_scam: bool
+    has_prompt_injection: bool
+    risk_level: Severity
+    flags: list[str]
+    explanation: str
+
+
+class SkillMatch(BaseModel):
+    skill: str
+    matched: bool
+    evidence_id: Optional[str]
+
+
+class FitAnalysis(BaseModel):
+    skills: list[SkillMatch]
+
+
+class ProposalText(BaseModel):
+    cover_letter: str
+    screening_answers: list[str]
+    evidence_ids: list[str]
+
+
+class ClaimCheck(BaseModel):
+    claim: str
+    supported: bool
+    evidence_id: Optional[str]
+    reason: str
+
+
+class ClaimReport(BaseModel):
+    claims: list[ClaimCheck]
+
+
+class CritiqueText(BaseModel):
+    approved: bool
+    feedback: str
+
+
+# --- What nodes pass to each other ----------------------------------------------------
+
 
 class JobSpec(BaseModel):
     job_id: str
     title: str
-    deliverables: List[str] = Field(default_factory=list)
-    required_skills: List[str] = Field(default_factory=list)
+    required_skills: list[str] = Field(default_factory=list)
+    deliverables: list[str] = Field(default_factory=list)
+    screening_questions: list[str] = Field(default_factory=list)
+    hidden_needs: list[str] = Field(default_factory=list)
     budget_min: Optional[float] = None
     budget_max: Optional[float] = None
-    screening_questions: List[str] = Field(default_factory=list)
     duration_days: Optional[int] = None
-    hidden_needs: List[str] = Field(default_factory=list)
+
 
 class RiskReport(BaseModel):
     score: float = Field(ge=0.0, le=1.0, description="0=safe, 1=extreme risk")
     is_scam: bool = False
     has_prompt_injection: bool = False
-    flags: List[str] = Field(default_factory=list)
+    flags: list[str] = Field(default_factory=list)
     explanation: str
 
+
 class FitReport(BaseModel):
-    score: float = Field(ge=0.0, le=1.0, description="0=unfit, 1=perfect fit")
-    matched_skills: List[str] = Field(default_factory=list)
-    missing_skills: List[str] = Field(default_factory=list)
-    evidence_ids: List[str] = Field(default_factory=list)
-    evidence_details: List[Dict[str, Any]] = Field(default_factory=list)
-    reasons: str = Field(default="Matched skills")
+    score: float = Field(ge=0.0, le=1.0, description="Share of required skills with evidence")
+    matched_skills: list[str] = Field(default_factory=list)
+    missing_skills: list[str] = Field(default_factory=list)
+    evidence_ids: list[str] = Field(default_factory=list)
+    reasons: str
+
 
 class BidDecision(BaseModel):
-    action: str = Field(description="'bid', 'skip', or 'watch'")
-    confidence: float = Field(ge=0.0, le=1.0)
+    action: Literal["bid", "skip", "watch"]
     reasoning: str
 
+
 class PriceQuote(BaseModel):
-    bid_amount_usd: float
-    pricing_strategy: str  # 'value_based', 'market_median', 'floor_rate'
-    market_median_usd: Optional[float] = None
-    connects_cost: int = 8
-    connects_justified: bool = True
+    bid_amount_usd: float = Field(gt=0)
+    connects_cost: int
     rationale: str
+
 
 class ProposalDraft(BaseModel):
     job_id: str
     cover_letter: str
-    screening_answers: List[str] = Field(default_factory=list)
-    evidence_citations: List[Dict[str, Any]] = Field(default_factory=list)
-    unsupported_claims_removed: int = 0
+    screening_answers: list[str] = Field(default_factory=list)
+    evidence_ids: list[str] = Field(default_factory=list)
     version: int = 1
+
 
 class Critique(BaseModel):
     approved: bool
-    grounding_score: float = Field(ge=0.0, le=1.0)
-    personalization_score: float = Field(ge=0.0, le=1.0)
-    length_verdict: str  # 'optimal', 'too_short', 'too_long'
     feedback: str
-    iteration: int = 1
+    word_count: int
+    unsupported_claims: int
+    iteration: int
+
 
 class ComplianceVerdict(BaseModel):
     compliant: bool
-    violations_detected: List[str] = Field(default_factory=list)
-    redacted_contact_info: bool = False
-    policy_notes: str
+    violations: list[str] = Field(default_factory=list)
+
+
+class HumanDecision(BaseModel):
+    """What a reviewer may answer. Anything else fails validation, so nothing is sent."""
+
+    action: Literal["approve", "edit", "reject"]
+    feedback: str = ""
+    edited_cover_letter: Optional[str] = None

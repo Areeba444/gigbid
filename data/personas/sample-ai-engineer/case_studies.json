@@ -1,7 +1,7 @@
 [
   {
     "id": "sample-ai-engineer-case-001",
-    "title": "Enterprise Multi-Document RAG Engine (Phase 1)",
+    "title": "Enterprise Multi-Document RAG Engine",
     "client_industry": "Fintech",
     "skills": [
       "Python",
@@ -13,12 +13,11 @@
     "problem": "Client had 15,000 regulatory compliance PDFs with poor searchability and 35% hallucination rate.",
     "solution": "Designed hybrid BM25 + dense retrieval with Cross-Encoder reranking and citation-claim verification pipeline.",
     "outcome_metrics": "Reduced hallucination to <1.5%, boosted retrieval Recall@5 from 62% to 94.2%, saved 400 hours/month of analyst time.",
-    "date": "2024-02-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/enterprise-multi-document-rag-engine"
+    "date": "2024-02-15"
   },
   {
     "id": "sample-ai-engineer-case-002",
-    "title": "Customer Churn Prediction Baseline & API (Phase 1)",
+    "title": "Customer Churn Prediction Baseline & API",
     "client_industry": "Telecom",
     "skills": [
       "Python",
@@ -30,12 +29,11 @@
     "problem": "Telecom provider experiencing 12% annual subscriber churn without early-warning signals.",
     "solution": "Engineered 45 behavioral features from raw call/billing logs, trained tuned XGBoost model with SHAP explanations.",
     "outcome_metrics": "Achieved 0.88 ROC-AUC, 81% precision in identifying high-risk churners 30 days prior to cancellation.",
-    "date": "2024-03-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/customer-churn-prediction-baseline-&-api"
+    "date": "2024-03-15"
   },
   {
     "id": "sample-ai-engineer-case-003",
-    "title": "Local vLLM Inference Gateway with Rate Limiting (Phase 1)",
+    "title": "Local vLLM Inference Gateway with Rate Limiting",
     "client_industry": "HealthTech",
     "skills": [
       "Python",
@@ -47,12 +45,11 @@
     "problem": "Client needed HIPAA-compliant on-premises LLM serving without external API egress.",
     "solution": "Deployed dual RTX 4090 vLLM cluster with continuous batching and token-bucket rate limiting.",
     "outcome_metrics": "Achieved 145 tokens/sec throughput with p95 latency under 220ms; zero data leakage.",
-    "date": "2024-04-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/local-vllm-inference-gateway-with-rate-limiting"
+    "date": "2024-04-15"
   },
   {
     "id": "sample-ai-engineer-case-004",
-    "title": "Automated Code Review Agent with LangGraph (Phase 1)",
+    "title": "Automated Code Review Agent with LangGraph",
     "client_industry": "DevTools",
     "skills": [
       "Python",
@@ -63,12 +60,11 @@
     "problem": "PRs waiting 48 hours for preliminary lint, security, and schema reviews.",
     "solution": "Built multi-agent reviewer graph with parallel security, type, and style critique loops.",
     "outcome_metrics": "Cut median PR turnaround time by 60%; caught 94% of syntax/schema regressions prior to human review.",
-    "date": "2024-05-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/automated-code-review-agent-with-langgraph"
+    "date": "2024-05-15"
   },
   {
     "id": "sample-ai-engineer-case-005",
-    "title": "E-Commerce Semantic Search & Re-ranking (Phase 1)",
+    "title": "E-Commerce Semantic Search & Re-ranking",
     "client_industry": "Retail",
     "skills": [
       "Python",
@@ -79,256 +75,155 @@
     "problem": "Standard keyword search yielded 28% zero-result queries on long-tail product queries.",
     "solution": "Built bi-encoder embeddings with reciprocal rank fusion with existing Elasticsearch index.",
     "outcome_metrics": "Zero-result queries dropped to 2.1%; search-to-cart conversion increased by 19.4%.",
-    "date": "2024-06-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/e-commerce-semantic-search-&-re-ranking"
+    "date": "2024-06-15"
   },
   {
     "id": "sample-ai-engineer-case-006",
-    "title": "Enterprise Multi-Document RAG Engine (Phase 2)",
-    "client_industry": "Fintech",
+    "title": "Support Ticket Triage Classifier",
+    "client_industry": "SaaS",
     "skills": [
       "Python",
+      "HuggingFace",
       "FastAPI",
-      "LangGraph",
-      "ChromaDB",
-      "bge-reranker"
+      "Docker"
     ],
-    "problem": "Client had 15,000 regulatory compliance PDFs with poor searchability and 35% hallucination rate.",
-    "solution": "Designed hybrid BM25 + dense retrieval with Cross-Encoder reranking and citation-claim verification pipeline.",
-    "outcome_metrics": "Reduced hallucination to <1.5%, boosted retrieval Recall@5 from 62% to 94.2%, saved 400 hours/month of analyst time.",
-    "date": "2024-07-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/enterprise-multi-document-rag-engine"
+    "problem": "Support staff sorted 2,000 tickets a day by hand and urgent ones waited hours.",
+    "solution": "Fine-tuned a DistilBERT classifier on 40,000 labelled tickets and served it behind a FastAPI endpoint with a confidence threshold that sends unsure cases to a person.",
+    "outcome_metrics": "Routed 78% of tickets automatically at 93% precision.",
+    "date": "2025-02-10"
   },
   {
     "id": "sample-ai-engineer-case-007",
-    "title": "Customer Churn Prediction Baseline & API (Phase 2)",
-    "client_industry": "Telecom",
+    "title": "Clinical Notes LoRA Fine-Tune",
+    "client_industry": "Healthcare",
     "skills": [
       "Python",
-      "scikit-learn",
-      "FastAPI",
-      "Docker",
-      "XGBoost"
+      "PyTorch",
+      "Fine-Tuning",
+      "HuggingFace"
     ],
-    "problem": "Telecom provider experiencing 12% annual subscriber churn without early-warning signals.",
-    "solution": "Engineered 45 behavioral features from raw call/billing logs, trained tuned XGBoost model with SHAP explanations.",
-    "outcome_metrics": "Achieved 0.88 ROC-AUC, 81% precision in identifying high-risk churners 30 days prior to cancellation.",
-    "date": "2024-08-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/customer-churn-prediction-baseline-&-api"
+    "problem": "A clinic group needed structured summaries from free-text notes without sending data to outside APIs.",
+    "solution": "Fine-tuned an 8B Llama model with LoRA on de-identified notes and built an evaluation script scored against clinician-written summaries.",
+    "outcome_metrics": "Clinicians accepted 84% of summaries without edits in a 300-note review.",
+    "date": "2025-03-10"
   },
   {
     "id": "sample-ai-engineer-case-008",
-    "title": "Local vLLM Inference Gateway with Rate Limiting (Phase 2)",
-    "client_industry": "HealthTech",
+    "title": "Invoice and Receipt Extraction Service",
+    "client_industry": "Logistics",
     "skills": [
       "Python",
-      "vLLM",
-      "Docker",
-      "FastAPI",
-      "Redis"
+      "OCR",
+      "PyTorch",
+      "Docker"
     ],
-    "problem": "Client needed HIPAA-compliant on-premises LLM serving without external API egress.",
-    "solution": "Deployed dual RTX 4090 vLLM cluster with continuous batching and token-bucket rate limiting.",
-    "outcome_metrics": "Achieved 145 tokens/sec throughput with p95 latency under 220ms; zero data leakage.",
-    "date": "2024-09-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/local-vllm-inference-gateway-with-rate-limiting"
+    "problem": "Clerks typed line items from photographed receipts in many layouts.",
+    "solution": "Combined OCR with a layout-aware vision model and validation rules for totals and tax.",
+    "outcome_metrics": "Field accuracy reached 96%; manual entry time fell by 70%.",
+    "date": "2025-04-10"
   },
   {
     "id": "sample-ai-engineer-case-009",
-    "title": "Automated Code Review Agent with LangGraph (Phase 2)",
-    "client_industry": "DevTools",
+    "title": "Self-Hosted Voice Transcription Pipeline",
+    "client_industry": "Media",
     "skills": [
       "Python",
-      "LangGraph",
-      "GitHub API",
-      "OpenAI"
+      "Whisper",
+      "Docker",
+      "Celery"
     ],
-    "problem": "PRs waiting 48 hours for preliminary lint, security, and schema reviews.",
-    "solution": "Built multi-agent reviewer graph with parallel security, type, and style critique loops.",
-    "outcome_metrics": "Cut median PR turnaround time by 60%; caught 94% of syntax/schema regressions prior to human review.",
-    "date": "2024-10-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/automated-code-review-agent-with-langgraph"
+    "problem": "A podcast network paid high per-minute fees for transcripts.",
+    "solution": "Ran Whisper on a single GPU server with a Celery queue, speaker labels and retry handling.",
+    "outcome_metrics": "Processed 400 hours of audio a week at about one fifth of the previous cost.",
+    "date": "2025-05-10"
   },
   {
     "id": "sample-ai-engineer-case-010",
-    "title": "E-Commerce Semantic Search & Re-ranking (Phase 2)",
-    "client_industry": "Retail",
+    "title": "Model Drift Monitoring for Loan Scoring",
+    "client_industry": "Fintech",
     "skills": [
       "Python",
-      "Qdrant",
-      "SentenceTransformers",
-      "FastAPI"
+      "MLOps",
+      "scikit-learn",
+      "PostgreSQL"
     ],
-    "problem": "Standard keyword search yielded 28% zero-result queries on long-tail product queries.",
-    "solution": "Built bi-encoder embeddings with reciprocal rank fusion with existing Elasticsearch index.",
-    "outcome_metrics": "Zero-result queries dropped to 2.1%; search-to-cart conversion increased by 19.4%.",
-    "date": "2024-11-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/e-commerce-semantic-search-&-re-ranking"
+    "problem": "A credit model degraded silently after a product change.",
+    "solution": "Added daily data and prediction drift checks, alerts, and a retraining job with approval before release.",
+    "outcome_metrics": "Detected the next drift event within one day instead of six weeks.",
+    "date": "2025-06-10"
   },
   {
     "id": "sample-ai-engineer-case-011",
-    "title": "Enterprise Multi-Document RAG Engine (Phase 3)",
-    "client_industry": "Fintech",
+    "title": "Product Photo Defect Detection",
+    "client_industry": "Manufacturing",
     "skills": [
       "Python",
-      "FastAPI",
-      "LangGraph",
-      "ChromaDB",
-      "bge-reranker"
+      "PyTorch",
+      "Computer Vision",
+      "ONNX"
     ],
-    "problem": "Client had 15,000 regulatory compliance PDFs with poor searchability and 35% hallucination rate.",
-    "solution": "Designed hybrid BM25 + dense retrieval with Cross-Encoder reranking and citation-claim verification pipeline.",
-    "outcome_metrics": "Reduced hallucination to <1.5%, boosted retrieval Recall@5 from 62% to 94.2%, saved 400 hours/month of analyst time.",
-    "date": "2024-12-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/enterprise-multi-document-rag-engine"
+    "problem": "Inspectors missed small surface defects on a fast production line.",
+    "solution": "Trained a segmentation model on 6,000 annotated images and exported it to ONNX for an edge device.",
+    "outcome_metrics": "Caught 95% of defects at 30 frames per second.",
+    "date": "2025-07-10"
   },
   {
     "id": "sample-ai-engineer-case-012",
-    "title": "Customer Churn Prediction Baseline & API (Phase 3)",
-    "client_industry": "Telecom",
+    "title": "Contract Clause Question Answering",
+    "client_industry": "Legal",
     "skills": [
       "Python",
-      "scikit-learn",
-      "FastAPI",
-      "Docker",
-      "XGBoost"
+      "RAG",
+      "Vector Databases",
+      "LangChain"
     ],
-    "problem": "Telecom provider experiencing 12% annual subscriber churn without early-warning signals.",
-    "solution": "Engineered 45 behavioral features from raw call/billing logs, trained tuned XGBoost model with SHAP explanations.",
-    "outcome_metrics": "Achieved 0.88 ROC-AUC, 81% precision in identifying high-risk churners 30 days prior to cancellation.",
-    "date": "2024-01-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/customer-churn-prediction-baseline-&-api"
+    "problem": "Lawyers searched long contracts by hand for renewal and liability terms.",
+    "solution": "Built retrieval over clause-level chunks with page citations and a refusal when no clause matched.",
+    "outcome_metrics": "Answered 88% of a 200-question lawyer-written test set correctly.",
+    "date": "2025-08-10"
   },
   {
     "id": "sample-ai-engineer-case-013",
-    "title": "Local vLLM Inference Gateway with Rate Limiting (Phase 3)",
-    "client_industry": "HealthTech",
+    "title": "Text-to-SQL Assistant with Guardrails",
+    "client_industry": "Retail",
     "skills": [
       "Python",
-      "vLLM",
-      "Docker",
-      "FastAPI",
-      "Redis"
+      "LangGraph",
+      "PostgreSQL",
+      "FastAPI"
     ],
-    "problem": "Client needed HIPAA-compliant on-premises LLM serving without external API egress.",
-    "solution": "Deployed dual RTX 4090 vLLM cluster with continuous batching and token-bucket rate limiting.",
-    "outcome_metrics": "Achieved 145 tokens/sec throughput with p95 latency under 220ms; zero data leakage.",
-    "date": "2024-02-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/local-vllm-inference-gateway-with-rate-limiting"
+    "problem": "Managers waited days for simple sales questions.",
+    "solution": "Built an agent that writes read-only SQL against an approved schema, checks it before running and shows the query with each answer.",
+    "outcome_metrics": "Handled 65% of ad-hoc questions without an analyst.",
+    "date": "2025-09-10"
   },
   {
     "id": "sample-ai-engineer-case-014",
-    "title": "Automated Code Review Agent with LangGraph (Phase 3)",
-    "client_industry": "DevTools",
-    "skills": [
-      "Python",
-      "LangGraph",
-      "GitHub API",
-      "OpenAI"
-    ],
-    "problem": "PRs waiting 48 hours for preliminary lint, security, and schema reviews.",
-    "solution": "Built multi-agent reviewer graph with parallel security, type, and style critique loops.",
-    "outcome_metrics": "Cut median PR turnaround time by 60%; caught 94% of syntax/schema regressions prior to human review.",
-    "date": "2024-03-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/automated-code-review-agent-with-langgraph"
-  },
-  {
-    "id": "sample-ai-engineer-case-015",
-    "title": "E-Commerce Semantic Search & Re-ranking (Phase 3)",
+    "title": "Demand Forecasting for a Grocery Chain",
     "client_industry": "Retail",
-    "skills": [
-      "Python",
-      "Qdrant",
-      "SentenceTransformers",
-      "FastAPI"
-    ],
-    "problem": "Standard keyword search yielded 28% zero-result queries on long-tail product queries.",
-    "solution": "Built bi-encoder embeddings with reciprocal rank fusion with existing Elasticsearch index.",
-    "outcome_metrics": "Zero-result queries dropped to 2.1%; search-to-cart conversion increased by 19.4%.",
-    "date": "2024-04-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/e-commerce-semantic-search-&-re-ranking"
-  },
-  {
-    "id": "sample-ai-engineer-case-016",
-    "title": "Enterprise Multi-Document RAG Engine (Phase 4)",
-    "client_industry": "Fintech",
-    "skills": [
-      "Python",
-      "FastAPI",
-      "LangGraph",
-      "ChromaDB",
-      "bge-reranker"
-    ],
-    "problem": "Client had 15,000 regulatory compliance PDFs with poor searchability and 35% hallucination rate.",
-    "solution": "Designed hybrid BM25 + dense retrieval with Cross-Encoder reranking and citation-claim verification pipeline.",
-    "outcome_metrics": "Reduced hallucination to <1.5%, boosted retrieval Recall@5 from 62% to 94.2%, saved 400 hours/month of analyst time.",
-    "date": "2024-05-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/enterprise-multi-document-rag-engine"
-  },
-  {
-    "id": "sample-ai-engineer-case-017",
-    "title": "Customer Churn Prediction Baseline & API (Phase 4)",
-    "client_industry": "Telecom",
     "skills": [
       "Python",
       "scikit-learn",
-      "FastAPI",
-      "Docker",
-      "XGBoost"
+      "Pandas",
+      "MLOps"
     ],
-    "problem": "Telecom provider experiencing 12% annual subscriber churn without early-warning signals.",
-    "solution": "Engineered 45 behavioral features from raw call/billing logs, trained tuned XGBoost model with SHAP explanations.",
-    "outcome_metrics": "Achieved 0.88 ROC-AUC, 81% precision in identifying high-risk churners 30 days prior to cancellation.",
-    "date": "2024-06-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/customer-churn-prediction-baseline-&-api"
+    "problem": "Stores over-ordered fresh food and threw it away.",
+    "solution": "Trained gradient-boosted forecasts per store and product with holiday and weather features.",
+    "outcome_metrics": "Cut fresh-food waste by 18% across 40 stores.",
+    "date": "2025-10-10"
   },
   {
-    "id": "sample-ai-engineer-case-018",
-    "title": "Local vLLM Inference Gateway with Rate Limiting (Phase 4)",
-    "client_industry": "HealthTech",
+    "id": "sample-ai-engineer-case-015",
+    "title": "LLM Evaluation Harness",
+    "client_industry": "EdTech",
     "skills": [
       "Python",
-      "vLLM",
-      "Docker",
-      "FastAPI",
-      "Redis"
+      "LLM Evaluation",
+      "Docker"
     ],
-    "problem": "Client needed HIPAA-compliant on-premises LLM serving without external API egress.",
-    "solution": "Deployed dual RTX 4090 vLLM cluster with continuous batching and token-bucket rate limiting.",
-    "outcome_metrics": "Achieved 145 tokens/sec throughput with p95 latency under 220ms; zero data leakage.",
-    "date": "2024-07-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/local-vllm-inference-gateway-with-rate-limiting"
-  },
-  {
-    "id": "sample-ai-engineer-case-019",
-    "title": "Automated Code Review Agent with LangGraph (Phase 4)",
-    "client_industry": "DevTools",
-    "skills": [
-      "Python",
-      "LangGraph",
-      "GitHub API",
-      "OpenAI"
-    ],
-    "problem": "PRs waiting 48 hours for preliminary lint, security, and schema reviews.",
-    "solution": "Built multi-agent reviewer graph with parallel security, type, and style critique loops.",
-    "outcome_metrics": "Cut median PR turnaround time by 60%; caught 94% of syntax/schema regressions prior to human review.",
-    "date": "2024-08-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/automated-code-review-agent-with-langgraph"
-  },
-  {
-    "id": "sample-ai-engineer-case-020",
-    "title": "E-Commerce Semantic Search & Re-ranking (Phase 4)",
-    "client_industry": "Retail",
-    "skills": [
-      "Python",
-      "Qdrant",
-      "SentenceTransformers",
-      "FastAPI"
-    ],
-    "problem": "Standard keyword search yielded 28% zero-result queries on long-tail product queries.",
-    "solution": "Built bi-encoder embeddings with reciprocal rank fusion with existing Elasticsearch index.",
-    "outcome_metrics": "Zero-result queries dropped to 2.1%; search-to-cart conversion increased by 19.4%.",
-    "date": "2024-09-15",
-    "repo_url": "https://github.com/gigbid-sample-ai-engineer/e-commerce-semantic-search-&-re-ranking"
+    "problem": "A tutoring app changed prompts with no way to tell if answers improved.",
+    "solution": "Built a regression suite with a labelled question set, automatic checks and a calibrated LLM judge that runs on every pull request.",
+    "outcome_metrics": "Blocked 11 quality regressions in the first three months.",
+    "date": "2025-11-10"
   }
 ]

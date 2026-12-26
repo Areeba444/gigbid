@@ -1,7 +1,7 @@
 [
   {
     "id": "sample-web-dev-case-001",
-    "title": "Real-Time Logistics Tracking Dashboard (Phase 1)",
+    "title": "Real-Time Logistics Tracking Dashboard",
     "client_industry": "Logistics",
     "skills": [
       "TypeScript",
@@ -13,12 +13,11 @@
     "problem": "Fleet managers lacked live visibility into 1,200 active freight trucks across 4 states.",
     "solution": "Architected a Next.js 14 frontend with map rendering and FastAPI SSE streaming server.",
     "outcome_metrics": "Streamed sub-second telemetry updates with 99.98% uptime; reduced dispatch inquiry tickets by 45%.",
-    "date": "2024-02-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/real-time-logistics-tracking-dashboard"
+    "date": "2024-02-15"
   },
   {
     "id": "sample-web-dev-case-002",
-    "title": "Multi-Tenant B2B SaaS Billing Platform (Phase 1)",
+    "title": "Multi-Tenant B2B SaaS Billing Platform",
     "client_industry": "Fintech",
     "skills": [
       "TypeScript",
@@ -30,12 +29,11 @@
     "problem": "SaaS startup had manual billing workflows resulting in 18% delayed invoice collections.",
     "solution": "Engineered automated Stripe Billing integration with webhooks, seat management, and usage metering.",
     "outcome_metrics": "Automated 100% of recurring invoicing; reduced dunning churn by 28% within 90 days.",
-    "date": "2024-03-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/multi-tenant-b2b-saas-billing-platform"
+    "date": "2024-03-15"
   },
   {
     "id": "sample-web-dev-case-003",
-    "title": "High-Performance E-Commerce Headless Storefront (Phase 1)",
+    "title": "High-Performance E-Commerce Headless Storefront",
     "client_industry": "Retail",
     "skills": [
       "Next.js",
@@ -46,12 +44,11 @@
     "problem": "Legacy monolithic storefront suffered 4.8s mobile load times and 68% bounce rates.",
     "solution": "Built headless Next.js frontend with Incremental Static Regeneration (ISR) and Edge caching.",
     "outcome_metrics": "Lighthouse performance score jumped from 38 to 96; mobile checkout conversion rose by 32%.",
-    "date": "2024-04-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/high-performance-e-commerce-headless-storefront"
+    "date": "2024-04-15"
   },
   {
     "id": "sample-web-dev-case-004",
-    "title": "HIPAA-Compliant Patient Portal (Phase 1)",
+    "title": "HIPAA-Compliant Patient Portal",
     "client_industry": "Healthcare",
     "skills": [
       "React",
@@ -63,12 +60,11 @@
     "problem": "Medical practice needed secure patient appointment booking, messaging, and lab records portal.",
     "solution": "Implemented AES-256 encrypted fields, OAuth2/OIDC role-based access control, and audit trail logging.",
     "outcome_metrics": "Onboarded 8,500 active patients in 6 months with zero security findings in SOC2 audit.",
-    "date": "2024-05-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/hipaa-compliant-patient-portal"
+    "date": "2024-05-15"
   },
   {
     "id": "sample-web-dev-case-005",
-    "title": "Collaborative Document Annotation Canvas (Phase 1)",
+    "title": "Collaborative Document Annotation Canvas",
     "client_industry": "EdTech",
     "skills": [
       "React",
@@ -80,259 +76,153 @@
     "problem": "Teachers needed interactive live PDF grading and markup tool for remote classrooms.",
     "solution": "Engineered WebSockets synchronization layer with CRDT conflict resolution on HTML5 Canvas.",
     "outcome_metrics": "Handled 50 simultaneous student drawing streams per session at 60fps with zero desync.",
-    "date": "2024-06-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/collaborative-document-annotation-canvas"
+    "date": "2024-06-15"
   },
   {
     "id": "sample-web-dev-case-006",
-    "title": "Real-Time Logistics Tracking Dashboard (Phase 2)",
-    "client_industry": "Logistics",
+    "title": "Multi-Tenant Booking Platform",
+    "client_industry": "Hospitality",
     "skills": [
       "TypeScript",
       "Next.js",
-      "FastAPI",
-      "WebSockets",
-      "TailwindCSS"
+      "PostgreSQL",
+      "Stripe"
     ],
-    "problem": "Fleet managers lacked live visibility into 1,200 active freight trucks across 4 states.",
-    "solution": "Architected a Next.js 14 frontend with map rendering and FastAPI SSE streaming server.",
-    "outcome_metrics": "Streamed sub-second telemetry updates with 99.98% uptime; reduced dispatch inquiry tickets by 45%.",
-    "date": "2024-07-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/real-time-logistics-tracking-dashboard"
+    "problem": "A hotel group ran bookings in spreadsheets and double-booked rooms.",
+    "solution": "Built a multi-tenant app with transactional availability checks, Stripe deposits and role-based staff access.",
+    "outcome_metrics": "Double bookings dropped to zero across 14 properties.",
+    "date": "2025-02-10"
   },
   {
     "id": "sample-web-dev-case-007",
-    "title": "Multi-Tenant B2B SaaS Billing Platform (Phase 2)",
-    "client_industry": "Fintech",
+    "title": "Accessible Government Forms Portal",
+    "client_industry": "Public Sector",
     "skills": [
-      "TypeScript",
       "React",
-      "Node.js",
-      "PostgreSQL",
-      "Stripe"
+      "TypeScript",
+      "Accessibility",
+      "Node.js"
     ],
-    "problem": "SaaS startup had manual billing workflows resulting in 18% delayed invoice collections.",
-    "solution": "Engineered automated Stripe Billing integration with webhooks, seat management, and usage metering.",
-    "outcome_metrics": "Automated 100% of recurring invoicing; reduced dunning churn by 28% within 90 days.",
-    "date": "2024-08-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/multi-tenant-b2b-saas-billing-platform"
+    "problem": "Citizens using screen readers could not complete online forms.",
+    "solution": "Rebuilt the forms to WCAG 2.1 AA with server-side validation and saved progress.",
+    "outcome_metrics": "Completion rate rose from 54% to 81%.",
+    "date": "2025-03-10"
   },
   {
     "id": "sample-web-dev-case-008",
-    "title": "High-Performance E-Commerce Headless Storefront (Phase 2)",
-    "client_industry": "Retail",
+    "title": "WordPress to Headless Migration",
+    "client_industry": "Publishing",
     "skills": [
+      "WordPress",
       "Next.js",
-      "TypeScript",
-      "GraphQL",
-      "Shopify Storefront API"
+      "GraphQL"
     ],
-    "problem": "Legacy monolithic storefront suffered 4.8s mobile load times and 68% bounce rates.",
-    "solution": "Built headless Next.js frontend with Incremental Static Regeneration (ISR) and Edge caching.",
-    "outcome_metrics": "Lighthouse performance score jumped from 38 to 96; mobile checkout conversion rose by 32%.",
-    "date": "2024-09-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/high-performance-e-commerce-headless-storefront"
+    "problem": "A magazine's WordPress site took six seconds to load.",
+    "solution": "Kept WordPress as the editor and served pages from a statically generated Next.js front end.",
+    "outcome_metrics": "Median load time fell to 1.1 seconds and editors kept their workflow.",
+    "date": "2025-04-10"
   },
   {
     "id": "sample-web-dev-case-009",
-    "title": "HIPAA-Compliant Patient Portal (Phase 2)",
-    "client_industry": "Healthcare",
+    "title": "Realtime Delivery Tracking Map",
+    "client_industry": "Logistics",
     "skills": [
-      "React",
       "TypeScript",
-      "FastAPI",
-      "PostgreSQL",
-      "Docker"
+      "React",
+      "WebSockets",
+      "Redis"
     ],
-    "problem": "Medical practice needed secure patient appointment booking, messaging, and lab records portal.",
-    "solution": "Implemented AES-256 encrypted fields, OAuth2/OIDC role-based access control, and audit trail logging.",
-    "outcome_metrics": "Onboarded 8,500 active patients in 6 months with zero security findings in SOC2 audit.",
-    "date": "2024-10-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/hipaa-compliant-patient-portal"
+    "problem": "Dispatchers phoned drivers to learn where parcels were.",
+    "solution": "Streamed vehicle positions over WebSockets to a live map with offline fallback.",
+    "outcome_metrics": "Cut dispatcher phone calls by 60% for a fleet of 120 vans.",
+    "date": "2025-05-10"
   },
   {
     "id": "sample-web-dev-case-010",
-    "title": "Collaborative Document Annotation Canvas (Phase 2)",
-    "client_industry": "EdTech",
+    "title": "React Native Field Inspection App",
+    "client_industry": "Construction",
     "skills": [
-      "React",
+      "React Native",
       "TypeScript",
-      "Canvas API",
-      "Redis",
-      "WebSockets"
+      "SQLite"
     ],
-    "problem": "Teachers needed interactive live PDF grading and markup tool for remote classrooms.",
-    "solution": "Engineered WebSockets synchronization layer with CRDT conflict resolution on HTML5 Canvas.",
-    "outcome_metrics": "Handled 50 simultaneous student drawing streams per session at 60fps with zero desync.",
-    "date": "2024-11-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/collaborative-document-annotation-canvas"
+    "problem": "Inspectors lost paper notes on sites with no signal.",
+    "solution": "Built an offline-first mobile app that syncs photos and checklists when a connection returns.",
+    "outcome_metrics": "Report turnaround went from three days to same day.",
+    "date": "2025-06-10"
   },
   {
     "id": "sample-web-dev-case-011",
-    "title": "Real-Time Logistics Tracking Dashboard (Phase 3)",
-    "client_industry": "Logistics",
+    "title": "Custom WooCommerce Plugin",
+    "client_industry": "E-commerce",
     "skills": [
-      "TypeScript",
-      "Next.js",
-      "FastAPI",
-      "WebSockets",
-      "TailwindCSS"
+      "PHP",
+      "WordPress",
+      "WooCommerce",
+      "MySQL"
     ],
-    "problem": "Fleet managers lacked live visibility into 1,200 active freight trucks across 4 states.",
-    "solution": "Architected a Next.js 14 frontend with map rendering and FastAPI SSE streaming server.",
-    "outcome_metrics": "Streamed sub-second telemetry updates with 99.98% uptime; reduced dispatch inquiry tickets by 45%.",
-    "date": "2024-12-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/real-time-logistics-tracking-dashboard"
+    "problem": "A shop needed wholesale pricing that no existing plugin handled.",
+    "solution": "Wrote a tested PHP plugin for tiered prices, minimum quantities and tax-exempt buyers.",
+    "outcome_metrics": "Wholesale orders moved online and now make up 35% of revenue.",
+    "date": "2025-07-10"
   },
   {
     "id": "sample-web-dev-case-012",
-    "title": "Multi-Tenant B2B SaaS Billing Platform (Phase 3)",
-    "client_industry": "Fintech",
+    "title": "Django Membership Site",
+    "client_industry": "Nonprofit",
     "skills": [
-      "TypeScript",
-      "React",
-      "Node.js",
+      "Python",
+      "Django",
       "PostgreSQL",
-      "Stripe"
+      "Docker"
     ],
-    "problem": "SaaS startup had manual billing workflows resulting in 18% delayed invoice collections.",
-    "solution": "Engineered automated Stripe Billing integration with webhooks, seat management, and usage metering.",
-    "outcome_metrics": "Automated 100% of recurring invoicing; reduced dunning churn by 28% within 90 days.",
-    "date": "2024-01-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/multi-tenant-b2b-saas-billing-platform"
+    "problem": "A charity managed 9,000 members by email.",
+    "solution": "Built a Django site with renewals, payment reminders, exports and an audit log.",
+    "outcome_metrics": "Renewals rose by 22% in the first year.",
+    "date": "2025-08-10"
   },
   {
     "id": "sample-web-dev-case-013",
-    "title": "High-Performance E-Commerce Headless Storefront (Phase 3)",
-    "client_industry": "Retail",
+    "title": "Browser Extension for Price Alerts",
+    "client_industry": "Consumer",
     "skills": [
-      "Next.js",
-      "TypeScript",
-      "GraphQL",
-      "Shopify Storefront API"
+      "JavaScript",
+      "Chrome Extensions",
+      "Node.js"
     ],
-    "problem": "Legacy monolithic storefront suffered 4.8s mobile load times and 68% bounce rates.",
-    "solution": "Built headless Next.js frontend with Incremental Static Regeneration (ISR) and Edge caching.",
-    "outcome_metrics": "Lighthouse performance score jumped from 38 to 96; mobile checkout conversion rose by 32%.",
-    "date": "2024-02-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/high-performance-e-commerce-headless-storefront"
+    "problem": "Shoppers wanted alerts without creating another account.",
+    "solution": "Built a Manifest V3 extension with local storage and a small price-check API.",
+    "outcome_metrics": "Reached 15,000 weekly users with a 4.6 store rating.",
+    "date": "2025-09-10"
   },
   {
     "id": "sample-web-dev-case-014",
-    "title": "HIPAA-Compliant Patient Portal (Phase 3)",
-    "client_industry": "Healthcare",
+    "title": "Webflow to React Component Library",
+    "client_industry": "SaaS",
     "skills": [
       "React",
       "TypeScript",
-      "FastAPI",
-      "PostgreSQL",
-      "Docker"
+      "Storybook",
+      "TailwindCSS"
     ],
-    "problem": "Medical practice needed secure patient appointment booking, messaging, and lab records portal.",
-    "solution": "Implemented AES-256 encrypted fields, OAuth2/OIDC role-based access control, and audit trail logging.",
-    "outcome_metrics": "Onboarded 8,500 active patients in 6 months with zero security findings in SOC2 audit.",
-    "date": "2024-03-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/hipaa-compliant-patient-portal"
+    "problem": "Five product teams each rebuilt the same buttons and forms.",
+    "solution": "Created a documented component library with visual regression tests.",
+    "outcome_metrics": "New pages shipped about 30% faster according to the team's sprint data.",
+    "date": "2025-10-10"
   },
   {
     "id": "sample-web-dev-case-015",
-    "title": "Collaborative Document Annotation Canvas (Phase 3)",
-    "client_industry": "EdTech",
+    "title": "REST API Performance Rescue",
+    "client_industry": "Travel",
     "skills": [
-      "React",
-      "TypeScript",
-      "Canvas API",
-      "Redis",
-      "WebSockets"
-    ],
-    "problem": "Teachers needed interactive live PDF grading and markup tool for remote classrooms.",
-    "solution": "Engineered WebSockets synchronization layer with CRDT conflict resolution on HTML5 Canvas.",
-    "outcome_metrics": "Handled 50 simultaneous student drawing streams per session at 60fps with zero desync.",
-    "date": "2024-04-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/collaborative-document-annotation-canvas"
-  },
-  {
-    "id": "sample-web-dev-case-016",
-    "title": "Real-Time Logistics Tracking Dashboard (Phase 4)",
-    "client_industry": "Logistics",
-    "skills": [
-      "TypeScript",
-      "Next.js",
-      "FastAPI",
-      "WebSockets",
-      "TailwindCSS"
-    ],
-    "problem": "Fleet managers lacked live visibility into 1,200 active freight trucks across 4 states.",
-    "solution": "Architected a Next.js 14 frontend with map rendering and FastAPI SSE streaming server.",
-    "outcome_metrics": "Streamed sub-second telemetry updates with 99.98% uptime; reduced dispatch inquiry tickets by 45%.",
-    "date": "2024-05-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/real-time-logistics-tracking-dashboard"
-  },
-  {
-    "id": "sample-web-dev-case-017",
-    "title": "Multi-Tenant B2B SaaS Billing Platform (Phase 4)",
-    "client_industry": "Fintech",
-    "skills": [
-      "TypeScript",
-      "React",
       "Node.js",
       "PostgreSQL",
-      "Stripe"
-    ],
-    "problem": "SaaS startup had manual billing workflows resulting in 18% delayed invoice collections.",
-    "solution": "Engineered automated Stripe Billing integration with webhooks, seat management, and usage metering.",
-    "outcome_metrics": "Automated 100% of recurring invoicing; reduced dunning churn by 28% within 90 days.",
-    "date": "2024-06-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/multi-tenant-b2b-saas-billing-platform"
-  },
-  {
-    "id": "sample-web-dev-case-018",
-    "title": "High-Performance E-Commerce Headless Storefront (Phase 4)",
-    "client_industry": "Retail",
-    "skills": [
-      "Next.js",
-      "TypeScript",
-      "GraphQL",
-      "Shopify Storefront API"
-    ],
-    "problem": "Legacy monolithic storefront suffered 4.8s mobile load times and 68% bounce rates.",
-    "solution": "Built headless Next.js frontend with Incremental Static Regeneration (ISR) and Edge caching.",
-    "outcome_metrics": "Lighthouse performance score jumped from 38 to 96; mobile checkout conversion rose by 32%.",
-    "date": "2024-07-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/high-performance-e-commerce-headless-storefront"
-  },
-  {
-    "id": "sample-web-dev-case-019",
-    "title": "HIPAA-Compliant Patient Portal (Phase 4)",
-    "client_industry": "Healthcare",
-    "skills": [
-      "React",
-      "TypeScript",
-      "FastAPI",
-      "PostgreSQL",
-      "Docker"
-    ],
-    "problem": "Medical practice needed secure patient appointment booking, messaging, and lab records portal.",
-    "solution": "Implemented AES-256 encrypted fields, OAuth2/OIDC role-based access control, and audit trail logging.",
-    "outcome_metrics": "Onboarded 8,500 active patients in 6 months with zero security findings in SOC2 audit.",
-    "date": "2024-08-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/hipaa-compliant-patient-portal"
-  },
-  {
-    "id": "sample-web-dev-case-020",
-    "title": "Collaborative Document Annotation Canvas (Phase 4)",
-    "client_industry": "EdTech",
-    "skills": [
-      "React",
-      "TypeScript",
-      "Canvas API",
       "Redis",
-      "WebSockets"
+      "AWS"
     ],
-    "problem": "Teachers needed interactive live PDF grading and markup tool for remote classrooms.",
-    "solution": "Engineered WebSockets synchronization layer with CRDT conflict resolution on HTML5 Canvas.",
-    "outcome_metrics": "Handled 50 simultaneous student drawing streams per session at 60fps with zero desync.",
-    "date": "2024-09-15",
-    "repo_url": "https://github.com/gigbid-sample-web-dev/collaborative-document-annotation-canvas"
+    "problem": "Search requests timed out at peak hours.",
+    "solution": "Profiled the slow queries, added indexes and cached results with clear expiry rules.",
+    "outcome_metrics": "p95 latency fell from 4.2 seconds to 380 ms.",
+    "date": "2025-11-10"
   }
 ]

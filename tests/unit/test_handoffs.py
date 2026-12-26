@@ -1,9 +1,17 @@
-from agent.handoffs import RiskReport, FitReport
+import pytest
+from pydantic import ValidationError
 
-def test_risk_score_is_bounded():
-    report = RiskReport(score=0.5, flags=[], explanation="sample")
-    assert 0 <= report.score <= 1
+from agent.handoffs import FitReport, HumanDecision, RiskReport
 
-def test_fit_score_is_bounded():
-    report = FitReport(score=0.8, reasons="High alignment with Python stack")
-    assert 0 <= report.score <= 1
+
+@pytest.mark.parametrize("score", [-0.1, 1.1])
+def test_scores_are_bounded(score):
+    with pytest.raises(ValidationError):
+        RiskReport(score=score, explanation="x")
+    with pytest.raises(ValidationError):
+        FitReport(score=score, reasons="x")
+
+
+def test_human_decision_has_no_default_action():
+    with pytest.raises(ValidationError):
+        HumanDecision()

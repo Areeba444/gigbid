@@ -1,56 +1,44 @@
 import re
-import time
-from typing import Dict, Any
-from agent.state import BidGraphState
-from agent.handoffs import ComplianceVerdict
+from typing import Any
 
-def compliance_node(state: BidGraphState) -> Dict[str, Any]:
-    """Compliance Guard: enforces platform terms, scrubs contact info, ensures zero off-platform leaks."""
-    draft_dict = state.get("proposal_draft") or {}
-    cover_letter = draft_dict.get("cover_letter", "")
-    
-    violations = []
-    redacted = False
-    
-    # 1. Check & Redact Contact Details (Email, Phone)
-    email_pat = r'[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+'
-    phone_pat = r'\b(\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b'
-    
-    if re.search(email_pat, cover_letter):
-        violations.append("Prohibited direct email address included")
-        cover_letter = re.sub(email_pat, "[REDACTED_CONTACT_INFO]", cover_letter)
-        redacted = True
-        
-    if re.search(phone_pat, cover_letter):
-        violations.append("Prohibited phone number included")
-        cover_letter = re.sub(phone_pat, "[REDACTED_PHONE]", cover_letter)
-        redacted = True
-        
-    # 2. Check Prohibited Guarantees
-    if "100% guarantee" in cover_letter.lower():
-        violations.append("Prohibited absolute guarantee clause")
-        cover_letter = cover_letter.replace("100% guarantee", "proven production methodology")
-        
-    draft_dict["cover_letter"] = cover_letter
-    compliant = (len(violations) == 0 or redacted)
-    
-    verdict = ComplianceVerdict(
-        compliant=compliant,
-        violations_detected=violations,
-        redacted_contact_info=redacted,
-        policy_notes="All platform compliance rules satisfied." if compliant else "Policy violations mitigated and redacted."
-    )
-    
-    trace = {
-        "node": "compliance",
-        "timestamp": time.time(),
-        "compliant": compliant,
-        "violations_count": len(violations)
-    }
-    
+from agent.handoffs import ComplianceVerdict
+from agent.nodes.common import traced
+from agent.state import BidGraphState
+
+REDACTIONS = {
+    "email address": r"[\w.+-]+@[\w-]+\.[\w.-]+",
+    "phone number": r"(?<!\w)(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]\d{3}[-.\s]?\d{4}\b",
+    "messaging handle": r"(?i)\b(?:telegram|whatsapp|skype)\b[:\s]+@?[\w.+-]*\d[\w.+-]*|(?<!\w)@\w{4,}",
+}
+GUARANTEE = r"(?i)\b(?:100%\s+)?guaranteed?\b"
+
+
+def redact(text: str) -> tuple[str, list[str]]:
+    """Remove contact details; return the clean text and what was found."""
+    found = []
+    for name, pattern in REDACTIONS.items():
+        text, count = re.subn(pattern, "[removed]", text)
+        if count:
+            found.append(f"Removed {name}")
+    return text, found
+
+
+@traced("compliance")
+def compliance_node(state: BidGraphState) -> dict[str, Any]:
+    """Enforce marketplace policy on every field that would be sent, by rule."""
+    draft = dict(state["proposal_draft"])
+    draft["cover_letter"], violations = redact(draft["cover_letter"])
+    answers = []
+    for answer in draft["screening_answers"]:
+        clean, found = redact(answer)
+        answers.append(clean)
+        violations += found
+    draft["screening_answers"] = answers
+    if re.search(GUARANTEE, " ".join([draft["cover_letter"], *answers])):
+        violations.append("Contains a guarantee: please reword before approving")
+    verdict = ComplianceVerdict(compliant=not violations, violations=violations)
     return {
-        "proposal_draft": draft_dict,
-        "compliance_verdict": verdict.dict(),
-        "execution_trace": [trace],
-        "step_count": state.get("step_count", 0) + 1
+        "proposal_draft": draft,
+        "compliance_verdict": verdict.model_dump(),
+        "trace": {"violations": len(violations)},
     }

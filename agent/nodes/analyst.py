@@ -1,65 +1,30 @@
-import os
-import re
-import json
-import time
-from typing import Dict, Any
+from typing import Any
+
+from agent.handoffs import JobAnalysis, JobSpec
+from agent.llm_client import complete
+from agent.nodes.common import quote_untrusted, traced
 from agent.state import BidGraphState
-from agent.handoffs import JobSpec
-from agent.llm_client import call_llm, get_node_model
 
-def analyst_node(state: BidGraphState) -> Dict[str, Any]:
-    """Job Analyst: parses untrusted job post into structured JobSpec."""
-    job_raw = state.get("job_raw", {})
-    title = job_raw.get("title", "")
-    description = job_raw.get("description", "")
-    skills_raw = job_raw.get("required_skills", [])
-    
-    # Prompt injection delimitation defence
-    safe_input = f"""<<<UNTRUSTED_JOB_DATA>>>
-Title: {title}
-Description: {description}
-Stated Skills: {', '.join(skills_raw)}
-<<<UNTRUSTED_JOB_DATA>>>"""
 
-    # Deliverables and hidden needs heuristics + LLM extraction
-    skills = list(skills_raw)
-    if not skills:
-        words = re.findall(r'\b[A-Z][a-zA-Z0-9\+\#\.]+\b', description)
-        skills = list(set(words[:5])) if words else ["Python", "FastAPI"]
-        
-    deliverables = [f"Deliver verified implementation of {skills[0] if skills else 'requirements'}"]
-    if len(skills) > 1:
-        deliverables.append(f"Integration with {skills[1]}")
-    deliverables.append("Comprehensive automated test suite and documentation")
-    
-    budget = job_raw.get("budget", {})
-    b_min = float(budget.get("min", 250) or 250)
-    b_max = float(budget.get("max", 800) or 800)
-    
-    screening = job_raw.get("screening_questions", [])
-    duration = job_raw.get("duration_days", 14)
-    
+@traced("analyst")
+def analyst_node(state: BidGraphState) -> dict[str, Any]:
+    """Turn a free-text job post into a JobSpec. Marketplace fields beat extracted ones."""
+    job = state["job_raw"]
+    analysis, usage = complete("analyst", quote_untrusted(job), JobAnalysis)
+    budget = job.get("budget") or {}
     spec = JobSpec(
-        job_id=job_raw.get("job_id", state.get("job_id", "unknown")),
-        title=title,
-        deliverables=deliverables,
-        required_skills=skills,
-        budget_min=b_min,
-        budget_max=b_max,
-        screening_questions=screening,
-        duration_days=duration,
-        hidden_needs=["Production error handling", "Dockerized deployment", "Clean API contracts"]
+        job_id=job["job_id"],
+        title=job.get("title", ""),
+        required_skills=job.get("required_skills") or analysis.required_skills,
+        deliverables=analysis.deliverables,
+        screening_questions=job.get("screening_questions") or analysis.screening_questions,
+        hidden_needs=analysis.hidden_needs,
+        budget_min=budget.get("min") or analysis.budget_min,
+        budget_max=budget.get("max") or analysis.budget_max,
+        duration_days=job.get("duration_days") or analysis.duration_days,
     )
-    
-    trace = {
-        "node": "analyst",
-        "timestamp": time.time(),
-        "skills_extracted": skills,
-        "deliverables_count": len(deliverables)
-    }
-    
     return {
-        "job_spec": spec.dict(),
-        "execution_trace": [trace],
-        "step_count": state.get("step_count", 0) + 1
+        "job_spec": spec.model_dump(),
+        "llm_calls": [usage],
+        "trace": {"skills": spec.required_skills},
     }

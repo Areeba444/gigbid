@@ -1,63 +1,45 @@
 import operator
-from typing import Annotated, Any, Dict, List, Optional, TypedDict
-from agent.handoffs import (
-    JobSpec, RiskReport, FitReport, BidDecision,
-    PriceQuote, ProposalDraft, Critique, ComplianceVerdict
-)
+from typing import Annotated, Any, Optional, TypedDict
 
-def merge_dicts(a: Dict[str, Any], b: Dict[str, Any]) -> Dict[str, Any]:
-    res = dict(a)
-    res.update(b)
-    return res
 
 class BidGraphState(TypedDict, total=False):
-    # Core Job Context
+    """State for one job. Values are plain dicts so any checkpointer can store them."""
+
     job_id: str
-    job_raw: Dict[str, Any]
+    job_raw: dict[str, Any]
     persona_id: str
-    
-    # Parallel Analysis Handoffs (written concurrently by analyst, risk, fit)
-    job_spec: Optional[Dict[str, Any]]
-    risk_report: Optional[Dict[str, Any]]
-    fit_report: Optional[Dict[str, Any]]
-    
-    # Decisions & Strategy
-    bid_decision: Optional[Dict[str, Any]]  # action: 'bid', 'skip', 'watch'
-    price_quote: Optional[Dict[str, Any]]
-    
-    # Drafting & Evidence
-    evidence_items: List[Dict[str, Any]]
-    proposal_draft: Optional[Dict[str, Any]]
-    claim_verification: Optional[Dict[str, Any]]
-    
-    # Critique & Compliance
-    critique_history: Annotated[List[Dict[str, Any]], operator.add]
-    critic_iteration: int
-    compliance_verdict: Optional[Dict[str, Any]]
-    
-    # Human in the loop approval
-    approval_status: str  # 'pending', 'approved', 'rejected', 'edited'
-    human_feedback: Optional[str]
-    human_edited_draft: Optional[str]
-    
-    # Submission result
-    submission_result: Optional[Dict[str, Any]]
-    
-    # Observability & Tracing
-    execution_trace: Annotated[List[Dict[str, Any]], operator.add]
-    step_count: int
-    total_tokens: int
-    status: str  # 'running', 'interrupted', 'completed', 'skipped', 'failed'
-    errors: Annotated[List[str], operator.add]
+
+    job_spec: dict[str, Any]
+    risk_report: dict[str, Any]
+    fit_report: dict[str, Any]
+    evidence_items: list[dict[str, Any]]
+
+    bid_decision: dict[str, Any]
+    price_quote: dict[str, Any]
+
+    proposal_draft: dict[str, Any]
+    claim_checks: list[dict[str, Any]]
+    critique_history: Annotated[list[dict[str, Any]], operator.add]
+    compliance_verdict: dict[str, Any]
+
+    approval_status: str  # 'approved', 'edited' or 'rejected'
+    human_feedback: str
+    approved_fingerprint: Optional[str]
+    submission_result: dict[str, Any]
+    status: str
+
+    # Reducers let parallel nodes append in the same step.
+    execution_trace: Annotated[list[dict[str, Any]], operator.add]
+    llm_calls: Annotated[list[dict[str, Any]], operator.add]
+
 
 class ConversationGraphState(TypedDict, total=False):
     conversation_id: str
     job_id: str
-    client_id: str
     incoming_message: str
-    client_intent: str  # 'question', 'negotiation', 'interview_request', 'scam_signal'
-    suggested_reply: Optional[str]
-    selected_slots: List[Dict[str, Any]]
+    client_intent: str
+    suggested_reply: str
+    selected_slots: list[dict[str, Any]]
     approval_status: str
     sent_message_id: Optional[str]
     status: str

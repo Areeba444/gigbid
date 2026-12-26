@@ -1,30 +1,14 @@
-import time
-from typing import Dict, Any, List
-from agent.state import BidGraphState
-from agent.marketplace_port import get_marketplace_port
+from typing import Any
 
-def scout_node(state: BidGraphState) -> Dict[str, Any]:
-    """Scout node: fetches job details or queues a new job from marketplace."""
-    job_raw = state.get("job_raw", {})
-    job_id = state.get("job_id")
-    
-    if not job_raw and job_id:
-        port = get_marketplace_port()
-        try:
-            job_raw = port.get_job(job_id)
-        except Exception:
-            job_raw = {"job_id": job_id, "title": "Freelance Project", "description": "General requirements"}
-            
-    trace_entry = {
-        "node": "scout",
-        "timestamp": time.time(),
-        "job_id": job_raw.get("job_id", "unknown"),
-        "title": job_raw.get("title", "")
-    }
-    
-    return {
-        "job_raw": job_raw,
-        "job_id": job_raw.get("job_id", job_id),
-        "execution_trace": [trace_entry],
-        "step_count": state.get("step_count", 0) + 1
-    }
+from agent.marketplace_port import get_marketplace_port
+from agent.nodes.common import traced
+from agent.state import BidGraphState
+
+
+@traced("scout")
+def scout_node(state: BidGraphState) -> dict[str, Any]:
+    """Load the job, unless the caller already supplied it."""
+    job = state.get("job_raw") or get_marketplace_port().get_job(state["job_id"])
+    # Labels exist only for evaluation. No node may see them.
+    job = {key: value for key, value in job.items() if key != "gold_labels"}
+    return {"job_raw": job, "job_id": job["job_id"], "status": "running"}
