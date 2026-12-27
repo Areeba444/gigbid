@@ -49,13 +49,14 @@ Partly. Both wrote with the same model and searched the same projects. Gemini ju
 
 | Test | Graph | One prompt | Paired test |
 | :--- | :--- | :--- | :--- |
-| Proposals with no unsupported claim | **21 of 21** | 17 of 21 | p = 0.12 |
+| Proposals where the judge found no unsupported claim | **21 of 21** | 17 of 21 | p = 0.12 |
 | Proposals ready to send | 16 of 21 | 14 of 21 | p = 0.73 |
 | Bid decisions that agree with Gemini | 20 of 30 | **25 of 30** | p = 0.23 |
 | Writing cost per proposal | $0.0049 | **$0.0007** | |
 
 - **None of these differences is statistically clear.** The samples are too small.
 - **The checking steps look worth keeping.** An AI assistant compared the four flagged letters with their source projects, and all four did contain something unsupported.
+- **The graph's 21 of 21 is too kind.** At least one of its letters has a false detail that the claim checker and the judge both missed: it says WebSockets where the project used SSE. On planted errors the judge caught 21 of 24.
 - **The bid decision is the weak part.** Skipping every job would agree with Gemini on 21 of 30, so the graph's 20 is no better than that. Improving it on the development jobs is the next step.
 
 ## Read more

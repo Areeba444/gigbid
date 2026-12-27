@@ -50,9 +50,12 @@ I left these unfixed, because tuning on them would use up the held-out set.
 
 ## The comparison that did not flatter the design
 
-I tested the graph against one prompt. Its checks paid off: none of its 21 letters had an unsupported claim, against 4 of 21
+I tested the graph against one prompt. Its checks seem to help: the judge found no unsupported claim in its 21 letters, against 4 of 21
 for the prompt. One of those turned a page score of 38 into a load time of "0.38 s". But the prompt agreed with
 Gemini's bid decisions more often, 25 of 30 against 20, at about a third of the cost. Neither gap is statistically clear.
+
+The judge is not perfect either. One of the graph's letters says a project used WebSockets when it used SSE, and both the
+claim checker and the judge missed it. "None found" is not "none".
 
 I have not tuned the decision step on these jobs, because then they could no longer test it.
 
