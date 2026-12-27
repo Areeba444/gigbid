@@ -1,6 +1,6 @@
 import pytest
 
-from agent.nodes.common import quote_untrusted
+from agent.nodes.common import clean_for_client, quote_untrusted
 from agent.nodes.compliance import compliance_node, redact
 from agent.nodes.decision import decide
 from agent.nodes.fit_matcher import fit_matcher_node
@@ -122,3 +122,17 @@ def test_harmless_or_invented_quotes_do_not_block(llm, note):
 )
 def test_scam_rules_match_the_request_not_the_word(text, flagged):
     assert bool(rule_flags({"title": "", "description": text})[1]) is flagged
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("a legal client (p\u2011case\u20111) that parsed", "a legal client that parsed"),
+        ("Proven twice [p-case-1, p-case-12].", "Proven twice."),
+        ("See p-case-12 for proof.", "See for proof."),
+        ("p-case-123 and (GPT-4) stay, 88\u202f% too", "p-case-123 and (GPT-4) stay, 88 % too"),
+    ],
+)
+def test_internal_ids_never_reach_the_client(text, expected):
+    evidence = [{"chunk_id": "p-case-1"}, {"chunk_id": "p-case-12"}]
+    assert clean_for_client(text, evidence) == expected

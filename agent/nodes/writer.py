@@ -3,7 +3,13 @@ from typing import Any
 
 from agent.handoffs import ProposalDraft, ProposalText
 from agent.llm_client import complete
-from agent.nodes.common import format_evidence, format_profile, quote_untrusted, traced
+from agent.nodes.common import (
+    clean_for_client,
+    format_evidence,
+    format_profile,
+    quote_untrusted,
+    traced,
+)
 from agent.personas import load_persona
 from agent.state import BidGraphState
 
@@ -28,11 +34,15 @@ def writer_node(state: BidGraphState) -> dict[str, Any]:
         sections.append("FIX THESE PROBLEMS\n" + history[-1]["feedback"])
     text, usage = complete("writer", "\n\n".join(sections), ProposalText)
 
-    known_ids = {item["chunk_id"] for item in state["evidence_items"]}
+    evidence = state["evidence_items"]
+    known_ids = {item["chunk_id"] for item in evidence}
     draft = ProposalDraft(
         job_id=spec["job_id"],
-        cover_letter=text.cover_letter.strip(),
-        screening_answers=text.screening_answers[: len(spec["screening_questions"])],
+        cover_letter=clean_for_client(text.cover_letter, evidence),
+        screening_answers=[
+            clean_for_client(answer, evidence)
+            for answer in text.screening_answers[: len(spec["screening_questions"])]
+        ],
         evidence_ids=[item for item in text.evidence_ids if item in known_ids],
         version=len(history) + 1,
     )

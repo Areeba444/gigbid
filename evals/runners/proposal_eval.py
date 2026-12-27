@@ -19,7 +19,12 @@ from agent.config import settings
 from agent.handoffs import SingleProposal, Verdict
 from agent.llm_client import LLMError, complete
 from agent.nodes.analyst import analyst_node
-from agent.nodes.common import format_evidence, format_profile, quote_untrusted
+from agent.nodes.common import (
+    clean_for_client,
+    format_evidence,
+    format_profile,
+    quote_untrusted,
+)
 from agent.nodes.critic import critic_node
 from agent.nodes.fit_matcher import fit_matcher_node
 from agent.nodes.verifier import verifier_node
@@ -68,15 +73,16 @@ def write_with_graph(job: dict[str, Any]) -> tuple[str, list[dict]]:
 
 def write_with_one_prompt(job: dict[str, Any]) -> tuple[str, list[dict]]:
     query = f"{job['title']}. {job['description']} {' '.join(job['skill_tags'])}"
+    evidence = retrieve_evidence(query, job["target_persona"])
     content = "\n\n".join(
         [
             quote_untrusted(job),
             "EVIDENCE\n" + format_profile(load_persona(job["target_persona"])),
-            format_evidence(retrieve_evidence(query, job["target_persona"])),
+            format_evidence(evidence),
         ]
     )
     text, usage = complete("single_writer", content, SingleProposal)
-    return text.cover_letter.strip(), [usage]
+    return clean_for_client(text.cover_letter, evidence), [usage]
 
 
 SYSTEMS = {"graph": write_with_graph, "single prompt": write_with_one_prompt}
