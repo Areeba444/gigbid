@@ -17,7 +17,7 @@ highlighted and linked to the project that proves it, so review means checking, 
 
 ## What it costs to run
 
-About half a cent of model use and 7 to 15 seconds per draft, observed in a few runs. A rejected post costs less, because the work stops early.
+About a third of a cent of model use and 7 to 15 seconds per draft, observed in a few runs. A rejected post costs less, because the work stops early.
 
 ## Choices a client would ask about
 

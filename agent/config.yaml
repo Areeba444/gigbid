@@ -16,12 +16,12 @@ llm:
     analyst: {provider: groq, model: openai/gpt-oss-20b}
     risk_assessor: {provider: groq, model: openai/gpt-oss-120b}
     fit_matcher: {provider: groq, model: openai/gpt-oss-20b}
-    writer: {provider: groq, model: qwen/qwen3.8-27b}
+    writer: {provider: groq, model: openai/gpt-oss-20b}
     verifier: {provider: groq, model: openai/gpt-oss-120b}
     critic: {provider: groq, model: openai/gpt-oss-120b}
     # Used only by the evaluations. Each baseline gets the strongest model its rival step uses.
     single_agent: {provider: groq, model: openai/gpt-oss-120b}
-    single_writer: {provider: groq, model: qwen/qwen3.8-27b}
+    single_writer: {provider: groq, model: openai/gpt-oss-20b}
     judge: {provider: gemini, model: gemini-3.5-flash-lite}  # another model family than the writers
     reference: {provider: gemini, model: gemini-3.5-flash-lite}
   # USD per million tokens as [input, output]. Third-party reports, December 2026;
@@ -29,7 +29,6 @@ llm:
   prices:
     openai/gpt-oss-20b: [0.17, 0.36]
     openai/gpt-oss-120b: [0.33, 0.71]
-    qwen/qwen3.8-27b: [0.80, 4.00]
 
 limits:
   runs_per_session_per_day: 5

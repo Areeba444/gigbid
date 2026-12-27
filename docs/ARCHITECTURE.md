@@ -27,7 +27,7 @@ posts have no reliable skill list.
 | :--- | :--- | :--- |
 | Analyst, Risk, Fit | small model (`gpt-oss-20b`) | Reading and classifying short text |
 | Decision, Pricing, Compliance | code | Rules must be explainable and testable |
-| Writer | `qwen3.8-27b` | Drafting |
+| Writer | `gpt-oss-20b` | Drafting |
 | Verifier, Critic | larger model (`gpt-oss-120b`) | A different model from the writer checks its work |
 
 Models are set in `agent/config.yaml`. Every call goes through `agent/llm_client.py`, which

@@ -37,4 +37,4 @@ norecursedirs = ["starter_kit", ".venv", "build", "dist"]
 
 [tool.ruff]
 line-length = 100
-exclude = ["starter_kit", ".venv", "data/build_datasets.py"]
+exclude = ["starter_kit", ".venv"]

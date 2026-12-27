@@ -77,9 +77,11 @@ def _post(provider: dict[str, str], payload: dict[str, Any]) -> dict[str, Any]:
             if response.status_code == 200:
                 return response.json()
             problem = f"HTTP {response.status_code}: {response.text[:300]}"
+            # A request above the per-minute limit also gets a 429, but waiting never helps.
+            too_large = "request too large" in response.text.lower()
             # Groq answers 400 json_validate_failed when a sampled reply breaks the schema.
             retryable = (
-                response.status_code == 429
+                (response.status_code == 429 and not too_large)
                 or response.status_code >= 500
                 or "json_validate_failed" in response.text
             )

@@ -52,7 +52,8 @@ class Runner:
             state = self.graph.invoke(graph_input, self._config(run_id))
         except LLMError as error:
             log.warning("run %s: model error: %s", run_id, error)
-            message = "The daily model quota is used up." if "429" in str(error) else "The model did not respond."
+            quota = "429" in str(error) and "request too large" not in str(error).lower()
+            message = "The daily model quota is used up." if quota else "The model did not respond."
             self.store.finish_run(run_id, "failed", f"{message} You can retry later.")
         except MarketplaceError as error:
             log.warning("run %s: marketplace error: %s", run_id, error)

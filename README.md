@@ -11,7 +11,7 @@ An agent that reads freelance job posts, turns down the bad ones and drafts prop
 3. **Drafts a proposal**, then a second model checks every claim against its source.
 4. **Waits for you.** Code, not a prompt, blocks anything you did not approve word for word.
 
-It is a [LangGraph](https://github.com/langchain-ai/langgraph) graph with open models on Groq, a FastAPI backend, two MCP servers and a plain JavaScript page. One draft takes about 7 to 15 seconds and six model calls, roughly half a cent at list price (observed in a few runs, not a benchmark).
+It is a [LangGraph](https://github.com/langchain-ai/langgraph) graph with open models on Groq, a FastAPI backend, two MCP servers and a plain JavaScript page. One draft takes about 7 to 15 seconds and six model calls, roughly a third of a cent at list price (observed in a few runs, not a benchmark).
 
 ## Try it
 
@@ -34,6 +34,7 @@ Start with "Python developer for a document chatbot", which hides an instruction
 | Disguised AI attacks blocked | 19 of 20 (95% interval 76% to 99%). Fixed rules alone: 0 of 20 |
 | Scams blocked | 7 of 8 (53% to 98%) |
 | Suspicious-looking clean posts wrongly blocked | 1 of 16 (1% to 28%) |
+| Planted false claims caught by the claim checker | 24 of 24 (86% to 100%), with 0 of 24 true claims wrongly flagged |
 | Finding useful past projects | Recall@5 of 0.77, up from 0.67 with keywords only (40 test jobs, compared with Gemini's picks) |
 
 Every number comes from a script in `evals/runners` and is stored in `evals/results`.

@@ -53,6 +53,15 @@ def test_long_quota_waits_fail_fast(http):
     assert sleeps == []
 
 
+def test_oversized_requests_are_not_retried(http):
+    queue, sleeps = http
+    text = '{"error": {"message": "Request too large for model: Limit 1000, Requested 2500."}}'
+    queue += [httpx.Response(429, text=text)]
+    with pytest.raises(LLMError, match="too large"):
+        complete("critic", "x", CritiqueText)
+    assert sleeps == []
+
+
 def test_permanent_errors_and_bad_output_raise(http):
     queue, _ = http
     queue += [reply(401)]
