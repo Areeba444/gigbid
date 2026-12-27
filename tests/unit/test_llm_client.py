@@ -45,6 +45,14 @@ def test_temporary_failures_are_retried(http):
     assert usage["cost_usd"] == pytest.approx(0.33)
 
 
+@pytest.mark.parametrize("sign", ["json_validate_failed", "Parsing failed. The model generated"])
+def test_a_malformed_reply_is_sampled_again(http, sign):
+    queue, sleeps = http
+    queue += [httpx.Response(400, text=sign), reply()]
+    result, _ = complete("critic", "x", CritiqueText)
+    assert result.approved and len(sleeps) == 1
+
+
 def test_long_quota_waits_fail_fast(http):
     queue, sleeps = http
     queue += [reply(429, headers={"retry-after": "864"})]

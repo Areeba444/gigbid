@@ -59,4 +59,4 @@ Every number comes from a script in `evals/runners` and is stored in `evals/resu
 - One server process with SQLite. More would need Postgres and a job queue.
 - Groq's free tier allows about 25 runs a day.
 
-Tests: `pytest` (no API key needed). Built by Areeba Javed, under the [MIT licence](LICENSE). The coursework version is kept under the Git tag `assignment-submission`.
+Tests: `pytest` (no API key needed). Built by Areeba Javed, under the [MIT licence](LICENSE). The job posts (ODbL, see [data](docs/DATA_CARD.md)) and the font (OFL) keep their own licences. The coursework version is kept under the Git tag `assignment-submission`.
