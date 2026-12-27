@@ -5,7 +5,7 @@ demo. Then I audited it with an AI coding assistant, and most of it was not real
 
 | What it claimed | What the code did | What it does now |
 | :--- | :--- | :--- |
-| Multi-agent LLM system | Never called a model. The writer was one template | Six schema-checked model calls per draft, with cost recorded |
+| Multi-agent LLM system | Never called a model. The writer was one template | Six or more schema-checked model calls per draft, with cost recorded |
 | Parallel LangGraph graph | Crashed at the parallel step. The page replayed a script | The page streams the real graph and resumes real approvals |
 | Human approval | "Reject" still submitted, because of a misspelled status | Approval covers one exact text and price, checked in code |
 | 94% decision accuracy | 70%, and 62.5% without repeated jobs | Withdrawn. The new test uses real posts and reports agreement with another model, not accuracy |
@@ -45,6 +45,16 @@ I left these unfixed, because tuning on them would use up the held-out set.
   drops any claim that is not in the proposal.
 - **A failed submission could not be retried.** Now the run stops at that step, and a retry reuses the same key,
   so it can't pay twice.
+
+- **The model wrote internal project IDs into a letter**, although its prompt forbids it. Code now removes them.
+
+## The comparison that did not flatter the design
+
+I tested the graph against one prompt. Its checks paid off: none of its 21 letters had an unsupported claim, against 4 of 21
+for the prompt. One of those turned a page score of 38 into a load time of "0.38 s". But the prompt agreed with
+Gemini's bid decisions more often, 25 of 30 against 20, at about a third of the cost. Neither gap is statistically clear.
+
+I have not tuned the decision step on these jobs, because then they could no longer test it.
 
 ## What I took from it
 

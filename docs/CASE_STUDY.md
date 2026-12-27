@@ -17,7 +17,7 @@ highlighted and linked to the project that proves it, so review means checking, 
 
 ## What it costs to run
 
-About a third of a cent of model use and 7 to 15 seconds per draft, observed in a few runs. A rejected post costs less, because the work stops early.
+Under one cent of model use and roughly 15 to 50 seconds per draft, observed in a few runs. A rejected post costs less, because the work stops early.
 
 ## Choices a client would ask about
 
@@ -37,4 +37,4 @@ About a third of a cent of model use and 7 to 15 seconds per draft, observed in 
 
 ## What I can't claim
 
-It has not been used by real freelancers, so there is no evidence that it saves time or wins work. That is what step 3 is for.
+Its bid decisions are not yet better than a single prompt's, so treat them as a suggestion. It has not been used by real freelancers, so there is no evidence that it saves time or wins work. That is what step 3 is for.

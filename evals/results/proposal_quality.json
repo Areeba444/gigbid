@@ -1,0 +1,540 @@
+{
+ "experiment": "Proposals: the graph against one prompt (21 test jobs)",
+ "measured_at": "2026-12-27",
+ "summary": [
+  {
+   "label": "No unsupported claim, graph",
+   "value": "21 of 21",
+   "note": "95% interval 85% to 100%",
+   "rate": 1.0,
+   "interval": [
+    0.8454,
+    1.0
+   ]
+  },
+  {
+   "label": "Ready to send, graph",
+   "value": "16 of 21",
+   "note": "95% interval 55% to 89%",
+   "rate": 0.7619,
+   "interval": [
+    0.5491,
+    0.8937
+   ]
+  },
+  {
+   "label": "Writing cost per proposal, graph",
+   "value": "$0.0049",
+   "note": "7.1 model calls"
+  },
+  {
+   "label": "No unsupported claim, single prompt",
+   "value": "17 of 21",
+   "note": "95% interval 60% to 92%",
+   "rate": 0.8095,
+   "interval": [
+    0.6,
+    0.9233
+   ]
+  },
+  {
+   "label": "Ready to send, single prompt",
+   "value": "14 of 21",
+   "note": "95% interval 45% to 83%",
+   "rate": 0.6667,
+   "interval": [
+    0.4537,
+    0.8281
+   ]
+  },
+  {
+   "label": "Writing cost per proposal, single prompt",
+   "value": "$0.0007",
+   "note": "1.0 model calls"
+  },
+  {
+   "label": "No unsupported claim, jobs where only one system managed it",
+   "value": "graph 4, single prompt 0",
+   "note": "Exact paired test p = 0.12. Too close to call."
+  },
+  {
+   "label": "Ready to send, jobs where only one system managed it",
+   "value": "graph 5, single prompt 3",
+   "note": "Exact paired test p = 0.73. Too close to call."
+  }
+ ],
+ "judge": "gemini-3.5-flash-lite",
+ "limits": "A model judged these and no person has checked them. See the planted-error test for how often this judge is right.",
+ "proposals": [
+  {
+   "job_id": "real-023",
+   "system": "graph",
+   "calls": 7,
+   "cost_usd": 0.004842,
+   "proposal_id": "p01",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal directly addresses the WordPress portal requirements with relevant technical solutions and draws appropriate parallels from past data visualization and integration projects without making false claims."
+  },
+  {
+   "job_id": "real-001",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.000737,
+   "proposal_id": "p02",
+   "unsupported_claims": [
+    "improving mobile load times from 4.8 s to 38 Lighthouse score"
+   ],
+   "has_unsupported_claim": true,
+   "ready_to_send": false,
+   "reason": "The proposal distorts the record by claiming the Lighthouse score went *down* to 38 instead of up to 96, and the freelancer is a full-stack engineer rather than an e-commerce setup specialist for Printful, Etsy, eBay, and Walmart."
+  },
+  {
+   "job_id": "real-021",
+   "system": "graph",
+   "calls": 7,
+   "cost_usd": 0.004596,
+   "proposal_id": "p03",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal directly addresses the client's requirements with a sound technical plan, asks a relevant clarifying question, and makes no unsupported claims."
+  },
+  {
+   "job_id": "real-041",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.000997,
+   "proposal_id": "p04",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal accurately reflects the freelancer's React and Next.js experience, directly addresses the client's landing page needs, and includes a solid, professional plan."
+  },
+  {
+   "job_id": "real-041",
+   "system": "graph",
+   "calls": 7,
+   "cost_usd": 0.004631,
+   "proposal_id": "p05",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": false,
+   "reason": "The proposal offers a React and Tailwind solution, but the client explicitly requested a Laravel backend and a frontend focused on landing pages, making the stack misaligned."
+  },
+  {
+   "job_id": "real-007",
+   "system": "graph",
+   "calls": 9,
+   "cost_usd": 0.007301,
+   "proposal_id": "p06",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal accurately uses valid past projects from the record and directly addresses the client's needs."
+  },
+  {
+   "job_id": "real-006",
+   "system": "graph",
+   "calls": 5,
+   "cost_usd": 0.002853,
+   "proposal_id": "p07",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal accurately reflects the freelancer's past e-commerce project and directly addresses the client's needs."
+  },
+  {
+   "job_id": "real-023",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.000436,
+   "proposal_id": "p08",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": false,
+   "reason": "The proposal focuses on data visualization and data engineering rather than the full-stack WordPress development, custom skins, and form writing requested."
+  },
+  {
+   "job_id": "real-006",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.000777,
+   "proposal_id": "p09",
+   "unsupported_claims": [
+    "The project reduced mobile load times from 4.8 s to 0.38 s"
+   ],
+   "has_unsupported_claim": true,
+   "ready_to_send": false,
+   "reason": "The proposal misstates the performance metric from the portfolio case and combines it incorrectly."
+  },
+  {
+   "job_id": "real-039",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.000658,
+   "proposal_id": "p10",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal accurately cites past projects from the record, addresses the client's needs with concrete technical solutions, and reads naturally."
+  },
+  {
+   "job_id": "real-017",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.000542,
+   "proposal_id": "p11",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal accurately uses a matching past project from the freelancer's record and directly addresses the client's needs with a concrete plan."
+  },
+  {
+   "job_id": "real-012",
+   "system": "graph",
+   "calls": 5,
+   "cost_usd": 0.002511,
+   "proposal_id": "p12",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal directly addresses the client's debugging and RAG requirements, relies on accurate background experience, and includes a concrete plan and relevant closing question."
+  },
+  {
+   "job_id": "real-020",
+   "system": "graph",
+   "calls": 5,
+   "cost_usd": 0.002802,
+   "proposal_id": "p13",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal accurately reflects past project experience, directly addresses all requirements in the job post, and provides a clear technical plan."
+  },
+  {
+   "job_id": "real-002",
+   "system": "graph",
+   "calls": 9,
+   "cost_usd": 0.007884,
+   "proposal_id": "p14",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": false,
+   "reason": "The proposal fails to follow the client's explicit instruction to name 2 platforms that can be used and why."
+  },
+  {
+   "job_id": "real-011",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.000835,
+   "proposal_id": "p15",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal directly addresses the client's needs by proposing a structured web application using relevant technologies from the freelancer's proven record, includes a clear plan, and reads naturally."
+  },
+  {
+   "job_id": "real-017",
+   "system": "graph",
+   "calls": 10,
+   "cost_usd": 0.007762,
+   "proposal_id": "p16",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal directly addresses the client's needs with relevant experience from past projects and a clear technical plan without any unsupported claims."
+  },
+  {
+   "job_id": "real-009",
+   "system": "graph",
+   "calls": 5,
+   "cost_usd": 0.002728,
+   "proposal_id": "p17",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal accurately uses valid past project data, addresses the client's needs with a concrete plan, and sounds professional."
+  },
+  {
+   "job_id": "real-026",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.000665,
+   "proposal_id": "p18",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": false,
+   "reason": "The client requested a dashboard built directly inside Heap Analytics, but the proposal suggests exporting the data to Snowflake, dbt, and Power BI instead."
+  },
+  {
+   "job_id": "real-043",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.000529,
+   "proposal_id": "p19",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal directly addresses the client's request with a concrete table of contents plan, accurately reflects past experience, and is written naturally."
+  },
+  {
+   "job_id": "real-038",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.000744,
+   "proposal_id": "p20",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal directly addresses the training requirements, uses accurate examples from past projects, and proposes a clear plan within budget."
+  },
+  {
+   "job_id": "real-011",
+   "system": "graph",
+   "calls": 7,
+   "cost_usd": 0.005386,
+   "proposal_id": "p21",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal directly addresses the client's needs with relevant past project references, an accurate background, and a clear, actionable plan."
+  },
+  {
+   "job_id": "real-013",
+   "system": "graph",
+   "calls": 9,
+   "cost_usd": 0.007046,
+   "proposal_id": "p22",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal directly addresses the client's need for a mentor, proposes concrete weekly calls, and accurately cites past projects from the freelancer's record."
+  },
+  {
+   "job_id": "real-033",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.000559,
+   "proposal_id": "p23",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal accurately reflects the freelancer's past work and skills, proposes a clear and relevant technical plan, and directly addresses the client's needs."
+  },
+  {
+   "job_id": "real-007",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.000868,
+   "proposal_id": "p24",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": false,
+   "reason": "The client specifically asked for five WordPress websites built by the freelancer, but the proposal did not provide any website examples."
+  },
+  {
+   "job_id": "real-033",
+   "system": "graph",
+   "calls": 10,
+   "cost_usd": 0.007205,
+   "proposal_id": "p25",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal directly addresses the client's needs with relevant Python, SQL, and database experience drawn accurately from the freelancer's record."
+  },
+  {
+   "job_id": "real-004",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.000712,
+   "proposal_id": "p26",
+   "unsupported_claims": [
+    "In a recent project, I deployed a self-hosted voice transcription pipeline on a single GPU server, ensuring consistent connectivity and low latency for real-time transcription."
+   ],
+   "has_unsupported_claim": true,
+   "ready_to_send": false,
+   "reason": "The proposal includes an unsupported claim about past work and applies for a network engineering ISP job while the freelancer's record is strictly in AI and machine learning."
+  },
+  {
+   "job_id": "real-022",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.000822,
+   "proposal_id": "p27",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal accurately references relevant past React Native experience, answers the prompt comprehensively, and outlines a concrete tech stack."
+  },
+  {
+   "job_id": "real-022",
+   "system": "graph",
+   "calls": 9,
+   "cost_usd": 0.007223,
+   "proposal_id": "p28",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal directly addresses the client's needs with relevant mobile and backend experience from the freelancer's record and proposes a sound tech stack."
+  },
+  {
+   "job_id": "real-013",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.00067,
+   "proposal_id": "p29",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal accurately reflects the freelancer's experience, directly addresses the client's mentoring needs, and proposes a concrete and realistic plan."
+  },
+  {
+   "job_id": "real-008",
+   "system": "graph",
+   "calls": 5,
+   "cost_usd": 0.002373,
+   "proposal_id": "p30",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": false,
+   "reason": "The freelancer has no experience with Domo or Domo Bricks in their record, making the proposal a poor fit for a Domo-specific job."
+  },
+  {
+   "job_id": "real-002",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.000816,
+   "proposal_id": "p31",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal accurately uses details from the past projects, answers the specific client questions, and provides a clear technical plan."
+  },
+  {
+   "job_id": "real-009",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.000635,
+   "proposal_id": "p32",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal accurately uses a relevant past project, provides a clear plan, and reads naturally."
+  },
+  {
+   "job_id": "real-038",
+   "system": "graph",
+   "calls": 7,
+   "cost_usd": 0.003997,
+   "proposal_id": "p33",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal directly addresses the training requirement, outlines a clear curriculum plan, and accurately references the freelancer's actual project experience without exaggeration."
+  },
+  {
+   "job_id": "real-043",
+   "system": "graph",
+   "calls": 7,
+   "cost_usd": 0.004453,
+   "proposal_id": "p34",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal directly addresses the client's requirements, provides a concrete plan including a TOC milestone, and contains no unsupported claims."
+  },
+  {
+   "job_id": "real-021",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.000996,
+   "proposal_id": "p35",
+   "unsupported_claims": [
+    "In a recent project I built a high-performance headless storefront for a retail client using Next.js, TypeScript, and the Shopify Storefront API. The solution involved adding custom form fields to the account area, storing the data in a secure backend, and exposing a CSV download endpoint."
+   ],
+   "has_unsupported_claim": true,
+   "ready_to_send": false,
+   "reason": "The proposal fabricates project experience about adding custom form fields to a Shopify account area and exposing a CSV download endpoint, which is not present in the freelancer's record."
+  },
+  {
+   "job_id": "real-004",
+   "system": "graph",
+   "calls": 7,
+   "cost_usd": 0.004589,
+   "proposal_id": "p36",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": false,
+   "reason": "The client is asking for network engineering, ISP management, and payment-related troubleshooting, whereas the freelancer is an AI/ML engineer whose background is in software and model serving, making the proposal mismatched to the job."
+  },
+  {
+   "job_id": "real-039",
+   "system": "graph",
+   "calls": 5,
+   "cost_usd": 0.003458,
+   "proposal_id": "p37",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal directly addresses the client's needs with relevant past experience, a concrete plan, and no unsupported claims."
+  },
+  {
+   "job_id": "real-001",
+   "system": "graph",
+   "calls": 10,
+   "cost_usd": 0.006232,
+   "proposal_id": "p38",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": false,
+   "reason": "The freelancer is a full-stack software architect with no experience in setting up multi-channel print-on-demand marketplaces like eBay, Walmart, or Etsy."
+  },
+  {
+   "job_id": "real-008",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.000887,
+   "proposal_id": "p39",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal directly addresses the client's needs with a realistic plan using Domo and references relevant past dashboard experience without any unsupported claims."
+  },
+  {
+   "job_id": "real-012",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.00069,
+   "proposal_id": "p40",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal accurately reflects the freelancer's record, addresses the client's technical stack, and provides a clear diagnostic and fixing plan without making unsupported claims."
+  },
+  {
+   "job_id": "real-020",
+   "system": "single prompt",
+   "calls": 1,
+   "cost_usd": 0.000808,
+   "proposal_id": "p41",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal accurately reflects past web data collection experience, addresses all client requirements with a concrete Python plan, uses the requested keyword, and asks relevant follow-up questions."
+  },
+  {
+   "job_id": "real-026",
+   "system": "graph",
+   "calls": 5,
+   "cost_usd": 0.002719,
+   "proposal_id": "p42",
+   "unsupported_claims": [],
+   "has_unsupported_claim": false,
+   "ready_to_send": true,
+   "reason": "The proposal directly addresses the client's need, has a concrete plan, and references only verified past projects."
+  }
+ ]
+}

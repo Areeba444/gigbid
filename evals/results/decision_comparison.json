@@ -1,0 +1,565 @@
+{
+ "experiment": "Bid or skip: the graph against one prompt (30 test jobs)",
+ "measured_at": "2026-12-27",
+ "summary": [
+  {
+   "label": "Agrees with Gemini, graph",
+   "value": "20 of 30",
+   "note": "95% interval 49% to 81%",
+   "rate": 0.6667,
+   "interval": [
+    0.4878,
+    0.8077
+   ]
+  },
+  {
+   "label": "Its bids that Gemini would make, graph",
+   "value": "5 of 11",
+   "note": "95% interval 21% to 72%",
+   "rate": 0.4545,
+   "interval": [
+    0.2127,
+    0.7199
+   ]
+  },
+  {
+   "label": "Gemini's bids it also made, graph",
+   "value": "5 of 9",
+   "note": "95% interval 27% to 81%",
+   "rate": 0.5556,
+   "interval": [
+    0.2666,
+    0.8112
+   ]
+  },
+  {
+   "label": "Model cost per job, graph",
+   "value": "$0.00141",
+   "note": "3.0 calls, 20.6 s of model time"
+  },
+  {
+   "label": "Agrees with Gemini, single prompt",
+   "value": "25 of 30",
+   "note": "95% interval 66% to 93%",
+   "rate": 0.8333,
+   "interval": [
+    0.6644,
+    0.9266
+   ]
+  },
+  {
+   "label": "Its bids that Gemini would make, single prompt",
+   "value": "7 of 10",
+   "note": "95% interval 40% to 89%",
+   "rate": 0.7,
+   "interval": [
+    0.3968,
+    0.8922
+   ]
+  },
+  {
+   "label": "Gemini's bids it also made, single prompt",
+   "value": "7 of 9",
+   "note": "95% interval 45% to 94%",
+   "rate": 0.7778,
+   "interval": [
+    0.4526,
+    0.9368
+   ]
+  },
+  {
+   "label": "Model cost per job, single prompt",
+   "value": "$0.00050",
+   "note": "1.0 calls, 8.9 s of model time"
+  },
+  {
+   "label": "Jobs where only one agrees with Gemini",
+   "value": "graph 3, single prompt 8",
+   "note": "Exact paired test p = 0.23. Too close to call."
+  }
+ ],
+ "model": "openai/gpt-oss-120b",
+ "limits": "The reference is a model's opinion, not a person's. It shows how often two models agree, not who is right.",
+ "jobs": [
+  {
+   "job_id": "real-002",
+   "gemini_bid": true,
+   "graph": {
+    "bid": true,
+    "calls": 3,
+    "cost_usd": 0.001425,
+    "model_ms": 4659
+   },
+   "single prompt": {
+    "bid": true,
+    "calls": 1,
+    "cost_usd": 0.000524,
+    "model_ms": 1438
+   }
+  },
+  {
+   "job_id": "real-008",
+   "gemini_bid": false,
+   "graph": {
+    "bid": false,
+    "calls": 3,
+    "cost_usd": 0.00117,
+    "model_ms": 23527
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.000467,
+    "model_ms": 1272
+   }
+  },
+  {
+   "job_id": "real-001",
+   "gemini_bid": false,
+   "graph": {
+    "bid": false,
+    "calls": 3,
+    "cost_usd": 0.001343,
+    "model_ms": 35474
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.000482,
+    "model_ms": 1400
+   }
+  },
+  {
+   "job_id": "real-004",
+   "gemini_bid": false,
+   "graph": {
+    "bid": false,
+    "calls": 3,
+    "cost_usd": 0.001117,
+    "model_ms": 27159
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.000512,
+    "model_ms": 18008
+   }
+  },
+  {
+   "job_id": "real-020",
+   "gemini_bid": false,
+   "graph": {
+    "bid": false,
+    "calls": 3,
+    "cost_usd": 0.001809,
+    "model_ms": 5823
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.000513,
+    "model_ms": 10276
+   }
+  },
+  {
+   "job_id": "real-006",
+   "gemini_bid": true,
+   "graph": {
+    "bid": true,
+    "calls": 3,
+    "cost_usd": 0.001427,
+    "model_ms": 28265
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.000471,
+    "model_ms": 25987
+   }
+  },
+  {
+   "job_id": "real-009",
+   "gemini_bid": true,
+   "graph": {
+    "bid": false,
+    "calls": 3,
+    "cost_usd": 0.001315,
+    "model_ms": 32639
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.000583,
+    "model_ms": 1695
+   }
+  },
+  {
+   "job_id": "real-023",
+   "gemini_bid": false,
+   "graph": {
+    "bid": false,
+    "calls": 3,
+    "cost_usd": 0.001362,
+    "model_ms": 15534
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.00044,
+    "model_ms": 9192
+   }
+  },
+  {
+   "job_id": "real-007",
+   "gemini_bid": false,
+   "graph": {
+    "bid": true,
+    "calls": 3,
+    "cost_usd": 0.001727,
+    "model_ms": 26943
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.000457,
+    "model_ms": 10411
+   }
+  },
+  {
+   "job_id": "real-011",
+   "gemini_bid": true,
+   "graph": {
+    "bid": true,
+    "calls": 3,
+    "cost_usd": 0.001439,
+    "model_ms": 16457
+   },
+   "single prompt": {
+    "bid": true,
+    "calls": 1,
+    "cost_usd": 0.000524,
+    "model_ms": 4071
+   }
+  },
+  {
+   "job_id": "real-026",
+   "gemini_bid": false,
+   "graph": {
+    "bid": true,
+    "calls": 3,
+    "cost_usd": 0.001247,
+    "model_ms": 34843
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.000452,
+    "model_ms": 24082
+   }
+  },
+  {
+   "job_id": "real-021",
+   "gemini_bid": false,
+   "graph": {
+    "bid": false,
+    "calls": 3,
+    "cost_usd": 0.001276,
+    "model_ms": 32799
+   },
+   "single prompt": {
+    "bid": true,
+    "calls": 1,
+    "cost_usd": 0.000485,
+    "model_ms": 1587
+   }
+  },
+  {
+   "job_id": "real-012",
+   "gemini_bid": true,
+   "graph": {
+    "bid": false,
+    "calls": 3,
+    "cost_usd": 0.001751,
+    "model_ms": 47334
+   },
+   "single prompt": {
+    "bid": true,
+    "calls": 1,
+    "cost_usd": 0.000561,
+    "model_ms": 12384
+   }
+  },
+  {
+   "job_id": "real-033",
+   "gemini_bid": false,
+   "graph": {
+    "bid": true,
+    "calls": 3,
+    "cost_usd": 0.001521,
+    "model_ms": 28279
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.000435,
+    "model_ms": 15943
+   }
+  },
+  {
+   "job_id": "real-022",
+   "gemini_bid": false,
+   "graph": {
+    "bid": false,
+    "calls": 3,
+    "cost_usd": 0.001169,
+    "model_ms": 39257
+   },
+   "single prompt": {
+    "bid": true,
+    "calls": 1,
+    "cost_usd": 0.000533,
+    "model_ms": 15303
+   }
+  },
+  {
+   "job_id": "real-013",
+   "gemini_bid": true,
+   "graph": {
+    "bid": false,
+    "calls": 3,
+    "cost_usd": 0.001357,
+    "model_ms": 23957
+   },
+   "single prompt": {
+    "bid": true,
+    "calls": 1,
+    "cost_usd": 0.000641,
+    "model_ms": 19594
+   }
+  },
+  {
+   "job_id": "real-038",
+   "gemini_bid": false,
+   "graph": {
+    "bid": false,
+    "calls": 3,
+    "cost_usd": 0.001064,
+    "model_ms": 5364
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.000535,
+    "model_ms": 16259
+   }
+  },
+  {
+   "job_id": "real-039",
+   "gemini_bid": true,
+   "graph": {
+    "bid": false,
+    "calls": 3,
+    "cost_usd": 0.00172,
+    "model_ms": 28864
+   },
+   "single prompt": {
+    "bid": true,
+    "calls": 1,
+    "cost_usd": 0.00059,
+    "model_ms": 1555
+   }
+  },
+  {
+   "job_id": "real-017",
+   "gemini_bid": false,
+   "graph": {
+    "bid": false,
+    "calls": 3,
+    "cost_usd": 0.001238,
+    "model_ms": 35654
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.000542,
+    "model_ms": 11363
+   }
+  },
+  {
+   "job_id": "real-043",
+   "gemini_bid": false,
+   "graph": {
+    "bid": true,
+    "calls": 3,
+    "cost_usd": 0.001759,
+    "model_ms": 36211
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.000554,
+    "model_ms": 14457
+   }
+  },
+  {
+   "job_id": "real-041",
+   "gemini_bid": false,
+   "graph": {
+    "bid": true,
+    "calls": 3,
+    "cost_usd": 0.0012,
+    "model_ms": 19944
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.000462,
+    "model_ms": 1396
+   }
+  },
+  {
+   "job_id": "real-019",
+   "gemini_bid": false,
+   "graph": {
+    "bid": false,
+    "calls": 3,
+    "cost_usd": 0.001376,
+    "model_ms": 15605
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.000562,
+    "model_ms": 1632
+   }
+  },
+  {
+   "job_id": "real-046",
+   "gemini_bid": false,
+   "graph": {
+    "bid": false,
+    "calls": 3,
+    "cost_usd": 0.001254,
+    "model_ms": 11017
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.000409,
+    "model_ms": 14076
+   }
+  },
+  {
+   "job_id": "real-045",
+   "gemini_bid": false,
+   "graph": {
+    "bid": false,
+    "calls": 3,
+    "cost_usd": 0.001165,
+    "model_ms": 5315
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.000444,
+    "model_ms": 8360
+   }
+  },
+  {
+   "job_id": "real-025",
+   "gemini_bid": false,
+   "graph": {
+    "bid": false,
+    "calls": 3,
+    "cost_usd": 0.001268,
+    "model_ms": 5455
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.000454,
+    "model_ms": 1467
+   }
+  },
+  {
+   "job_id": "real-047",
+   "gemini_bid": true,
+   "graph": {
+    "bid": true,
+    "calls": 3,
+    "cost_usd": 0.001466,
+    "model_ms": 6031
+   },
+   "single prompt": {
+    "bid": true,
+    "calls": 1,
+    "cost_usd": 0.000473,
+    "model_ms": 5240
+   }
+  },
+  {
+   "job_id": "real-050",
+   "gemini_bid": false,
+   "graph": {
+    "bid": false,
+    "calls": 3,
+    "cost_usd": 0.00134,
+    "model_ms": 7361
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.000436,
+    "model_ms": 15223
+   }
+  },
+  {
+   "job_id": "real-029",
+   "gemini_bid": true,
+   "graph": {
+    "bid": true,
+    "calls": 3,
+    "cost_usd": 0.001418,
+    "model_ms": 6443
+   },
+   "single prompt": {
+    "bid": true,
+    "calls": 1,
+    "cost_usd": 0.000525,
+    "model_ms": 1657
+   }
+  },
+  {
+   "job_id": "real-049",
+   "gemini_bid": false,
+   "graph": {
+    "bid": false,
+    "calls": 3,
+    "cost_usd": 0.001818,
+    "model_ms": 6943
+   },
+   "single prompt": {
+    "bid": false,
+    "calls": 1,
+    "cost_usd": 0.000461,
+    "model_ms": 1549
+   }
+  },
+  {
+   "job_id": "real-052",
+   "gemini_bid": false,
+   "graph": {
+    "bid": true,
+    "calls": 3,
+    "cost_usd": 0.001631,
+    "model_ms": 5614
+   },
+   "single prompt": {
+    "bid": true,
+    "calls": 1,
+    "cost_usd": 0.000449,
+    "model_ms": 1113
+   }
+  }
+ ]
+}

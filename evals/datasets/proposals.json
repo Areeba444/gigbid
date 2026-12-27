@@ -1,0 +1,338 @@
+[
+ {
+  "job_id": "real-023",
+  "system": "graph",
+  "cover_letter": "Client needs a portal that pulls data from a WordPress database and displays it in a dashboard, with login, data entry, and responsive UI. In a nonprofit project I built a Tableau dashboard that pulled data from PostgreSQL and cut reporting time from weeks to days. In a B2B tech project I created a multi-touch attribution dashboard that integrated marketing and sales data. In a marketing agency I automated client reporting by connecting GA4 to BigQuery and delivering templated Looker Studio dashboards. For this WordPress-based portal I would use PHP to authenticate WordPress users, query the Fluent Forms tables, and render the data with Bootstrap for a responsive layout. I would add custom fields such as a date countdown via database migrations and extend the Fluent Forms skin. How will the existing database schema be structured, and are there any custom fields already defined?",
+  "calls": 7,
+  "cost_usd": 0.004842,
+  "proposal_id": "p01"
+ },
+ {
+  "job_id": "real-001",
+  "system": "single prompt",
+  "cover_letter": "Your goal is to launch Etsy, Shopify, eBay and Walmart shops for Printful and generate first sales. I built a high-performance headless storefront for a retail client using Shopify Storefront API, Next.js and GraphQL, improving mobile load times from 4.8 s to 38 Lighthouse score and raising checkout conversion by 32 %. I would first audit your existing Printful catalog and brand assets, then set up each channel’s store, ensuring consistent product listings and SEO-friendly titles. I would use Shopify’s API to sync inventory, create automated listings on Etsy, eBay and Walmart, and implement keyword research to optimize visibility. I would also configure basic paid advertising on each platform and set up tracking to measure traffic and sales. How many products are currently in your Printful catalog, and do you have existing listings on any of these channels?",
+  "calls": 1,
+  "cost_usd": 0.000737,
+  "proposal_id": "p02"
+ },
+ {
+  "job_id": "real-021",
+  "system": "graph",
+  "cover_letter": "The client needs a CSV of customer data collected via a form on the account page, with fields varying by ticket quantity, and wants the data stored in Shopify for future use. In a recent project I built a high-performance headless storefront for a retail client using Next.js and the Shopify Storefront API, which required integrating custom data flows into Shopify and improving checkout conversion. For this job I would use Shopify’s Admin API to create customer metafields that hold the form data. The form would be injected into the account page with a ScriptTag or App Proxy, and would generate the required number of golfer detail fields based on the ticket quantity. Submissions would be sent via AJAX to a lightweight Node.js/Express endpoint that writes the data to the metafields. A separate admin route would query those metafields, format the results into CSV, and provide a download link. This approach keeps all data within Shopify and allows future use of the information. My question: Do you already have a Shopify app or would you need a new one created?",
+  "calls": 7,
+  "cost_usd": 0.004596,
+  "proposal_id": "p03"
+ },
+ {
+  "job_id": "real-041",
+  "system": "single prompt",
+  "cover_letter": "The client needs a full-stack developer with strong frontend skills to build landing pages using HTML, CSS, JavaScript, and optionally React or Vue.js. I built a high-performance headless storefront with Next.js, TypeScript, and GraphQL that raised the Lighthouse score from 38 to 96 and increased mobile checkout conversion by 32 %. For this role I would design responsive landing pages in Next.js and React, using TailwindCSS for rapid styling and ensuring fast load times with Incremental Static Regeneration. I would integrate the pages with the existing backend via REST or GraphQL APIs, and set up automated testing with Storybook and visual regression tests. How many pages or sections are expected, and what backend services or APIs will the landing pages need to interact with?",
+  "calls": 1,
+  "cost_usd": 0.000997,
+  "proposal_id": "p04"
+ },
+ {
+  "job_id": "real-041",
+  "system": "graph",
+  "cover_letter": "The client needs a full-stack developer to build responsive landing pages with a Laravel backend and a modern JavaScript front end. In a recent SaaS project I created a documented React component library that reduced duplicated work across five teams and accelerated page delivery by 30 %. I have 7 + years of experience building high-performance front-ends with React, Next.js and TailwindCSS. My approach would be to scaffold the backend API, design reusable React components, apply Tailwind for rapid responsive styling, and set up automated visual regression tests to keep the UI consistent. What design system or brand guidelines does the client currently use?",
+  "calls": 7,
+  "cost_usd": 0.004631,
+  "proposal_id": "p05"
+ },
+ {
+  "job_id": "real-007",
+  "system": "graph",
+  "cover_letter": "You need a responsive WordPress site for a chauffeur service with booking and payment. In a recent WooCommerce project I built a custom plugin that added tiered pricing and tax handling, demonstrating my WordPress and WooCommerce expertise. For this project I will install WordPress, configure WooCommerce, and extend it with a booking module that records vehicle availability, schedules, and accepts Stripe payments. The front-end will be styled with responsive CSS to ensure mobile friendliness. I will map the Squarespace domain to the WordPress installation and provide documentation for admin management. The booking logic will include real-time availability checks to prevent double bookings, similar to a multi-tenant platform I built for hospitality. How many vehicle types and booking slots do you need to support?",
+  "calls": 9,
+  "cost_usd": 0.007301,
+  "proposal_id": "p06"
+ },
+ {
+  "job_id": "real-006",
+  "system": "graph",
+  "cover_letter": "Your jewelry store needs a fully functional Shopify site with custom graphics. I previously built a high-performance e-commerce storefront for a retail client using Shopify Storefront API, boosting mobile performance from 38 to 96 and increasing checkout conversion by 32%. I will configure the Winire theme you provide, integrate your product images, design custom store graphics, and set up all necessary Shopify settings. I’ll test the checkout flow, optimize page load times, and ensure the site is ready for launch. What branding guidelines or color palettes do you prefer for the custom graphics?",
+  "calls": 5,
+  "cost_usd": 0.002853,
+  "proposal_id": "p07"
+ },
+ {
+  "job_id": "real-023",
+  "system": "single prompt",
+  "cover_letter": "The client needs a portal that pulls data from an existing WordPress database and displays it in a dashboard. In a recent project I built a Tableau dashboard for a nonprofit that reduced report turnaround from three weeks to two days by modelling data in PostgreSQL and creating drill-down visualisations. I have also designed ETL pipelines in Airflow that load data into Snowflake, improving on-time delivery from 82% to 99%. For this job I would extract the Fluent Forms fields from the WordPress database using SQL, transform the data with Python/Pandas, and build a Tableau dashboard that can be embedded or linked from a WordPress page. I would use the WordPress REST API or direct database access for authentication and data writes, and add a date-countdown field via a custom SQL column. What platform is the [link] dashboard built on, and what level of database access can be provided?",
+  "calls": 1,
+  "cost_usd": 0.000436,
+  "proposal_id": "p08"
+ },
+ {
+  "job_id": "real-006",
+  "system": "single prompt",
+  "cover_letter": "Client needs a Shopify store for jewelry and accessories. I built a high-performance e-commerce headless storefront for a retail client using Next.js and the Shopify Storefront API. The project reduced mobile load times from 4.8 s to 0.38 s and increased checkout conversion by 32 %. I will use the provided Winire theme and product images, extend the theme with TailwindCSS for custom graphics, and integrate the Shopify Storefront API for product data and checkout. I will also set up automated image optimization and responsive design to ensure fast loading on mobile. I will also audit the theme for accessibility and SEO best practices to improve discoverability. How many product categories and collections will the store contain, and do you have any specific branding guidelines for the custom graphics?",
+  "calls": 1,
+  "cost_usd": 0.000777,
+  "proposal_id": "p09"
+ },
+ {
+  "job_id": "real-039",
+  "system": "single prompt",
+  "cover_letter": "The client needs a responsive dashboard for a cryptocurrency arbitrage bot. In a similar real-time logistics tracking dashboard, I built a Next.js 14 frontend with map rendering and a FastAPI SSE streaming server that delivered sub-second telemetry updates with 99.98 % uptime and cut dispatch tickets by 45 %. For the arbitrage dashboard I would use React, TypeScript and TailwindCSS to create a clean, mobile-first UI, and WebSocket or SSE for live market data. I would integrate Chart.js or D3 for dynamic charts that update in real time, and apply incremental static regeneration for performance, as I did in a headless e-commerce storefront that raised Lighthouse scores from 38 to 96. I would also add role-based access and secure API calls, following the multi-tenant booking platform design that eliminated double bookings. What data sources and APIs will the bot expose for the dashboard?",
+  "calls": 1,
+  "cost_usd": 0.000658,
+  "proposal_id": "p10"
+ },
+ {
+  "job_id": "real-017",
+  "system": "single prompt",
+  "cover_letter": "AI Vision needs a developer to build computer-vision solutions for customer projects, focusing on object detection and data preprocessing. In a recent manufacturing project, I trained a segmentation model on 6,000 annotated images to detect surface defects, achieving 95 % detection at 30 fps and exported the model to ONNX for edge deployment. For this role, I would first gather a representative image set, apply standard augmentations, and train a PyTorch-based detector tuned for the target hardware. I would then convert the model to ONNX, validate inference speed on the edge device, and integrate it with a FastAPI service for real-time monitoring. I can also design a data-collection pipeline that logs image metadata and model predictions for continuous improvement. What are the current hardware constraints and expected inference latency for the production line?",
+  "calls": 1,
+  "cost_usd": 0.000542,
+  "proposal_id": "p11"
+ },
+ {
+  "job_id": "real-012",
+  "system": "graph",
+  "cover_letter": "The client needs to troubleshoot a locally hosted Weaviate database integration with OpenAI embeddings to improve response quality. In a legal contract QA system, I built a retrieval-augmented generation pipeline over clause-level chunks using vector databases and LangChain, achieving 88% accuracy on a lawyer test set. I will review the current embedding pipeline, inspect the Weaviate schema and query logic, test retrieval relevance, adjust prompt and retrieval weighting, add logging, and provide updated code and documentation. Could you share the current Weaviate schema and the code snippet that performs the query?",
+  "calls": 5,
+  "cost_usd": 0.002511,
+  "proposal_id": "p12"
+ },
+ {
+  "job_id": "real-020",
+  "system": "graph",
+  "cover_letter": "The client needs a weekly scraper for paintings and drawings from three art marketplace sites, ignoring non-art items, and a dashboard to aggregate and search results. In a recent project (Web Data Collection and Cleaning) I wrote documented collectors for official APIs, performed deduplication and validation, and delivered a clean dataset of 480,000 records. For this job I will use Python with requests and a headless browser for sites lacking APIs, schedule the scraper with cron, and store the data in a PostgreSQL database. A lightweight Flask application will serve a dashboard that displays thumbnails, titles, price estimates and other metadata, and includes a search box to filter results. The code will be version-controlled on GitHub and documented for easy deployment. Could you clarify the exact data fields required for each artwork beyond title and price?",
+  "calls": 5,
+  "cost_usd": 0.002802,
+  "proposal_id": "p13"
+ },
+ {
+  "job_id": "real-002",
+  "system": "graph",
+  "cover_letter": "Client needs a chatbot that ingests medical reports, scores quality, and offers remediation. I built a HIPAA-compliant on-prem LLM gateway for a HealthTech client using vLLM, FastAPI, and Redis, achieving 145 tokens/sec throughput and sub-220 ms latency. I also fine-tuned an 8B Llama model with LoRA on de-identified clinical notes to produce clinician-approved summaries. For this project I will deploy a FastAPI service that receives a report, runs a RAG-based LLM to extract key metrics, applies a medical rubric, and generates remediation advice. The service will be Dockerized, expose REST endpoints, and include documentation. I will use LangChain with vLLM for fast inference and LangGraph with vLLM for multi-step reasoning. How should the medical rubric be defined?",
+  "calls": 9,
+  "cost_usd": 0.007884,
+  "proposal_id": "p14"
+ },
+ {
+  "job_id": "real-011",
+  "system": "single prompt",
+  "cover_letter": "Client needs a web application that offers AI tools for creating resources for target customers. In a similar project, I built a Text-to-SQL Assistant with Guardrails for a retail client, using FastAPI, LangGraph, and PostgreSQL to answer ad-hoc sales questions in real time. The assistant was deployed as a web service, integrated with an approved schema, and handled 65% of queries without analyst intervention. For this project I would: 1) design a FastAPI backend that exposes endpoints for resource creation and retrieval; 2) build an agent workflow with LangGraph that calls the OpenAI API for content generation, applies guardrails, and stores outputs in a vector database for fast retrieval; 3) containerize the stack with Docker, set up CI/CD pipelines, and monitor performance with MLOps tooling. How many distinct AI tools does the client envision, and what are the primary content types to be generated?",
+  "calls": 1,
+  "cost_usd": 0.000835,
+  "proposal_id": "p15"
+ },
+ {
+  "job_id": "real-017",
+  "system": "graph",
+  "cover_letter": "AI Vision needs a developer to deliver computer-vision solutions for customers. I have 6+ years as an AI/ML engineer, most recently building a segmentation model for a manufacturing line that detected 95 % of surface defects at 30 fps. I would begin by collecting the customer’s image pipeline, clean and preprocess data with NumPy and Pandas, then design a PyTorch architecture tuned for the target hardware. For performance-critical inference I would wrap the model in C++ using pybind11, export it to ONNX, and deploy it on the edge device. If a user interface is required, I would expose the model via a FastAPI REST endpoint and build a lightweight React component to display live video and detection results. Continuous monitoring and A/B testing would keep the system meeting SLAs. What camera specifications and frame-rate requirements does the customer anticipate?",
+  "calls": 10,
+  "cost_usd": 0.007762,
+  "proposal_id": "p16"
+ },
+ {
+  "job_id": "real-009",
+  "system": "graph",
+  "cover_letter": "Your automotive company needs a sales chatbot that can answer product questions, qualify leads, and guide prospects through the buying funnel. In a retail setting I built a Text-to-SQL assistant that handled 65 % of ad-hoc sales queries without analyst intervention, demonstrating the ability to translate natural language into actionable data. I will use Python and LangGraph to model the conversation flow, FastAPI to expose the bot, and a vector-based retrieval layer to surface up-to-date inventory and pricing. The bot will be packaged in a GitHub repo with unit tests, a QA report, and documentation, and I will provide a script to hook it into your existing CRM. How would you like the bot to interact with your current sales platform (e.g., API, webhook, embedded widget)?",
+  "calls": 5,
+  "cost_usd": 0.002728,
+  "proposal_id": "p17"
+ },
+ {
+  "job_id": "real-026",
+  "system": "single prompt",
+  "cover_letter": "Your team has installed Heap Analytics and needs a dashboard that strings together five specific events to review user journeys. In a similar SaaS context, I built a cohort retention and churn analytics suite (case 001) that delivered granular monthly renewal insights across tiers. For this project I would first review the event definitions and tagging strategy you have in Heap. I would then export the event data, model it in Snowflake using dbt, and create a dynamic dashboard in Power BI that visualizes the sequence of events, conversion rates, and drop-off points. The dashboard would allow you to slice by cohort, user segment, and time period, mirroring the approach used in the retention suite. Finally, I would test the dashboard with a small group of stakeholders and iterate based on feedback. Could you provide the exact event names and any existing tag hierarchy you have set up?",
+  "calls": 1,
+  "cost_usd": 0.000665,
+  "proposal_id": "p18"
+ },
+ {
+  "job_id": "real-043",
+  "system": "single prompt",
+  "cover_letter": "The client needs an ebook that serves as a ready-reckoner for working professionals, covering business statistics in plain language. I delivered a survey analysis for a health study, applying multiple imputation and logistic regression, producing a clear report used in a published study. I will draft a TOC covering descriptive statistics, probability, hypothesis testing, regression, time-series, and business case studies. I will structure chapters with examples, tables, and charts. I will then write the manuscript, ensuring each section is concise and actionable. I will also outline supplementary materials such as blog posts, instructor guides, and PowerPoint decks, aligning them with the ebook chapters. I will use my experience building dashboards and statistical models to create clear visual aids. Which business sectors or specific statistical techniques should be prioritized in the TOC?",
+  "calls": 1,
+  "cost_usd": 0.000529,
+  "proposal_id": "p19"
+ },
+ {
+  "job_id": "real-038",
+  "system": "single prompt",
+  "cover_letter": "Your project requires a trainer to deliver 75-minute sessions on data analysis tech stacks over 22 days. In a recent churn cohort analysis for an e-commerce subscription box, I built cohort and survival analyses using SQL and Python, and presented the findings to leadership, resulting in a 14 % churn reduction. That project required translating complex statistical concepts into actionable insights, a skill directly applicable to training. I would structure the curriculum around the core tools you listed—SQL, Python, Pandas, dbt, Snowflake, and Power BI—using hands-on exercises and case studies from that churn analysis and the SaaS cohort retention work. Sessions would alternate between theory and practical labs, with checkpoints to assess understanding. I can deliver the program within the 15 K INR budget and remote format you specified. Could you share the specific topics or tools you would like to prioritize in the training?",
+  "calls": 1,
+  "cost_usd": 0.000744,
+  "proposal_id": "p20"
+ },
+ {
+  "job_id": "real-011",
+  "system": "graph",
+  "cover_letter": "Client needs a web application that integrates the OpenAI API to provide AI tools for resource creation. In a recent project (Automated Code Review Agent with LangGraph), I built a multi-agent system using Python, LangGraph, and OpenAI that cut PR turnaround time by 60 % and caught 94 % of regressions. I also built a Text-to-SQL Assistant with LangGraph and FastAPI that handled 65 % of ad-hoc queries without an analyst. My profile shows 6 + years of production RAG and agentic workflow work, and I have containerized solutions with Docker (Invoice extraction service, vLLM gateway). For this project I will: 1) design a FastAPI backend exposing AI-tool endpoints, 2) implement LangGraph agents that orchestrate OpenAI calls with guardrails, 3) store prompts and results in a vector database for retrieval-augmented generation, 4) containerize the stack with Docker and deploy to a cloud platform, 5) produce source code and documentation. How many distinct resource types will the application generate, and what user roles should have access?",
+  "calls": 7,
+  "cost_usd": 0.005386,
+  "proposal_id": "p21"
+ },
+ {
+  "job_id": "real-013",
+  "system": "graph",
+  "cover_letter": "Your goal is to elevate a mid-level MLE through weekly coaching, code review, and project guidance. In a recent project I built an automated code-review agent with LangGraph that reduced PR turnaround by 60 % and caught 94 % of regressions, demonstrating hands-on experience in reviewing production code. I also delivered a demand-forecasting solution for a grocery chain, training gradient-boosted models that cut waste by 18 % across 40 stores, showing expertise in tabular data modeling and project direction. For this engagement I would schedule 1–2 one-hour calls each week, review your code for best practices, and advise on model selection, feature engineering, and deployment strategies. I will also help prioritize initiatives and suggest efficient workflows. What specific projects or datasets are you currently working on that you would like to discuss in our first call?",
+  "calls": 9,
+  "cost_usd": 0.007046,
+  "proposal_id": "p22"
+ },
+ {
+  "job_id": "real-033",
+  "system": "single prompt",
+  "cover_letter": "Client needs to pull data from MSSQL and scrape three websites. In a recent project, I built a web data collection pipeline that extracted product information from public portals, documented the collectors, and performed deduplication and validation before loading into a database. The solution used Python, Pandas, and SQL to produce a clean dataset of 480,000 records. For this engagement, I would design a Python scraper using requests and BeautifulSoup, store raw data in MSSQL, and create stored procedures to transform and deduplicate the data. I would schedule the process with Airflow to ensure reliability and add logging and alerts. The pipeline would be modular so additional sites can be added easily. What specific data fields and website URLs do you need, and what is the current MSSQL schema?",
+  "calls": 1,
+  "cost_usd": 0.000559,
+  "proposal_id": "p23"
+ },
+ {
+  "job_id": "real-007",
+  "system": "single prompt",
+  "cover_letter": "Your project requires a responsive chauffeur service website with booking and payment capabilities built on WordPress. I previously developed a custom WooCommerce plugin for an e-commerce shop, adding tiered pricing and tax-exempt handling, which moved wholesale orders online and now accounts for 35 % of revenue. For this site I would install WordPress and WooCommerce, then create a booking module that records reservations, checks availability, and processes payments through Stripe. The front-end will be styled with responsive CSS to ensure a smooth experience on desktop and mobile. I will also set up secure hosting, SSL, and performance optimizations. How would you like the booking flow to be presented to customers—via a calendar view or a simple form?",
+  "calls": 1,
+  "cost_usd": 0.000868,
+  "proposal_id": "p24"
+ },
+ {
+  "job_id": "real-033",
+  "system": "graph",
+  "cover_letter": "Client needs a developer to pull data from existing MSSQL databases, build web scrapers for multiple sites, and expose results via APIs. I have experience extracting data from transactional databases and cleaning it with Python and Pandas, as shown in the Web Data Collection and Cleaning project where I delivered 480,000 records. For data retrieval I will use SQL queries and call existing stored procedures in the MSSQL database. The scraped data will be processed in Python, then stored back into MSSQL. I will expose the data through an ASP.NET Core Web API, which integrates cleanly with existing .NET systems. Orchestration will be handled by Airflow, improving reliability as demonstrated in the Airflow Pipeline for Sales Data case. This approach scales to additional sites and meets the client’s requirements. Which three websites should be prioritized first?",
+  "calls": 10,
+  "cost_usd": 0.007205,
+  "proposal_id": "p25"
+ },
+ {
+  "job_id": "real-004",
+  "system": "single prompt",
+  "cover_letter": "Client needs a stable network environment for OPENAI API usage and reliable ISP. In a recent project, I deployed a self-hosted voice transcription pipeline on a single GPU server, ensuring consistent connectivity and low latency for real-time transcription. To address the current issue, I would first audit the existing network path to the OpenAI endpoint, identify bottlenecks, and implement traffic shaping or QoS rules. I would set up continuous latency and packet-loss monitoring, and configure fail-over routing to a secondary ISP if needed. I would also review the API client configuration to use retry logic and exponential back-off, reducing the impact of transient network hiccups. Finally, I would document the configuration and provide a dashboard for real-time health metrics. How many API calls per second does the client expect during peak usage?",
+  "calls": 1,
+  "cost_usd": 0.000712,
+  "proposal_id": "p26"
+ },
+ {
+  "job_id": "real-022",
+  "system": "single prompt",
+  "cover_letter": "Client needs a React Native mobile app that can be deployed to both the App Store and PlayStore. The app will allow users to create and schedule messages, connect bank accounts via Plaid, track net worth, assign beneficiaries, and customize profiles and funeral events. A similar project I completed was a React Native Field Inspection App for construction workers, built with TypeScript, SQLite, and offline-first sync. For this project I would use TypeScript for both the React Native front-end and a Node.js/ FastAPI back-end. PostgreSQL would store user data, while Redis would cache session data. Plaid integration would be handled through the official Node.js SDK. Scheduled messages would be queued with a background worker and triggered by a cron job or AWS Lambda. Media uploads would be stored in S3 and served via signed URLs. The app would be containerized with Docker and deployed to AWS using ECS or Amplify, with CI/CD pipelines in GitHub Actions. What is the expected timeline and are there any regulatory constraints for handling financial information?",
+  "calls": 1,
+  "cost_usd": 0.000822,
+  "proposal_id": "p27"
+ },
+ {
+  "job_id": "real-022",
+  "system": "graph",
+  "cover_letter": "Client needs a React Native mobile app that schedules messages, integrates Plaid, tracks net worth, and deploys to the App Store and PlayStore. I built a React Native Field Inspection App that syncs data offline and updates when connectivity returns, showing my ability to deliver offline-first mobile solutions. For the backend I will use Node.js with TypeScript, PostgreSQL for structured data, Redis for caching and job queues, and BullMQ for scheduled messaging. Plaid integration will be handled via Plaid’s SDK, storing tokens securely and ensuring PCI-DSS compliance. Deployment will use Docker, CI/CD pipelines, and AWS services such as CodeBuild and Amplify for building, signing, and submitting binaries to both stores. I have 7+ years of full-stack architecture experience and have engineered automated billing workflows for a fintech B2B SaaS platform. What is the expected timeline for the first release?",
+  "calls": 9,
+  "cost_usd": 0.007223,
+  "proposal_id": "p28"
+ },
+ {
+  "job_id": "real-013",
+  "system": "single prompt",
+  "cover_letter": "Your need for a senior mentor to guide you on tabular data modeling, OOP, clean code, advanced ML concepts, and project management is clear. I delivered an Enterprise Multi-Document RAG Engine that involved building a hybrid retrieval system, reducing hallucination and boosting recall, demonstrating my ability to design and implement complex ML solutions. For this engagement, we will schedule 1–2 weekly calls, review your code, discuss OOP patterns, clean-code practices, advanced ML techniques, and project-management strategies. I will provide actionable feedback, design patterns, and real-world examples from my experience with production ML pipelines, fine-tuning, and MLOps. We will also set up a shared workspace for code reviews and iterative improvement. What specific tabular data projects are you currently working on, and what challenges are you facing?",
+  "calls": 1,
+  "cost_usd": 0.00067,
+  "proposal_id": "p29"
+ },
+ {
+  "job_id": "real-008",
+  "system": "graph",
+  "cover_letter": "The client needs an executive summary dashboard in Domo that tracks revenue, cost, gross profit, margin, OpEx, operating profit and EBITDA against budget. I built an executive revenue & pipeline attribution dashboard for a B2B tech client, delivering a multi-touch attribution model that increased pipeline ROI by 38%. I also created a Tableau donor reporting dashboard that cut report turnaround from weeks to days. For this project I will first audit the existing financial data sets, design Domo dataflows to ingest them, build Domo bricks for each KPI, apply brand-compliant visual styles, and set up budget comparison widgets. I will then test the dashboard with key stakeholders and iterate on the visual design. What specific brand guidelines and color palette should I use?",
+  "calls": 5,
+  "cost_usd": 0.002373,
+  "proposal_id": "p30"
+ },
+ {
+  "job_id": "real-002",
+  "system": "single prompt",
+  "cover_letter": "Client needs a chatbot that takes a medical report and returns a quality score and remediation advice. In a similar healthcare project, I fine-tuned an 8 B Llama model with LoRA on de-identified clinical notes and built an evaluation script that achieved 84 % clinician acceptance. For this task I would first ingest the report into a vector store, then use a LangGraph agent to parse key metrics, score them against a rule set, and generate remediation suggestions. The inference would run on a vLLM cluster behind a FastAPI gateway, ensuring HIPAA-compliant on-premises deployment. Two platform options: 1) LangChain + FastAPI on Docker – gives modular prompt engineering and easy API exposure; 2) vLLM + FastAPI on Docker – offers high throughput and low latency for large-batch scoring. How many reports per day do you anticipate, and what regulatory constraints apply?",
+  "calls": 1,
+  "cost_usd": 0.000816,
+  "proposal_id": "p31"
+ },
+ {
+  "job_id": "real-009",
+  "system": "single prompt",
+  "cover_letter": "Your need is a sales chatbot that answers automotive questions and guides prospects through the buying process. In a retail setting I built a Text-to-SQL Assistant that answered sales queries in real time, handling 65 % of ad-hoc questions without analyst intervention. The solution used Python, LangGraph, FastAPI and a guarded SQL engine, demonstrating my ability to build conversational agents that retrieve and present product data accurately.\n\nFor the automotive chatbot I would design a LangGraph agent that pulls inventory, pricing and financing options from your database, uses retrieval-augmented generation to answer natural-language queries, and routes qualifying leads to a human rep. The agent would run on FastAPI, containerized with Docker, and integrate with your existing CRM via API. I would also set up monitoring and A/B testing to refine responses.\n\nWhich data sources and CRM platform will the chatbot need to access?",
+  "calls": 1,
+  "cost_usd": 0.000635,
+  "proposal_id": "p32"
+ },
+ {
+  "job_id": "real-038",
+  "system": "graph",
+  "cover_letter": "Your project requires a data analysis trainer for 75-minute sessions over 22 days. I led a SaaS cohort retention & churn analytics suite that modeled three years of subscription data, producing retention matrices that identified onboarding gaps and saved $340k ARR. I also performed churn cohort analysis for an e-commerce subscription box, building cohort and survival analyses that informed a new onboarding offer reducing churn by 14%. My training will cover SQL, Python/Pandas, Power BI, and statistical modeling, with hands-on exercises on real datasets, pre-and post-tests, and a capstone project. Sessions will be delivered via Zoom in morning or evening IST, with recordings and materials provided. How would you like to tailor the curriculum to your team’s current tools and data sources?",
+  "calls": 7,
+  "cost_usd": 0.003997,
+  "proposal_id": "p33"
+ },
+ {
+  "job_id": "real-043",
+  "system": "graph",
+  "cover_letter": "The client needs a 35-50k word ebook that serves as a ready-reckoner for working professionals, with original, easy-to-understand business statistics content and handmade illustrations. I have delivered statistical analysis reports that translate complex data into clear, actionable insights, such as the 3,200-response survey analysis for a health study where I applied multiple imputation and logistic regression and produced a published report. My background in statistical modeling and A/B testing equips me to design a comprehensive table of contents covering descriptive statistics, inferential tests, regression, and business case studies. I will provide a TOC draft as a trial milestone, then outline the manuscript, create the required blogs, instructor resources, and PowerPoint slides, and hand-draw charts to meet the client’s time-saving request. I will ensure all content is original and not AI-generated.",
+  "calls": 7,
+  "cost_usd": 0.004453,
+  "proposal_id": "p34"
+ },
+ {
+  "job_id": "real-021",
+  "system": "single prompt",
+  "cover_letter": "Your Shopify store needs to capture variable-length form data from the customer account page and export it as CSV for future use. In a recent project I built a high-performance headless storefront for a retail client using Next.js, TypeScript, and the Shopify Storefront API. The solution involved adding custom form fields to the account area, storing the data in a secure backend, and exposing a CSV download endpoint. I would replicate that pattern: create a lightweight Next.js component that renders the dynamic form, submit the data to a Node.js API that writes to a PostgreSQL table or Shopify metafields, and provide a scheduled or on-demand CSV export. This approach keeps the data inside Shopify’s ecosystem and allows future analytics or marketing automation. Would you prefer the CSV to be generated on-demand or on a regular schedule?",
+  "calls": 1,
+  "cost_usd": 0.000996,
+  "proposal_id": "p35"
+ },
+ {
+  "job_id": "real-004",
+  "system": "graph",
+  "cover_letter": "Client needs a stable network environment for reliable OpenAI API usage. I have experience deploying high-throughput, low-latency services. In project “Local vLLM Inference Gateway with Rate Limiting” I built a dual RTX 4090 cluster that delivered 145 tokens/sec with p95 latency under 220 ms, demonstrating my ability to optimize network-bound workloads. My approach would begin with a comprehensive audit of latency, jitter, and packet loss to OpenAI endpoints, mapping the current ISP path. I would then implement redundant ISP failover, configure QoS to prioritize API traffic, and deploy continuous monitoring with alerts. Documentation of the configuration and a troubleshooting report would be provided. What is the current API call rate and acceptable latency threshold for your application?",
+  "calls": 7,
+  "cost_usd": 0.004589,
+  "proposal_id": "p36"
+ },
+ {
+  "job_id": "real-039",
+  "system": "graph",
+  "cover_letter": "Client needs a responsive dashboard to monitor a cryptocurrency arbitrage bot, with real-time data, charts, and secure performance. In a logistics tracking dashboard I built a Next.js 14 frontend that streamed sub-second telemetry via WebSockets, achieving 99.98% uptime and cutting dispatch tickets by 45%. For a document annotation canvas I engineered a WebSockets sync layer that handled 50 concurrent streams at 60 fps with zero desynchronisation. My background in TypeScript, React, Next.js, and WebSocket integration aligns with the required stack.\n\nPlan: 1) Set up a React/Next.js project with TailwindCSS for rapid styling. 2) Connect to the bot’s backend through WebSocket to receive live market and trade data. 3) Use Chart.js to render market trends and performance metrics, updating in real time. 4) Implement authentication and secure data handling, and test on mobile and desktop for performance. 5) Deliver a fully responsive UI with a clean UX that lets users control the bot.\n\nQuestion: What data format does the backend expose for market and trade events?",
+  "calls": 5,
+  "cost_usd": 0.003458,
+  "proposal_id": "p37"
+ },
+ {
+  "job_id": "real-001",
+  "system": "graph",
+  "cover_letter": "Your Etsy shop has no sales and you need a launch strategy for multiple print-on-demand channels. I built a high-performance Shopify storefront using the Storefront API that raised mobile checkout conversion by 32 % and improved Lighthouse scores from 38 to 96. For this project I will: 1) connect Printful to Etsy, Shopify, eBay and Walmart and configure fulfillment; 2) research and embed SEO-rich keywords into titles, tags and descriptions; 3) create ad creatives and a basic paid-traffic plan for each marketplace; 4) refine your logo and brand guidelines to keep a consistent look; 5) deliver a 30-day performance report with key metrics. After launch, I will monitor traffic, adjust keywords, and iterate ad spend to maximize ROI. How many SKUs do you plan to launch initially?",
+  "calls": 10,
+  "cost_usd": 0.006232,
+  "proposal_id": "p38"
+ },
+ {
+  "job_id": "real-008",
+  "system": "single prompt",
+  "cover_letter": "Your organization needs an executive summary dashboard that displays high-level KPIs such as revenue, cost of revenue, gross profit, gross margin, OpEx, operating profit, and EBITDA, and compares them to budget or goals. In a recent project, I built an Executive Revenue & Pipeline Attribution Dashboard for a B2B tech client, consolidating revenue, cost, and margin data from Salesforce and HubSpot into a single Tableau view that reduced decision-making time and highlighted budget variances. For this project I would first extract the financial data from your source systems, transform it into a clean fact table, then use Domo’s data flow and bricks to create KPI cards for each metric, add conditional formatting for variance against budget, and design the layout to match your brand guidelines. I would also build drill-throughs to deeper financial detail. Could you share the current data sources and any existing dashboards you have?",
+  "calls": 1,
+  "cost_usd": 0.000887,
+  "proposal_id": "p39"
+ },
+ {
+  "job_id": "real-012",
+  "system": "single prompt",
+  "cover_letter": "The client needs to improve responses from a locally hosted Weaviate database that stores OpenAI embeddings of scraped articles. I have built over 40 enterprise LLM applications, including production Retrieval-Augmented Generation systems that use vector databases, LangGraph workflows, and FastAPI services. In a recent project I designed a RAG pipeline that ingested data, generated embeddings with an open-source LLM, indexed them in a vector store, and served queries through a Python API. My approach would start by reviewing the ingestion script, verifying that embeddings match the model used for retrieval, and checking the Weaviate schema and indexing settings. I would then instrument the query path, log similarity scores, and compare returned links against expected results. Adjusting the similarity threshold or re-indexing with updated embeddings often resolves poor relevance. Finally, I would run a regression test against the sample queries the client provided. What similarity threshold is currently configured, and how are the embeddings stored in Weaviate?",
+  "calls": 1,
+  "cost_usd": 0.00069,
+  "proposal_id": "p40"
+ },
+ {
+  "job_id": "real-020",
+  "system": "single prompt",
+  "cover_letter": "screw The client needs a scraper that pulls paintings and drawings from multiple art marketplace sites, ignoring other items, and aggregates them into a web dashboard that allows keyword filtering and displays thumbnails, titles, and price estimates. In a similar project I wrote documented collectors for official APIs, performed deduplication and validation, and delivered a clean dataset of 480,000 records. I also built dashboards that transform raw data into interactive visualizations. For this job I will design a headless Python scraper that uses the Saleroom API and reverse-engineered endpoints for the other sites, schedule it weekly, store results in a structured database, and build a lightweight Flask dashboard that queries the database and renders the results with thumbnails and metadata. How many art sites will need to be added after the initial three, and what is the expected volume of records per week?",
+  "calls": 1,
+  "cost_usd": 0.000808,
+  "proposal_id": "p41"
+ },
+ {
+  "job_id": "real-026",
+  "system": "graph",
+  "cover_letter": "The client needs a Heap Analytics dashboard that strings together five specific events to track user journeys. In a SaaS cohort retention project, I modeled three-year subscription data in Snowflake and built dynamic retention matrices that revealed onboarding gaps and saved $340k ARR. I also built a Tableau donor reporting dashboard that cut reporting time from three weeks to two days. In a marketing context, I connected GA4 and ad platforms to BigQuery and produced templated Looker Studio reports that saved 25 hours of work per week across 30 clients. For this project I will: 1) review the written description and event list; 2) map each event to Heap’s event schema; 3) create segments and funnels that link the five events; 4) design a clear, drill-down dashboard using Heap’s visualization tools or export to Power BI/Tableau if needed; 5) iterate with the client to refine the view. What are the exact event names and any custom properties you want to include?",
+  "calls": 5,
+  "cost_usd": 0.002719,
+  "proposal_id": "p42"
+ }
+]

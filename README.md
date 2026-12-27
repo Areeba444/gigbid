@@ -13,7 +13,7 @@ An agent that reads freelance job posts, turns down the bad ones and drafts prop
 3. **Drafts a proposal**, then a second model checks every claim against its source.
 4. **Waits for you.** Code, not a prompt, blocks anything you did not approve word for word.
 
-It is a [LangGraph](https://github.com/langchain-ai/langgraph) graph with open models on Groq, a FastAPI backend, two MCP servers and a plain JavaScript page. One draft takes about 7 to 15 seconds and six model calls, roughly a third of a cent at list price (observed in a few runs, not a benchmark).
+It is a [LangGraph](https://github.com/langchain-ai/langgraph) graph with open models on Groq, a FastAPI backend, two MCP servers and a plain JavaScript page. One draft takes roughly 15 to 50 seconds, six to ten model calls and under one cent at list price (observed in a few runs, not a benchmark).
 
 ## Try it
 
@@ -43,7 +43,20 @@ Every number comes from a script in `evals/runners` and is stored in `evals/resu
 
 **Read these with care.** No person labelled the data. The reference is another model's opinion or errors planted on purpose, and the test sets are small. An AI assistant wrote the attacks, so new kinds may do better.
 
-**Not measured yet:** bid decisions, proposal quality, and whether this graph beats a single prompt.
+### Is the graph better than one prompt?
+
+Partly. Both wrote with the same model and searched the same projects. Gemini judged the proposals without knowing which system wrote them.
+
+| Test | Graph | One prompt | Paired test |
+| :--- | :--- | :--- | :--- |
+| Proposals with no unsupported claim | **21 of 21** | 17 of 21 | p = 0.12 |
+| Proposals ready to send | 16 of 21 | 14 of 21 | p = 0.73 |
+| Bid decisions that agree with Gemini | 20 of 30 | **25 of 30** | p = 0.23 |
+| Writing cost per proposal | $0.0049 | **$0.0007** | |
+
+- **None of these differences is statistically clear.** The samples are too small.
+- **The checking steps look worth keeping.** An AI assistant compared the four flagged letters with their source projects, and all four did contain something unsupported.
+- **The bid decision is the weak part.** Skipping every job would agree with Gemini on 21 of 30, so the graph's 20 is no better than that. Improving it on the development jobs is the next step.
 
 ## Read more
 

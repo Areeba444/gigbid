@@ -8,5 +8,7 @@
 Fixed steps also let approval and compliance be code that no prompt can skip, and let a stopped run
 resume at the step that failed.
 
-**Trade-off.** Up to six model calls for one draft, more if it is revised. Whether that beats a single
-prompt is an open question that `evals/runners/decision_eval.py` is built to answer.
+**Trade-off.** Up to six model calls for one draft, more if it is revised. Against a single
+prompt, the checking steps left no unsupported claims (21 of 21 letters, against 17), but bid decisions agreed
+with Gemini less often (20 of 30, against 25). Neither gap is statistically clear. The writing checks stay;
+the decision step is the next thing to improve, using development jobs only.
