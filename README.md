@@ -2,6 +2,8 @@
 
 An agent that reads freelance job posts, turns down the bad ones and drafts proposals from proven past work. A person approves every proposal before it is sent.
 
+**[Open the live app](https://gigbid-rx4j.onrender.com)** (free hosting, so the first load can take a minute)
+
 ![A drafted proposal with each claim highlighted and linked to its source](docs/images/proposal.png)
 
 ## What it does
@@ -57,4 +59,4 @@ Every number comes from a script in `evals/runners` and is stored in `evals/resu
 - One server process with SQLite. More would need Postgres and a job queue.
 - Groq's free tier allows about 25 runs a day.
 
-Tests: `pytest` (no API key needed). Built by Areeba Javed. The coursework version is kept under the Git tag `assignment-submission`.
+Tests: `pytest` (no API key needed). Built by Areeba Javed, under the [MIT licence](LICENSE). The coursework version is kept under the Git tag `assignment-submission`.
