@@ -32,3 +32,4 @@ Models, thresholds and daily run limits are in `agent/config.yaml`.
 | "GigSim is unreachable" | `GIGSIM_API_URL` is set but nothing runs there | Start the simulator or clear the variable |
 
 Render's free plan has no permanent disk, so a redeploy there clears runs and sessions.
+A visitor's own profile comes back from the copy in their browser.

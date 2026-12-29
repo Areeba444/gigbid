@@ -46,6 +46,23 @@ class FitAnalysis(BaseModel):
     skills: list[SkillMatch]
 
 
+class CvProject(BaseModel):
+    title: str
+    description: str
+    result: str
+    skills: list[str]
+
+
+class CvFacts(BaseModel):
+    """What the CV reader returns. The person checks it before anything is saved."""
+
+    display_name: str
+    headline: str
+    bio: str
+    skills: list[str]
+    projects: list[CvProject]
+
+
 class SingleAgentDecision(BaseModel):
     """Used only by the evaluation that compares one prompt with the graph."""
 

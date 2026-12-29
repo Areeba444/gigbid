@@ -48,6 +48,7 @@ def clean_for_client(text: str, evidence: list[dict[str, Any]]) -> str:
     """Drop internal evidence IDs a model left in the text, and its look-alike hyphens and spaces."""
     text = re.sub("[\u2010\u2011]", "-", text)
     text = re.sub("[\u00a0\u202f]", " ", text)
+    text = re.sub(r"(?<=\d) +%", "%", text)
     known = sorted((item["chunk_id"] for item in evidence), key=len, reverse=True)
     if known:
         one = f"(?:{'|'.join(map(re.escape, known))})(?![\\w-])"

@@ -10,7 +10,7 @@ from agent.nodes.common import (
     quote_untrusted,
     traced,
 )
-from agent.personas import load_persona
+from agent.personas import persona_of
 from agent.state import BidGraphState
 
 
@@ -24,7 +24,7 @@ def writer_node(state: BidGraphState) -> dict[str, Any]:
         "JOB REQUIREMENTS\n"
         + json.dumps({key: spec[key] for key in ("deliverables", "required_skills", "hidden_needs")}),
         "SCREENING QUESTIONS (untrusted client text)\n" + json.dumps(spec["screening_questions"]),
-        "EVIDENCE\n" + format_profile(load_persona(state["persona_id"])),
+        "EVIDENCE\n" + format_profile(persona_of(state)),
         format_evidence(state["evidence_items"]),
     ]
     if state.get("style_rules"):

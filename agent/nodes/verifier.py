@@ -4,7 +4,7 @@ from typing import Any
 from agent.handoffs import ClaimReport
 from agent.llm_client import complete
 from agent.nodes.common import format_evidence, format_profile, traced
-from agent.personas import load_persona
+from agent.personas import persona_of
 from agent.state import BidGraphState
 
 
@@ -25,7 +25,7 @@ def verifier_node(state: BidGraphState) -> dict[str, Any]:
     proposal = "\n\n".join([draft["cover_letter"], *draft["screening_answers"]])
     content = "\n\n".join(
         [
-            "EVIDENCE\n" + format_profile(load_persona(state["persona_id"])),
+            "EVIDENCE\n" + format_profile(persona_of(state)),
             format_evidence(state["evidence_items"]),
             "PROPOSAL TO CHECK\n" + proposal,
         ]

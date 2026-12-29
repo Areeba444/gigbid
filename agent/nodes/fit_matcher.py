@@ -4,9 +4,9 @@ from typing import Any
 from agent.handoffs import FitAnalysis, FitReport
 from agent.llm_client import complete
 from agent.nodes.common import format_evidence, format_profile, traced
-from agent.personas import load_persona
+from agent.personas import persona_of
 from agent.state import BidGraphState
-from rag.retriever import retrieve_evidence
+from rag.retriever import retrieve_evidence, search_projects
 
 
 @traced("fit_matcher")
@@ -18,14 +18,17 @@ def fit_matcher_node(state: BidGraphState) -> dict[str, Any]:
     spec = state["job_spec"]
     skills = list(dict.fromkeys(spec["required_skills"]))
     query = f"{spec['title']}. {'; '.join(spec['deliverables'])}. Skills: {', '.join(skills)}"
-    evidence = retrieve_evidence(query, state["persona_id"], k=5)
+    if state.get("profile"):
+        evidence = search_projects(query, state["profile"]["projects"], k=5)
+    else:
+        evidence = retrieve_evidence(query, state["persona_id"], k=5)
 
     calls, proven = [], set()
     if skills:
         content = "\n\n".join(
             [
                 "REQUIRED SKILLS\n" + json.dumps(skills),
-                "EVIDENCE\n" + format_profile(load_persona(state["persona_id"])),
+                "EVIDENCE\n" + format_profile(persona_of(state)),
                 format_evidence(evidence),
             ]
         )

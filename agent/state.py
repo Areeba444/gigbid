@@ -8,6 +8,7 @@ class BidGraphState(TypedDict, total=False):
     job_id: str
     job_raw: dict[str, Any]
     persona_id: str
+    profile: dict[str, Any] | None  # a visitor's own profile, copied when the run started
     user_id: str
     style_rules: list[str]
 

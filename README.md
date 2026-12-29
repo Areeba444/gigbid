@@ -9,11 +9,19 @@ An agent that reads freelance job posts, turns down the bad ones and drafts prop
 ## What it does
 
 1. **Screens the post** for scams and for hidden text that tries to steer the AI.
-2. **Matches the needs** to the freelancer's past projects and decides whether to bid.
+2. **Matches the needs** to the freelancer's past projects and decides whether to bid. You can overrule a skip, unless the post is unsafe.
 3. **Drafts a proposal**, then a second model checks every claim against its source.
 4. **Waits for you.** Code, not a prompt, blocks anything you did not approve word for word.
 
 It is a [LangGraph](https://github.com/langchain-ai/langgraph) graph with open models on Groq, a FastAPI backend, two MCP servers and a plain JavaScript page. One draft takes roughly 15 to 50 seconds, six to ten model calls and under one cent at list price (observed in a few runs, not a benchmark).
+
+## Use it for your own work
+
+1. Open **My profile** and add your skills, rates and past projects, or paste your CV and check what it fills in.
+2. Paste a job post from any site. The agent works only from your projects.
+3. Approve the letter, copy it and send it yourself. GigBid never contacts a real site.
+
+Your browser keeps a copy of your profile, because the free server can lose its data. Profile and job text goes to Groq, which runs the models.
 
 ## Try it
 
@@ -69,7 +77,8 @@ Partly. Both wrote with the same model and searched the same projects. Gemini ju
 
 ## Limits
 
-- The freelancers, their projects and the marketplace are simulated. It does not connect to Upwork.
+- The sample freelancers, sample jobs and marketplace are simulated. It does not connect to Upwork.
+- The results above were measured on the sample freelancers, not on visitors' own profiles.
 - One server process with SQLite. More would need Postgres and a job queue.
 - Groq's free tier allows about 25 runs a day.
 

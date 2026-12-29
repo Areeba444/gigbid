@@ -1,4 +1,4 @@
-"""App data in SQLite: guest sessions, their runs and their style rules."""
+"""App data in SQLite: guest sessions, their profiles, runs and style rules."""
 import hashlib
 import json
 import sqlite3
@@ -21,6 +21,10 @@ CREATE INDEX IF NOT EXISTS runs_by_user ON runs(user_id, created_at);
 CREATE TABLE IF NOT EXISTS style_rules (
     rule_id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES sessions(user_id),
     rule TEXT NOT NULL, created_at REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS profiles (
+    user_id TEXT PRIMARY KEY REFERENCES sessions(user_id),
+    profile TEXT NOT NULL, updated_at REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS cv_reads (user_id TEXT NOT NULL, created_at REAL NOT NULL);
 """
 DAY = 86_400
 
@@ -71,6 +75,41 @@ class Store:
     def set_persona(self, user_id: str, persona_id: str) -> None:
         with self._connect() as db:
             db.execute("UPDATE sessions SET persona_id = ? WHERE user_id = ?", (persona_id, user_id))
+
+    # --- own profile ---
+    def get_profile(self, user_id: str) -> dict[str, Any] | None:
+        with self._connect() as db:
+            row = db.execute("SELECT profile FROM profiles WHERE user_id = ?", (user_id,)).fetchone()
+        return json.loads(row["profile"]) if row else None
+
+    def save_profile(self, user_id: str, profile: dict[str, Any], persona_id: str) -> None:
+        """Save the profile and start bidding with it."""
+        with self._connect() as db:
+            db.execute(
+                "INSERT OR REPLACE INTO profiles VALUES (?, ?, ?)",
+                (user_id, json.dumps(profile), time.time()),
+            )
+            db.execute("UPDATE sessions SET persona_id = ? WHERE user_id = ?", (persona_id, user_id))
+
+    def delete_profile(self, user_id: str, next_persona_id: str) -> None:
+        with self._connect() as db:
+            db.execute("DELETE FROM profiles WHERE user_id = ?", (user_id,))
+            db.execute(
+                "UPDATE sessions SET persona_id = ? WHERE user_id = ?", (next_persona_id, user_id)
+            )
+
+    def count_cv_read(self, user_id: str, user_limit: int, total_limit: int) -> None:
+        """Each read costs a model call, so it has daily limits like runs do."""
+        now = time.time()
+        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            db.execute("DELETE FROM cv_reads WHERE created_at <= ?", (now - DAY,))
+            total, own = db.execute(
+                "SELECT COUNT(*), COALESCE(SUM(user_id = ?), 0) FROM cv_reads", (user_id,)
+            ).fetchone()
+            if own >= user_limit or total >= total_limit:
+                raise QuotaExceeded
+            db.execute("INSERT INTO cv_reads VALUES (?, ?)", (user_id, now))
 
     # --- runs ---
     def create_run(

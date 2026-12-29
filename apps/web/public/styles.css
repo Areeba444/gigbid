@@ -41,9 +41,14 @@ select { max-width: 100%; min-height: 44px; border: 0; border-bottom: 2px solid 
 input[type="text"], input[type="number"], textarea { width: 100%; min-height: 44px; padding: .5rem .6rem; background: var(--paper); border: 1px solid var(--ink); }
 input[type="checkbox"] { width: 1.2rem; height: 1.2rem; accent-color: var(--pen); vertical-align: -.2rem; }
 textarea { min-height: 10rem; resize: vertical; }
+fieldset { border: 0; border-top: 1px solid var(--hair); margin: 0; padding: 1.2rem 0 .4rem; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1.5rem; align-items: end; }
 .field { display: block; margin-bottom: 1rem; font-weight: 600; }
 .field input, .field textarea { font-weight: 400; margin-top: .25rem; }
+.field textarea.short { min-height: 6rem; }
+.panel { background: #f6f4ea; padding: 1.2rem 1.4rem; margin: 1.5rem 0 2rem; }
 :focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+main:focus-visible { outline: none; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
 .pagehead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .5rem 2rem; padding-bottom: 1rem; border-bottom: 3px solid var(--rule); }
 

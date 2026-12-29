@@ -10,6 +10,7 @@ flowchart TD
     Risk --> Decision{Decision}
     Fit --> Decision
     Decision -- skip or borderline --> End([End])
+    End -. "person overrules, if safe" .-> Pricing
     Decision -- bid --> Pricing[Pricing] --> Writer[Writer]
     Writer --> Verifier[Verifier: check each claim] --> Critic{Critic}
     Critic -- revise, at most twice --> Writer
@@ -49,8 +50,15 @@ Job posts are written by strangers, so the design assumes a model can be fooled:
 
 - **Graph state** is saved to SQLite after every step. A restart, crash or used-up model quota
   resumes from the last finished step, and a pending approval survives.
-- **App data** (guest sessions, runs, style rules) is in a second SQLite file. Every query is
+- **App data** (guest sessions, profiles, runs, style rules) is in a second SQLite file. Every query is
   limited to the visitor's own rows. The session cookie is random, HttpOnly and stored hashed.
+- **A visitor's own profile** is copied into the graph state when a run starts. Editing or deleting
+  it later cannot change the facts a finished or paused draft was checked against. Its projects are
+  searched the same way as the samples and are not cached. The browser keeps a copy and restores it
+  if the server loses its data.
+- **Reading a CV** is one model call outside the graph. Code drops skills the CV never names and
+  flags numbers it does not contain, because saved projects later count as evidence.
+- **Pasted jobs** are real, so approval ends with a letter to copy. Nothing goes to the simulator.
 - **Style rules** change only when the person adds or deletes one.
 
 SQLite fits one server process. Several would need Postgres and a shared job queue.

@@ -3,6 +3,7 @@ import asyncio
 import json
 import logging
 import os
+import re
 import secrets
 import sys
 import time
@@ -22,8 +23,10 @@ from pydantic import BaseModel, Field, StringConstraints
 
 from agent.checkpoints import sqlite_checkpointer
 from agent.config import load_env_file, settings
+from agent.cv_reader import read_cv
+from agent.llm_client import LLMError
 from agent.marketplace_port import MarketplaceError, get_marketplace_port
-from agent.personas import PERSONAS_DIR, load_persona
+from agent.personas import OWN, PERSONAS_DIR, Profile, load_persona
 from apps.api.runner import WAITING, Runner
 from apps.api.store import QuotaExceeded, Store
 from rag.retriever import warm_up
@@ -85,15 +88,19 @@ def current_session(request: Request) -> dict[str, Any]:
 
 Session = Annotated[dict[str, Any], Depends(current_session)]
 ShortText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=200)]
-PersonaId = Literal["sample-ai-engineer", "sample-web-dev", "sample-data-analyst"]
+PersonaId = Literal["sample-ai-engineer", "sample-web-dev", "sample-data-analyst", "own"]
+DEFAULT_PERSONA = "sample-ai-engineer"
 
 
-def persona_summaries() -> list[dict[str, Any]]:
+def persona_summaries(own: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """The samples, led by the visitor's own profile if there is one."""
     fields = ("display_name", "headline", "skills", "hourly_rate_usd", "minimum_project_budget_usd")
+    people = {path.name: load_persona(path.name) for path in sorted(PERSONAS_DIR.iterdir()) if path.is_dir()}
+    if own:
+        people = {OWN: own, **people}
     return [
-        {"persona_id": path.name, **{field: load_persona(path.name)[field] for field in fields}}
-        for path in sorted(PERSONAS_DIR.iterdir())
-        if path.is_dir()
+        {"persona_id": persona_id, **{field: person[field] for field in fields}}
+        for persona_id, person in people.items()
     ]
 
 
@@ -104,7 +111,7 @@ def open_session(request: Request, response: Response):
     session = store.find_session(request.cookies.get(COOKIE, ""))
     if not session:
         token = secrets.token_urlsafe(32)
-        session = store.create_session(token, "sample-ai-engineer")
+        session = store.create_session(token, DEFAULT_PERSONA)
         response.set_cookie(
             COOKIE,
             token,
@@ -113,7 +120,7 @@ def open_session(request: Request, response: Response):
             samesite="lax",
             secure=os.getenv("ENVIRONMENT") == "production",
         )
-    return {"persona_id": session["persona_id"], "personas": persona_summaries()}
+    return {"persona_id": session["persona_id"], "personas": persona_summaries(store.get_profile(session["user_id"]))}
 
 
 class PersonaChoice(BaseModel):
@@ -122,8 +129,51 @@ class PersonaChoice(BaseModel):
 
 @app.put("/api/persona")
 def choose_persona(choice: PersonaChoice, session: Session, request: Request):
-    request.app.state.store.set_persona(session["user_id"], choice.persona_id)
+    store = request.app.state.store
+    if choice.persona_id == OWN and not store.get_profile(session["user_id"]):
+        raise HTTPException(409, "Add your profile first.")
+    store.set_persona(session["user_id"], choice.persona_id)
     return {"persona_id": choice.persona_id}
+
+
+# --- The visitor's own profile ------------------------------------------------------------
+
+
+@app.get("/api/profile")
+def get_profile(session: Session, request: Request):
+    return {"profile": request.app.state.store.get_profile(session["user_id"])}
+
+
+@app.put("/api/profile")
+def save_profile(profile: Profile, session: Session, request: Request):
+    request.app.state.store.save_profile(session["user_id"], profile.model_dump(), OWN)
+    return {"profile": profile}
+
+
+@app.delete("/api/profile", status_code=204)
+def delete_profile(session: Session, request: Request):
+    request.app.state.store.delete_profile(session["user_id"], DEFAULT_PERSONA)
+
+
+class Cv(BaseModel):
+    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=100, max_length=10_000)]
+
+
+@app.post("/api/profile/from-cv")
+def profile_from_cv(cv: Cv, session: Session, request: Request):
+    """Suggest profile fields. Nothing is saved until the person checks and saves them."""
+    limits = settings()["limits"]
+    try:
+        request.app.state.store.count_cv_read(
+            session["user_id"], limits["cv_reads_per_session_per_day"], limits["cv_reads_per_day"]
+        )
+    except QuotaExceeded:
+        raise HTTPException(429, "Today's CV limit is reached. You can still type your details in.") from None
+    try:
+        return read_cv(cv.text)
+    except LLMError as error:
+        log.warning("CV reader: %s", type(error).__name__)  # the message could quote the CV
+        raise HTTPException(503, "The model could not read it. Try again later, or type your details in.") from None
 
 
 # --- Jobs and runs ----------------------------------------------------------------------
@@ -134,12 +184,26 @@ def public_job(job: dict[str, Any]) -> dict[str, Any]:
     return {field: job.get(field) for field in PUBLIC_JOB_FIELDS}
 
 
+def closest_first(jobs: list[dict[str, Any]], skills: list[str]) -> list[dict[str, Any]]:
+    """Put jobs that name more of these skills first. It costs no model call."""
+    patterns = [re.compile(rf"(?<!\w){re.escape(skill)}(?!\w)", re.IGNORECASE) for skill in skills]
+
+    def named(job: dict[str, Any]) -> int:
+        text = " ".join([job["title"], job["description"], *(job.get("skill_tags") or [])])
+        return sum(bool(pattern.search(text)) for pattern in patterns)
+
+    return sorted(jobs, key=named, reverse=True)
+
+
 @app.get("/api/jobs")
-def list_jobs(session: Session):
+def list_jobs(session: Session, request: Request):
     try:
         jobs = get_marketplace_port().search_jobs(limit=100)
     except MarketplaceError as error:
         raise HTTPException(503, "The marketplace is not reachable.") from error
+    if session["persona_id"] == OWN:
+        profile = request.app.state.store.get_profile(session["user_id"])
+        return [public_job(job) for job in closest_first(jobs, profile["skills"])]
     category = session["persona_id"].removeprefix("sample-")
     return [public_job(job) for job in jobs if job.get("category") == category]
 
@@ -159,10 +223,9 @@ class NewRun(BaseModel):
 
 
 def resolve_job(request: NewRun) -> dict[str, Any]:
-    port = get_marketplace_port()
     if request.pasted_job:
         pasted = request.pasted_job
-        job = {
+        return {
             "job_id": f"pasted-{uuid.uuid4().hex[:12]}",
             "title": pasted.title,
             "description": pasted.description,
@@ -171,11 +234,9 @@ def resolve_job(request: NewRun) -> dict[str, Any]:
             "connects_cost": 8,
             "category": "pasted",
         }
-        port.add_job(job)
-        return job
     if not request.job_id:
         raise HTTPException(422, "Send either job_id or pasted_job.")
-    return port.get_job(request.job_id)
+    return get_marketplace_port().get_job(request.job_id)
 
 
 @app.post("/api/runs", status_code=202)
@@ -258,6 +319,18 @@ def retry_run(run: OwnedRun, session: Session, request: Request):
     if not request.app.state.store.claim_run(run["run_id"], session["user_id"], "failed"):
         raise HTTPException(409, "Only a failed run can be retried.")
     request.app.state.runner.retry(run)
+    return {"run_id": run["run_id"]}
+
+
+@app.post("/api/runs/{run_id}/draft", status_code=202)
+def draft_anyway(run: OwnedRun, session: Session, request: Request):
+    """Draft a job the agent turned down. Unsafe jobs stay blocked."""
+    store, runner = request.app.state.store, request.app.state.runner
+    if run["status"] not in ("skipped", "watching") or not runner.can_overrule(run["run_id"]):
+        raise HTTPException(409, "This job cannot be drafted.")
+    if not store.claim_run(run["run_id"], session["user_id"], run["status"]):
+        raise HTTPException(409, "This job is already being drafted.")
+    runner.overrule(run["run_id"])
     return {"run_id": run["run_id"]}
 
 

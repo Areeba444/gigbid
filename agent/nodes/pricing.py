@@ -2,7 +2,7 @@ from typing import Any
 
 from agent.handoffs import PriceQuote
 from agent.nodes.common import traced
-from agent.personas import load_persona
+from agent.personas import persona_of
 from agent.state import BidGraphState
 
 SHARE_OF_CEILING = 0.9
@@ -12,7 +12,7 @@ SHARE_OF_CEILING = 0.9
 def pricing_node(state: BidGraphState) -> dict[str, Any]:
     """Quote 90% of the client's ceiling, never below the freelancer's minimum."""
     job, spec = state["job_raw"], state["job_spec"]
-    persona = load_persona(state["persona_id"])
+    persona = persona_of(state)
     is_hourly = bool(job.get("is_hourly"))
     floor = float(persona["hourly_rate_usd" if is_hourly else "minimum_project_budget_usd"])
     ceiling = spec.get("budget_max")

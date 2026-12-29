@@ -130,9 +130,13 @@ def test_scam_rules_match_the_request_not_the_word(text, flagged):
         ("a legal client (p\u2011case\u20111) that parsed", "a legal client that parsed"),
         ("Proven twice [p-case-1, p-case-12].", "Proven twice."),
         ("See p-case-12 for proof.", "See for proof."),
-        ("p-case-123 and (GPT-4) stay, 88\u202f% too", "p-case-123 and (GPT-4) stay, 88 % too"),
+        ("p-case-123 and (GPT-4) stay, 88\u202f% too", "p-case-123 and (GPT-4) stay, 88% too"),
     ],
 )
 def test_internal_ids_never_reach_the_client(text, expected):
     evidence = [{"chunk_id": "p-case-1"}, {"chunk_id": "p-case-12"}]
     assert clean_for_client(text, evidence) == expected
+
+
+def test_letters_have_no_gap_before_a_percent_sign():
+    assert clean_for_client("from 18\u202f% to 11 %", []) == "from 18% to 11%"

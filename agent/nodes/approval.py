@@ -64,6 +64,13 @@ def submission_node(state: BidGraphState) -> dict[str, Any]:
     approved = state.get("approved_fingerprint")
     if state.get("approval_status") != "approved" or approved != fingerprint(state):
         raise PermissionError("Refusing to submit: this exact proposal was not approved.")
+    if state["job_raw"].get("category") == "pasted":
+        # A real job from another site. The person sends it there, so nothing is simulated.
+        return {
+            "submission_result": {"status": "ready_to_copy"},
+            "status": "approved",
+            "trace": {"result": "ready_to_copy"},
+        }
     draft, user_id = state["proposal_draft"], state.get("user_id", "default")
     # A marketplace error stops the run here, so a retry resumes at this step. The same approval
     # always produces the same key, so that retry cannot pay twice.

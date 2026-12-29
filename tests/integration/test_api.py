@@ -136,17 +136,87 @@ def test_failed_submission_can_be_retried_without_paying_twice(client, marketpla
     assert len(marketplace.PROPOSALS) == 1
 
 
+def no_fit(llm):
+    for match in llm.replies["FitAnalysis"]["skills"]:
+        match["matched"] = False
+
+
+def test_a_person_can_draft_a_skipped_job(client, llm, marketplace):
+    no_fit(llm)
+    run = wait(client, start(client))
+    assert (run["status"], run["can_overrule"]) == ("skipped", True)
+    assert "ProposalText" not in llm.requests
+
+    url = f"/api/runs/{run['run_id']}"
+    assert client.post(f"{url}/draft").status_code == 202
+    drafted = wait(client, run["run_id"])
+    assert drafted["status"] == "waiting_approval"  # it still needs approval to be sent
+    assert drafted["decision"]["overruled"] and not drafted["can_overrule"]
+    assert drafted["decision"]["reasoning"] == run["decision"]["reasoning"]
+    assert "overrule" in [step["node"] for step in drafted["trace"]]
+    assert llm.requests.count("JobAnalysis") == 1  # finished steps are not repeated
+    assert marketplace.PROPOSALS == {}
+
+    assert client.post(f"{url}/draft").status_code == 409
+    approved = client.post(f"{url}/decision", json={"action": "approve"}).json()
+    assert approved["status"] == "submitted"
+
+
+def test_a_draft_below_the_budget_still_asks_for_the_minimum(client, marketplace):
+    marketplace.JOBS[0]["budget"] = {"min": 50, "max": 50}
+    run_id = wait(client, start(client))["run_id"]
+    client.post(f"/api/runs/{run_id}/draft")
+    assert wait(client, run_id)["review"]["price_quote"]["bid_amount_usd"] == 250
+
+
+@pytest.mark.parametrize("problem", ["is_scam", "has_prompt_injection"])
+def test_an_unsafe_job_cannot_be_drafted(client, llm, problem):
+    llm.replies["RiskAnalysis"][problem] = True
+    run = wait(client, start(client))
+    assert (run["status"], run["can_overrule"]) == ("skipped", False)
+    assert client.post(f"/api/runs/{run['run_id']}/draft").status_code == 409
+    assert "ProposalText" not in llm.requests
+
+
+def test_a_visitor_cannot_draft_someone_elses_job(client, llm):
+    no_fit(llm)
+    run_id = wait(client, start(client))["run_id"]
+    client.cookies.clear()
+    client.post("/api/session")
+    assert client.post(f"/api/runs/{run_id}/draft").status_code == 404
+
+
+def test_a_failed_draft_resumes_after_an_overrule(client, llm):
+    from agent.llm_client import LLMError
+
+    no_fit(llm)
+    good_reply = llm.replies["ProposalText"]
+
+    def unavailable(payload):
+        raise LLMError("no answer")
+
+    llm.replies["ProposalText"] = unavailable
+    run_id = wait(client, start(client))["run_id"]
+    client.post(f"/api/runs/{run_id}/draft")
+    assert wait(client, run_id)["status"] == "failed"
+    llm.replies["ProposalText"] = good_reply
+    client.post(f"/api/runs/{run_id}/retry")
+    assert wait(client, run_id)["status"] == "waiting_approval"
+
+
 def test_daily_limit(client, monkeypatch):
     monkeypatch.setitem(main.settings()["limits"], "runs_per_session_per_day", 1)
     wait(client, start(client))
     assert client.post("/api/runs", json={"job_id": "job-1"}).status_code == 429
 
 
-def test_pasted_job_can_be_submitted(client, marketplace):
+def test_approving_a_pasted_job_sends_nothing(client, marketplace):
     job = {"title": "Search for PDFs", "description": "Build search over our PDF archive. " * 3}
     run = wait(client, start(client, {"pasted_job": job}))
     url = f"/api/runs/{run['run_id']}/decision"
-    assert client.post(url, json={"action": "approve"}).json()["status"] == "submitted"
+    approved = client.post(url, json={"action": "approve"}).json()
+    assert (approved["status"], approved["submission"]) == ("approved", {"status": "ready_to_copy"})
+    assert marketplace.PROPOSALS == {}
 
 
 @pytest.mark.parametrize(
