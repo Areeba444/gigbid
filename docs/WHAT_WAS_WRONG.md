@@ -58,6 +58,11 @@ I wrote 12 CVs with known contents and counted work only if it survived three re
 old prompt kept 10 of 13 pieces of work, and the new one 13 of 13. On the eight held-out CVs **both** kept 25 of 25. So the
 fix cured the failures I had seen, but the held-out set does not show that it helps in general.
 
+Trying the live site showed another fault my test had not looked for: the summary said "She is a junior data analyst", a
+guess from the name. The prompt had asked for the third person, and all 12 development readings guessed he or she. It now
+asks for no pronouns, none of the 12 do, and the test counts them. The held-out scores were measured before this change;
+the rerun hit Groq's daily limit.
+
 ## The comparison that did not flatter the design
 
 I tested the graph against one prompt. Its checks seem to help: the judge found no unsupported claim in its 21 letters, against 4 of 21

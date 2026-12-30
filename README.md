@@ -46,7 +46,7 @@ The first page links to two recorded runs, which need no key: a finished proposa
 | Suspicious-looking clean posts wrongly blocked | 1 of 16 (1% to 28%) |
 | Planted false claims caught by the claim checker | 24 of 24 (86% to 100%), with 0 of 24 true claims wrongly flagged |
 | Finding useful past projects | Recall@5 of 0.77, up from 0.67 with keywords only (40 test jobs, compared with Gemini's picks) |
-| Jobs and projects kept when reading a CV into a profile | 25 of 25 in three readings each (87% to 100%), on 8 invented CVs |
+| Jobs and projects kept when reading a CV into a profile | 25 of 25 in three readings each (87% to 100%), on 8 invented CVs, before a later wording change to the prompt |
 
 Every number comes from a script in `evals/runners` and is stored in `evals/results`.
 

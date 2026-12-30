@@ -26,7 +26,7 @@ Models, thresholds and daily run limits are in `agent/config.yaml`.
 
 | What you see | Cause | What to do |
 | :--- | :--- | :--- |
-| "The daily model quota is used up" | Groq's free tier allows 100 requests per model per day | Press Retry later; finished steps are not repeated |
+| "The daily model quota is used up" | Groq's free tier allows 100 requests per model per day | Press Retry later; finished steps are not repeated. Evaluations with the live site's key use the same quota, so do not run them on a day the site needs it |
 | "The server restarted" | The process stopped during a run | Press Retry |
 | "Today's run limit is reached" | The limits in `config.yaml` | Wait, or raise them with a paid key |
 | "GigSim is unreachable" | `GIGSIM_API_URL` is set but nothing runs there | Start the simulator or clear the variable |

@@ -30,9 +30,17 @@ SHARED = re.compile(
     re.IGNORECASE,
 )
 
+GENDERED = re.compile(r"\b(he|she|him|her|his|hers|himself|herself)\b", re.IGNORECASE)
+
 
 def project_text(project: dict[str, Any]) -> str:
     return " ".join([project["title"], project["description"], project["result"], *project["skills"]])
+
+
+def guesses_gender(profile: dict[str, Any]) -> bool:
+    """None of the CVs state pronouns, so "he" or "she" can only be a guess from the name."""
+    written = [profile["headline"], profile["bio"], *map(project_text, profile["projects"])]
+    return bool(GENDERED.search(" ".join(written)))
 
 
 def mentions(text: str, wanted: str) -> bool:
@@ -79,6 +87,7 @@ def main() -> int:
             print(f"Stopped in reading {number + 1}. Run again to continue: {error}")
             return 1
     rows, leaks, invented, contacts = [], set(), set(), 0
+    gendered = sum(guesses_gender(result["profile"]) for reading in readings for result in reading)
     for cv, *results in zip(cvs, *readings, strict=True):
         for result in results:
             invented |= set(result["warnings"])
@@ -104,6 +113,7 @@ def main() -> int:
         rate_row("Key figures kept", sum(row["figure_kept"] for row in figures), len(figures)),
         rate_row("Shared work still described as shared", sum(row["team_kept"] for row in team), len(team)),
         rate_row("Contact details copied into the profile", len(leaks), contacts),
+        rate_row("Readings that guess he or she", gendered, READINGS * len(cvs)),
     ]
     if split == "test":
         write_result(
