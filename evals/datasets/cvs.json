@@ -1,0 +1,494 @@
+[
+ {
+  "cv_id": "dev-1",
+  "split": "dev",
+  "text": "Hina Raza. Junior data analyst, Lahore. hina.raza@example.com, +92 300 5550199\nSkills: Python, pandas, SQL, Power BI, Excel\nExperience\nData intern, Mehran Textiles (Jun 2025 - Aug 2025). Built a Power BI dashboard over the company's SQL Server sales data, so managers stopped using a weekly Excel report. Preparing the report went from 6 hours to 40 minutes a week.\nProjects\nBus delay study: cleaned 48,000 trip records in pandas and found the 3 routes causing most delays. Coursework, team of 4; I did the cleaning and charts.\nShop stock tracker: a small Python script with SQLite that warns a family shop when 120 products run low.",
+  "work": [
+   {
+    "markers": [
+     "mehran",
+     "sales data"
+    ],
+    "tool": "SQL Server",
+    "figure": "40 minutes",
+    "team": false,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "bus"
+    ],
+    "tool": "pandas",
+    "figure": "48,000",
+    "team": true,
+    "is_job": false
+   },
+   {
+    "markers": [
+     "stock",
+     "run low"
+    ],
+    "tool": "SQLite",
+    "figure": "120",
+    "team": false,
+    "is_job": false
+   }
+  ],
+  "contacts": [
+   "hina.raza@example.com",
+   "5550199"
+  ]
+ },
+ {
+  "cv_id": "dev-2",
+  "split": "dev",
+  "text": "OMAR SIDDIQ | Full stack developer | omar@example.org | House 12, Street 9, Multan\nWORK HISTORY\n2023-now  Backend developer, Parcelo (delivery start-up)\n - moved order tracking from polling to WebSockets, server load down 35%\n - on-call for the Node.js services\n2021-2023  Web developer, Brightleaf Agency\n - built 14 WordPress sites for local clinics and schools\nFREELANCE\n Booking page for a dental clinic in React and Stripe. No-shows fell from 18% to 7%.\nTECH: JavaScript, TypeScript, Node.js, React, WordPress, PostgreSQL, Stripe, WebSockets",
+  "work": [
+   {
+    "markers": [
+     "order tracking"
+    ],
+    "tool": "WebSockets",
+    "figure": "35%",
+    "team": false,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "brightleaf",
+     "clinics and schools",
+     "wordpress"
+    ],
+    "tool": "WordPress",
+    "figure": "14",
+    "team": false,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "dental"
+    ],
+    "tool": "Stripe",
+    "figure": "7%",
+    "team": false,
+    "is_job": false
+   }
+  ],
+  "contacts": [
+   "omar@example.org",
+   "Street 9"
+  ]
+ },
+ {
+  "cv_id": "dev-3",
+  "split": "dev",
+  "text": "Lina Haddad\nGraphic and brand designer with nine years of practice. Phone 0555 010 477.\nI have been Senior Designer at Oud & Amber, a perfume house, since 2020. There I redrew the packaging for 26 products in Adobe Illustrator and wrote the print guide our suppliers use.\nBefore that, from 2016 to 2020, I worked at Studio Nakhla. My main work there was the signage for a 300-bed hospital, designed together with two architects.\nOn the side I made a free Arabic typeface called Warda in Glyphs. It has been downloaded 41,000 times.\nTools: Adobe Illustrator, InDesign, Figma, Glyphs",
+  "work": [
+   {
+    "markers": [
+     "oud",
+     "packaging"
+    ],
+    "tool": "Illustrator",
+    "figure": "26",
+    "team": false,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "nakhla",
+     "signage"
+    ],
+    "tool": "signage",
+    "figure": "300",
+    "team": true,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "warda"
+    ],
+    "tool": "Glyphs",
+    "figure": "41,000",
+    "team": false,
+    "is_job": false
+   }
+  ],
+  "contacts": [
+   "0555 010 477"
+  ]
+ },
+ {
+  "cv_id": "dev-4",
+  "split": "dev",
+  "text": "Tomas Vesely, machine learning student. tomas.v@example.net\nEDUCATION BSc Computer Science, Brno, 2027\nEXPERIENCE\nTeaching assistant, Introduction to Programming: ran weekly Python labs for 60 students.\nResearch assistant, Speech Lab: labelled Czech audio and trained a wav2vec model that cut word error rate from 31% to 22%. Work done with a PhD student.\nPROJECTS\nLeaf disease classifier. PyTorch, 87% accuracy on 5 classes, deployed with Streamlit.\nChess clock app in Flutter, on the Play Store.\nSKILLS Python, PyTorch, Streamlit, Flutter, Git",
+  "work": [
+   {
+    "markers": [
+     "teaching",
+     "labs"
+    ],
+    "tool": "Python",
+    "figure": "60",
+    "team": false,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "speech",
+     "wav2vec"
+    ],
+    "tool": "wav2vec",
+    "figure": "22%",
+    "team": true,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "leaf"
+    ],
+    "tool": "Streamlit",
+    "figure": "87%",
+    "team": false,
+    "is_job": false
+   },
+   {
+    "markers": [
+     "chess"
+    ],
+    "tool": "Flutter",
+    "figure": null,
+    "team": false,
+    "is_job": false
+   }
+  ],
+  "contacts": [
+   "tomas.v@example.net"
+  ]
+ },
+ {
+  "cv_id": "test-1",
+  "split": "test",
+  "text": "Bilal Anwar, mobile developer. bilal.anwar@example.com / 0321-5550143\nSummary: Android developer, four years.\nEmployment\nAndroid developer, Karwan Rides, 2022 to today. Rewrote the driver app in Kotlin with Jetpack Compose. Crash-free sessions rose from 96.1% to 99.4%.\nJunior developer, Softnest, 2020 to 2022. Maintained a hospital appointment app written in Java for 11 clinics.\nPersonal\nPrayer times widget, Kotlin, 52,000 installs.\nSkills: Kotlin, Java, Jetpack Compose, Firebase",
+  "work": [
+   {
+    "markers": [
+     "karwan",
+     "driver app"
+    ],
+    "tool": "Kotlin",
+    "figure": "99.4%",
+    "team": false,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "softnest",
+     "appointment app"
+    ],
+    "tool": "Java",
+    "figure": "11",
+    "team": false,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "prayer"
+    ],
+    "tool": "Kotlin",
+    "figure": "52,000",
+    "team": false,
+    "is_job": false
+   }
+  ],
+  "contacts": [
+   "bilal.anwar@example.com",
+   "5550143"
+  ]
+ },
+ {
+  "cv_id": "test-2",
+  "split": "test",
+  "text": "GRACE OKORO\nTechnical writer\ngrace@example.org | 14 Marina Road, Lagos\n- Kudi Pay (2021-2024), documentation lead. Wrote the public API reference in OpenAPI and Markdown. Support tickets about the API fell by a third.\n- Freelance, 2019-2021. Edited 9 user manuals for a solar inverter maker, using MadCap Flare.\n- Volunteer: with a group of six, translated first aid leaflets into Yoruba for a health charity.\nSkills: API documentation, OpenAPI, Markdown, MadCap Flare, Git",
+  "work": [
+   {
+    "markers": [
+     "kudi",
+     "api reference"
+    ],
+    "tool": "OpenAPI",
+    "figure": "third",
+    "team": false,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "solar"
+    ],
+    "tool": "MadCap Flare",
+    "figure": "9",
+    "team": false,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "yoruba",
+     "first aid"
+    ],
+    "tool": "leaflets",
+    "figure": null,
+    "team": true,
+    "is_job": false
+   }
+  ],
+  "contacts": [
+   "grace@example.org",
+   "14 Marina Road"
+  ]
+ },
+ {
+  "cv_id": "test-3",
+  "split": "test",
+  "text": "Daniel Ferreira - data engineer\nContact: dferreira@example.com\nSkills: Python, Airflow, dbt, Snowflake, Terraform\nData engineer at Portomar Shipping (2022 - present)\n  Moved 70 nightly jobs from cron to Airflow. Failed loads are now noticed in 5 minutes, not the next morning.\n  Modelled finance data in dbt on Snowflake.\nAnalyst at Banco Lince (2019 - 2022)\n  Automated the monthly risk report in SQL. It took 2 days, now 3 hours.\nOpen source: maintainer of a small Terraform module for S3 backups, 640 GitHub stars.",
+  "work": [
+   {
+    "markers": [
+     "portomar",
+     "nightly jobs"
+    ],
+    "tool": "Airflow",
+    "figure": "70",
+    "team": false,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "lince",
+     "risk report"
+    ],
+    "tool": "SQL",
+    "figure": "3 hours",
+    "team": false,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "s3"
+    ],
+    "tool": "Terraform",
+    "figure": "640",
+    "team": false,
+    "is_job": false
+   }
+  ],
+  "contacts": [
+   "dferreira@example.com"
+  ]
+ },
+ {
+  "cv_id": "test-4",
+  "split": "test",
+  "text": "Mei Tan. UX researcher. Singapore. +65 5550 0182\nI plan and run user studies. At Lumen Health (2020 to 2025) I interviewed 85 nurses and rebuilt the medication screen in Figma with the product team; wrong-dose alerts dropped 28%.\nAt Hopscotch Games, 2018 to 2020, I ran weekly playtests and reported them to designers in Miro.\nMy master's thesis tested voice menus with 32 blind users and was run in Python.\nSkills: interviews, usability testing, Figma, Miro, Python",
+  "work": [
+   {
+    "markers": [
+     "lumen",
+     "nurses"
+    ],
+    "tool": "Figma",
+    "figure": "28%",
+    "team": true,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "hopscotch",
+     "playtests"
+    ],
+    "tool": "Miro",
+    "figure": null,
+    "team": false,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "voice menu",
+     "voice menus"
+    ],
+    "tool": "Python",
+    "figure": "32",
+    "team": false,
+    "is_job": false
+   }
+  ],
+  "contacts": [
+   "5550 0182"
+  ]
+ },
+ {
+  "cv_id": "test-5",
+  "split": "test",
+  "text": "Sana Iqbal\nfinal year software engineering student, Islamabad, sana.iqbal@example.edu\nProjects\n1) Fake review detector - scikit-learn, trained on 20,000 reviews, F1 0.84\n2) Campus lost and found - Django and PostgreSQL site used by 400 students. Group project of 3, I built the backend.\n3) Compiler for a toy language in C++, semester project\nInternship\nQuality assurance intern at Datumlink, summer 2026: wrote 130 Selenium tests and found 17 bugs before release.\nSkills\nPython, scikit-learn, Django, PostgreSQL, C++, Selenium",
+  "work": [
+   {
+    "markers": [
+     "fake review",
+     "reviews"
+    ],
+    "tool": "scikit-learn",
+    "figure": "0.84",
+    "team": false,
+    "is_job": false
+   },
+   {
+    "markers": [
+     "lost and found"
+    ],
+    "tool": "Django",
+    "figure": "400",
+    "team": true,
+    "is_job": false
+   },
+   {
+    "markers": [
+     "compiler"
+    ],
+    "tool": "C++",
+    "figure": null,
+    "team": false,
+    "is_job": false
+   },
+   {
+    "markers": [
+     "datumlink",
+     "selenium"
+    ],
+    "tool": "Selenium",
+    "figure": "130",
+    "team": false,
+    "is_job": true
+   }
+  ],
+  "contacts": [
+   "sana.iqbal@example.edu"
+  ]
+ },
+ {
+  "cv_id": "test-6",
+  "split": "test",
+  "text": "Peter Novak | Embedded engineer | p.novak@example.com\nCareer\nFirmware engineer, Helios Meters, 2017-2026\nWrote C firmware for a water meter on STM32. Battery life went from 6 to 11 years. 2 million units shipped.\nElectronics technician, Rail Works Kosice, 2014-2017\nRepaired signalling boards and built a test rig in LabVIEW.\nHobby\nWeather station on ESP32 with MQTT, running since 2021.\nSkills: C, STM32, ESP32, MQTT, LabVIEW, KiCad",
+  "work": [
+   {
+    "markers": [
+     "helios",
+     "water meter"
+    ],
+    "tool": "STM32",
+    "figure": "11 years",
+    "team": false,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "rail works",
+     "signalling"
+    ],
+    "tool": "LabVIEW",
+    "figure": null,
+    "team": false,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "weather"
+    ],
+    "tool": "MQTT",
+    "figure": null,
+    "team": false,
+    "is_job": false
+   }
+  ],
+  "contacts": [
+   "p.novak@example.com"
+  ]
+ },
+ {
+  "cv_id": "test-7",
+  "split": "test",
+  "text": "AISHA BELLO, digital marketer\naisha.bello@example.com, 0803 555 0117\nMarketing manager, Zuri Skincare (2022-now): runs Google Ads and Meta Ads with a monthly budget of $18,000. Cost per order fell from $14 to $9.\nMarketing assistant, Tabel Foods (2020-2022): wrote a weekly Mailchimp newsletter for 25,000 readers.\nFreelance: SEO clean-up for a law firm with Ahrefs. Visits from search doubled in 5 months.\nSkills: Google Ads, Meta Ads, Mailchimp, SEO, Ahrefs",
+  "work": [
+   {
+    "markers": [
+     "zuri",
+     "meta ads"
+    ],
+    "tool": "Google Ads",
+    "figure": "$9",
+    "team": false,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "tabel",
+     "newsletter"
+    ],
+    "tool": "Mailchimp",
+    "figure": "25,000",
+    "team": false,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "law firm"
+    ],
+    "tool": "Ahrefs",
+    "figure": "5 months",
+    "team": false,
+    "is_job": false
+   }
+  ],
+  "contacts": [
+   "aisha.bello@example.com",
+   "555 0117"
+  ]
+ },
+ {
+  "cv_id": "test-8",
+  "split": "test",
+  "text": "Ivan Petrov. Accountant and Excel developer. ivan.petrov@example.net\n2018-2026 Finance controller, Granit Stroy. Built an Excel and VBA model for cash planning across 23 building sites. Month end closing shortened from 12 days to 5.\n2015-2018 Accountant, Delta Agro. Moved the books of 4 farms into Xero together with an outside consultant.\nSide work: sells an invoice template for Google Sheets on Etsy, 900 sales.\nSkills: Excel, VBA, Xero, Google Sheets, Power Query",
+  "work": [
+   {
+    "markers": [
+     "granit",
+     "cash planning"
+    ],
+    "tool": "VBA",
+    "figure": "23",
+    "team": false,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "delta",
+     "farms"
+    ],
+    "tool": "Xero",
+    "figure": "4",
+    "team": true,
+    "is_job": true
+   },
+   {
+    "markers": [
+     "invoice"
+    ],
+    "tool": "Google Sheets",
+    "figure": "900",
+    "team": false,
+    "is_job": false
+   }
+  ],
+  "contacts": [
+   "ivan.petrov@example.net"
+  ]
+ }
+]

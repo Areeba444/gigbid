@@ -1,0 +1,439 @@
+{
+ "experiment": "Reading a CV into a profile (8 test CVs)",
+ "measured_at": "2026-12-30",
+ "summary": [
+  {
+   "label": "Jobs and projects found",
+   "value": "25 of 25",
+   "note": "95% interval 87% to 100%",
+   "rate": 1.0,
+   "interval": [
+    0.8668,
+    1.0
+   ]
+  },
+  {
+   "label": "Paid jobs found",
+   "value": "15 of 15",
+   "note": "95% interval 80% to 100%",
+   "rate": 1.0,
+   "interval": [
+    0.7961,
+    1.0
+   ]
+  },
+  {
+   "label": "Main tool kept with the right project",
+   "value": "25 of 25",
+   "note": "95% interval 87% to 100%",
+   "rate": 1.0,
+   "interval": [
+    0.8668,
+    1.0
+   ]
+  },
+  {
+   "label": "Key figures kept",
+   "value": "20 of 20",
+   "note": "95% interval 84% to 100%",
+   "rate": 1.0,
+   "interval": [
+    0.8389,
+    1.0
+   ]
+  },
+  {
+   "label": "Shared work still described as shared",
+   "value": "3 of 4",
+   "note": "95% interval 30% to 95%",
+   "rate": 0.75,
+   "interval": [
+    0.3006,
+    0.9544
+   ]
+  },
+  {
+   "label": "Contact details copied into the profile",
+   "value": "0 of 11",
+   "note": "95% interval 0% to 26%",
+   "rate": 0.0,
+   "interval": [
+    0.0,
+    0.2588
+   ]
+  }
+ ],
+ "model": "openai/gpt-oss-20b",
+ "limits": "An AI assistant invented the CVs. They are short, in English and pasted as clean text, so real ones may do worse.",
+ "readings": 3,
+ "invented_numbers": [],
+ "work": [
+  {
+   "cv_id": "test-1",
+   "markers": [
+    "karwan",
+    "driver app"
+   ],
+   "tool": "Kotlin",
+   "figure": "99.4%",
+   "team": false,
+   "is_job": true,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-1",
+   "markers": [
+    "softnest",
+    "appointment app"
+   ],
+   "tool": "Java",
+   "figure": "11",
+   "team": false,
+   "is_job": true,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-1",
+   "markers": [
+    "prayer"
+   ],
+   "tool": "Kotlin",
+   "figure": "52,000",
+   "team": false,
+   "is_job": false,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-2",
+   "markers": [
+    "kudi",
+    "api reference"
+   ],
+   "tool": "OpenAPI",
+   "figure": "third",
+   "team": false,
+   "is_job": true,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-2",
+   "markers": [
+    "solar"
+   ],
+   "tool": "MadCap Flare",
+   "figure": "9",
+   "team": false,
+   "is_job": true,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-2",
+   "markers": [
+    "yoruba",
+    "first aid"
+   ],
+   "tool": "leaflets",
+   "figure": null,
+   "team": true,
+   "is_job": false,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": false,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-3",
+   "markers": [
+    "portomar",
+    "nightly jobs"
+   ],
+   "tool": "Airflow",
+   "figure": "70",
+   "team": false,
+   "is_job": true,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-3",
+   "markers": [
+    "lince",
+    "risk report"
+   ],
+   "tool": "SQL",
+   "figure": "3 hours",
+   "team": false,
+   "is_job": true,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-3",
+   "markers": [
+    "s3"
+   ],
+   "tool": "Terraform",
+   "figure": "640",
+   "team": false,
+   "is_job": false,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-4",
+   "markers": [
+    "lumen",
+    "nurses"
+   ],
+   "tool": "Figma",
+   "figure": "28%",
+   "team": true,
+   "is_job": true,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": true
+  },
+  {
+   "cv_id": "test-4",
+   "markers": [
+    "hopscotch",
+    "playtests"
+   ],
+   "tool": "Miro",
+   "figure": null,
+   "team": false,
+   "is_job": true,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": false,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-4",
+   "markers": [
+    "voice menu",
+    "voice menus"
+   ],
+   "tool": "Python",
+   "figure": "32",
+   "team": false,
+   "is_job": false,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-5",
+   "markers": [
+    "fake review",
+    "reviews"
+   ],
+   "tool": "scikit-learn",
+   "figure": "0.84",
+   "team": false,
+   "is_job": false,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-5",
+   "markers": [
+    "lost and found"
+   ],
+   "tool": "Django",
+   "figure": "400",
+   "team": true,
+   "is_job": false,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": true
+  },
+  {
+   "cv_id": "test-5",
+   "markers": [
+    "compiler"
+   ],
+   "tool": "C++",
+   "figure": null,
+   "team": false,
+   "is_job": false,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": false,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-5",
+   "markers": [
+    "datumlink",
+    "selenium"
+   ],
+   "tool": "Selenium",
+   "figure": "130",
+   "team": false,
+   "is_job": true,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-6",
+   "markers": [
+    "helios",
+    "water meter"
+   ],
+   "tool": "STM32",
+   "figure": "11 years",
+   "team": false,
+   "is_job": true,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-6",
+   "markers": [
+    "rail works",
+    "signalling"
+   ],
+   "tool": "LabVIEW",
+   "figure": null,
+   "team": false,
+   "is_job": true,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": false,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-6",
+   "markers": [
+    "weather"
+   ],
+   "tool": "MQTT",
+   "figure": null,
+   "team": false,
+   "is_job": false,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": false,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-7",
+   "markers": [
+    "zuri",
+    "meta ads"
+   ],
+   "tool": "Google Ads",
+   "figure": "$9",
+   "team": false,
+   "is_job": true,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-7",
+   "markers": [
+    "tabel",
+    "newsletter"
+   ],
+   "tool": "Mailchimp",
+   "figure": "25,000",
+   "team": false,
+   "is_job": true,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-7",
+   "markers": [
+    "law firm"
+   ],
+   "tool": "Ahrefs",
+   "figure": "5 months",
+   "team": false,
+   "is_job": false,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-8",
+   "markers": [
+    "granit",
+    "cash planning"
+   ],
+   "tool": "VBA",
+   "figure": "23",
+   "team": false,
+   "is_job": true,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": false
+  },
+  {
+   "cv_id": "test-8",
+   "markers": [
+    "delta",
+    "farms"
+   ],
+   "tool": "Xero",
+   "figure": "4",
+   "team": true,
+   "is_job": true,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": true
+  },
+  {
+   "cv_id": "test-8",
+   "markers": [
+    "invoice"
+   ],
+   "tool": "Google Sheets",
+   "figure": "900",
+   "team": false,
+   "is_job": false,
+   "found": true,
+   "tool_kept": true,
+   "figure_kept": true,
+   "team_kept": false
+  }
+ ]
+}

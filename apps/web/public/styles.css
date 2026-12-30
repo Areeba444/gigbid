@@ -29,6 +29,8 @@ nav a[aria-current="page"] { font-weight: 800; text-decoration: underline; text-
 main { max-width: 86rem; margin: auto; padding: 2rem max(4vw, 1rem) 4rem; min-height: 78vh; outline: none; }
 footer { border-top: 1px solid var(--hair); padding: 1rem max(4vw, 1rem); font-size: .9rem; color: var(--soft); }
 
+a.button { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1.1rem; font-weight: 600; text-decoration: none; background: var(--pen); color: #fff; }
+a.button:hover { background: #122c9c; }
 button, select, input, textarea { font: inherit; color: inherit; border-radius: 0; }
 button { min-height: 44px; padding: .5rem 1.1rem; background: none; border: 2px solid var(--ink); font-weight: 600; cursor: pointer; }
 button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
@@ -51,6 +53,13 @@ fieldset { border: 0; border-top: 1px solid var(--hair); margin: 0; padding: 1.2
 main:focus-visible { outline: none; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
 .pagehead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .5rem 2rem; padding-bottom: 1rem; border-bottom: 3px solid var(--rule); }
+
+footer a { margin-left: 1rem; }
+
+/* What a first-time visitor sees above the jobs */
+.intro { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 1rem 2.5rem; align-items: end; padding-bottom: 2.2rem; }
+.intro h1 { max-width: 18ch; }
+.intro p { max-width: 58ch; margin: .8rem 0 0; font-size: 1.1rem; }
 
 /* Jobs: ads on the left, the chosen one in full on the right */
 .board { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 2.5rem; }
@@ -112,6 +121,7 @@ div:empty + .run { border: 0; margin-top: 1rem; }
 .narrow { max-width: 46rem; }
 
 @media (max-width: 900px) {
+  .intro { grid-template-columns: minmax(0, 1fr); }
   .board, .proof { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .board .chosen:empty, aside:empty { display: none; }
   .ads .chosen { position: static; max-height: none; padding: 1rem .5rem 1.5rem; border-bottom: 1px solid var(--hair); }

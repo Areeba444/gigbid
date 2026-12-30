@@ -1,2 +1,1 @@
-Implement V0 plus at least four additional variants, covering all required groups in
-the assignment. Make each variant configurable and reproducible.
+The retrieval methods compared in `evals/runners/rag_eval.py`. The reason for the one in use is in [ADR-002](../../docs/adr/ADR-002-rag-variant-choice.md).

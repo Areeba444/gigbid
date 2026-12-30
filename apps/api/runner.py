@@ -21,6 +21,7 @@ WAITING = "waiting_approval"
 class Runner:
     def __init__(self, store: Store, checkpointer):
         self.store = store
+        self.checkpointer = checkpointer
         self.graph = build_bid_graph(checkpointer)
         # Two at a time keeps the free-tier token rate manageable.
         self.pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix="run")
@@ -98,6 +99,21 @@ class Runner:
         else:
             status = WAITING if state.get("__interrupt__") else state["status"]
             self.store.finish_run(run_id, status)
+            calls = state.get("llm_calls", [])
+            log.info(
+                "run %s: %s, %d model calls, $%.4f",
+                run_id, status, len(calls), sum(call["cost_usd"] for call in calls),
+            )  # fmt: skip
+
+    def forget(self, user_id: str) -> None:
+        """Erase a visitor's data, including the job posts and profile copies in saved graph states."""
+        for run_id in self.store.forget(user_id):
+            self.checkpointer.delete_thread(run_id)
+
+    def forget_expired(self, max_age_seconds: float) -> None:
+        for user_id in self.store.expired_users(max_age_seconds):
+            if not self.store.is_busy(user_id):
+                self.forget(user_id)
 
     def details(self, run_id: str) -> dict[str, Any]:
         """Everything the page shows for a run, read from the graph's own saved state."""

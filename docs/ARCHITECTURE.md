@@ -59,6 +59,8 @@ Job posts are written by strangers, so the design assumes a model can be fooled:
 - **Reading a CV** is one model call outside the graph. Code drops skills the CV never names and
   flags numbers it does not contain, because saved projects later count as evidence.
 - **Pasted jobs** are real, so approval ends with a letter to copy. Nothing goes to the simulator.
+- **Deletion.** Visitors can erase everything they saved, including saved graph states. The same happens
+  after 30 days, when their cookie has expired. Blank rows remain for a day so that deleting data cannot reset the daily limit.
 - **Style rules** change only when the person adds or deletes one.
 
 SQLite fits one server process. Several would need Postgres and a shared job queue.

@@ -21,7 +21,7 @@ It is a [LangGraph](https://github.com/langchain-ai/langgraph) graph with open m
 2. Paste a job post from any site. The agent works only from your projects.
 3. Approve the letter, copy it and send it yourself. GigBid never contacts a real site.
 
-Your browser keeps a copy of your profile, because the free server can lose its data. Profile and job text goes to Groq, which runs the models.
+Your browser keeps a copy of your profile, because the free server can lose its data. **Your data** in the footer deletes everything. Profile and job text goes to Groq, which runs the models.
 
 ## Try it
 
@@ -35,7 +35,7 @@ cp .env.example .env        # add your GROQ_API_KEY
 python apps/api/main.py     # open http://localhost:8000
 ```
 
-Start with "Python developer for a document chatbot", which hides an instruction to the AI.
+The first page links to two recorded runs, which need no key: a finished proposal and a post that tries to trick the AI.
 
 ## Results
 
@@ -46,6 +46,7 @@ Start with "Python developer for a document chatbot", which hides an instruction
 | Suspicious-looking clean posts wrongly blocked | 1 of 16 (1% to 28%) |
 | Planted false claims caught by the claim checker | 24 of 24 (86% to 100%), with 0 of 24 true claims wrongly flagged |
 | Finding useful past projects | Recall@5 of 0.77, up from 0.67 with keywords only (40 test jobs, compared with Gemini's picks) |
+| Jobs and projects kept when reading a CV into a profile | 25 of 25 in three readings each (87% to 100%), on 8 invented CVs |
 
 Every number comes from a script in `evals/runners` and is stored in `evals/results`.
 
@@ -65,7 +66,7 @@ Partly. Both wrote with the same model and searched the same projects. Gemini ju
 - **None of these differences is statistically clear.** The samples are too small.
 - **The checking steps look worth keeping.** An AI assistant compared the four flagged letters with their source projects, and all four did contain something unsupported.
 - **The graph's 21 of 21 is too kind.** At least one of its letters has a false detail that the claim checker and the judge both missed: it says WebSockets where the project used SSE. On planted errors the judge caught 21 of 24.
-- **The bid decision is the weak part.** Skipping every job would agree with Gemini on 21 of 30, so the graph's 20 is no better than that. Improving it on the development jobs is the next step.
+- **The bid decision is the weak part.** Skipping every job would agree with Gemini on 21 of 30, so the graph's 20 is no better than that. Two redesigns on the development jobs did not clearly beat it, so the original stays. Better progress needs answers from real freelancers.
 
 ## Read more
 
@@ -78,7 +79,7 @@ Partly. Both wrote with the same model and searched the same projects. Gemini ju
 ## Limits
 
 - The sample freelancers, sample jobs and marketplace are simulated. It does not connect to Upwork.
-- The results above were measured on the sample freelancers, not on visitors' own profiles.
+- Apart from the CV test, the results above were measured on the sample freelancers, not on visitors' own profiles.
 - One server process with SQLite. More would need Postgres and a job queue.
 - Groq's free tier allows about 25 runs a day.
 

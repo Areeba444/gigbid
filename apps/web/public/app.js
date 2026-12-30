@@ -9,7 +9,7 @@ const OWN = "own"; // the visitor's own profile
 
 const STATUS = {
   running: "Working on it", waiting_approval: "Waiting for you", submitted: "Sent", approved: "Approved, ready for you to send", rejected: "You rejected it",
-  skipped: "Skipped", watching: "Borderline, not drafted", failed: "Stopped",
+  recorded: "A recorded example", skipped: "Skipped", watching: "Borderline, not drafted", failed: "Stopped",
 };
 const PEOPLE_STEPS = new Set(["overrule", "approval_gate", "submission"]);
 const STEPS = {
@@ -44,7 +44,7 @@ const money = value => `$${Number(value).toLocaleString("en-US", { minimumFracti
 const show = (...nodes) => view.replaceChildren(...nodes.filter(Boolean));
 const percent = value => `${(value * 100).toFixed(2)}%`;
 const problem = message => h("p", { className: "danger", role: "alert" }, message);
-const pageHead = (title, ...rest) => h("div", { className: "pagehead" }, h("h1", {}, title), ...rest);
+const pageHead = (title, ...rest) => h("div", { className: "pagehead" }, title instanceof Node ? title : h("h1", {}, title), ...rest);
 /** The source data lost its line breaks. Restore them before bullets and glued-on sentences. */
 const tidy = text => text.replace(/\s*([•●])\s*/g, "\n$1 ").replace(/([a-z)]{2}[.:!?])(?=[A-Z][a-z])/g, "$1\n").trim();
 const budgetText = job => {
@@ -167,6 +167,17 @@ function pasteForm() {
   ];
 }
 
+/** Explains the app to someone who has just followed a link here. */
+function intro() {
+  return h("section", { className: "intro" },
+    h("div", {}, h("h1", {}, "Proposals backed by work you really did"),
+      h("p", {}, "GigBid reads a freelance job post, warns you about scams, and drafts a proposal, checking each claim against your past projects. You approve every word.")),
+    h("div", { className: "actions" },
+      h("a", { className: "button", href: "#/example/proposal" }, "See a finished proposal"),
+      h("a", { href: "#/example/attack" }, "See it catch a trick"),
+      h("a", { href: "#/profile" }, "Use my own work")));
+}
+
 async function jobsPage() {
   const jobs = await api("/jobs");
   const name = freelancers.find(person => person.persona_id === personaSelect.value)?.display_name;
@@ -201,7 +212,8 @@ async function jobsPage() {
     return button;
   }));
   const own = personaSelect.value === OWN;
-  show(pageHead(own ? "Bid on a real job, or try a sample" : `${jobs.length} jobs for ${name}`,
+  const title = own ? "Bid on a real job, or try a sample" : `${jobs.length} sample jobs for ${name}`;
+  show(!own && intro(), pageHead(own ? title : h("h2", {}, title),
     h("button", { type: "button", onclick: () => choose(null, pasteForm()) }, "Paste a job post")),
   h("div", { className: "board" }, ads, side));
   if (own) choose(null, pasteForm());
@@ -308,7 +320,8 @@ function proposal(run, refresh) {
     waiting ? gate : h("div", { className: "actions", style: "margin-top: 1.5rem" }, copy)), evidenceNotes(review, claims));
 }
 
-async function runPage(runId) {
+/** `recorded` names a saved real run, which costs no model calls to show. */
+async function runPage(runId, recorded) {
   const head = h("div", {}), body = h("div", {}), details = h("section", { className: "run", "aria-live": "polite" });
   show(head, body, details);
 
@@ -320,6 +333,8 @@ async function runPage(runId) {
     head.replaceChildren(pageHead(run.job.title, h("p", { style: "margin: 0" },
       h("strong", {}, STATUS[run.status]), `, ${budgetText(run.job)}`)));
     body.replaceChildren(...[
+      recorded && h("p", { className: "soft", style: "margin: 1.2rem 0 0" },
+        `A real run, recorded on ${run.recorded_on} for a made-up freelancer. `, h("a", { href: "#/jobs" }, "Try a job yourself")),
       run.error && h("div", { className: "verdict" }, problem(run.error)),
       run.status === "failed" && h("div", { className: "actions" }, action("Continue from where it stopped", "pen", async () => {
         await api(`/runs/${runId}/retry`, { method: "POST" });
@@ -346,6 +361,13 @@ async function runPage(runId) {
     details.replaceChildren(...runDetails(run));
   }
   const review = run => run.review?.proposal_draft && run.status !== "running";
+
+  if (recorded) {
+    const response = await fetch(`/static/examples/${recorded}.json`);
+    if (!response.ok) throw new Error("That example does not exist.");
+    render(await response.json());
+    return;
+  }
 
   async function load() {
     const run = await api(`/runs/${runId}`);
@@ -519,6 +541,26 @@ async function storeProfile(profile) {
   await openSession();
 }
 
+// --- Your data -------------------------------------------------------------------------------
+
+async function privacyPage() {
+  show(pageHead("Your data"), h("div", { className: "narrow", style: "padding-top: 1.2rem" },
+    h("p", {}, "There is no account and no tracking. One cookie keeps your work apart from other visitors'."),
+    h("ul", {},
+      h("li", {}, "The server saves your profile, job posts, letters and style rules for up to 30 days. The free server can lose them sooner."),
+      h("li", {}, "This browser keeps a copy of your profile, so it can be restored."),
+      h("li", {}, "CV text, job posts and the parts of your profile a step needs go to Groq, which runs the AI models. Leave out anything you would not share with them."),
+      h("li", {}, "The text of your CV is not saved here, only the profile you check and save.")),
+    h("p", {}, "This is a student project, so please do not rely on it for anything confidential."),
+    h("div", { className: "actions" }, action("Delete all my data", "", async () => {
+      if (!confirm("Delete your profile, proposals and style rules from the server and this browser?")) return;
+      await api("/session", { method: "DELETE" });
+      backup.clear();
+      await openSession();
+      show(pageHead("Your data"), h("p", { className: "verdict" }, "Everything is deleted."));
+    }))));
+}
+
 // --- Routing ---------------------------------------------------------------------------
 
 async function route() {
@@ -529,7 +571,8 @@ async function route() {
   show(h("p", { className: "soft" }, "Loading"));
   try {
     if (page === "runs" && id) await runPage(id);
-    else await ({ jobs: jobsPage, runs: runsPage, results: resultsPage, style: () => stylePage(), profile: () => profilePage() }[page] || jobsPage)();
+    else if (page === "example" && ["proposal", "attack"].includes(id)) await runPage(null, id);
+    else await ({ jobs: jobsPage, runs: runsPage, results: resultsPage, style: () => stylePage(), profile: () => profilePage(), privacy: privacyPage }[page] || jobsPage)();
   } catch (error) {
     show(problem(error.message));
   }

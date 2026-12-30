@@ -48,6 +48,16 @@ I left these unfixed, because tuning on them would use up the held-out set.
 
 - **The model wrote internal project IDs into a letter**, although its prompt forbids it. Code now removes them.
 
+## The CV reader that lost people's jobs
+
+The profile feature passed its tests, but those used a fake model. With the real one, a test CV lost its internship: the
+model described it in the summary and left it out of the projects. The agent then called a job "borderline" for lack of
+SQL Server experience that the CV proved.
+
+I wrote 12 CVs with known contents and counted work only if it survived three readings in a row. On the four development CVs the
+old prompt kept 10 of 13 pieces of work, and the new one 13 of 13. On the eight held-out CVs **both** kept 25 of 25. So the
+fix cured the failures I had seen, but the held-out set does not show that it helps in general.
+
 ## The comparison that did not flatter the design
 
 I tested the graph against one prompt. Its checks seem to help: the judge found no unsupported claim in its 21 letters, against 4 of 21

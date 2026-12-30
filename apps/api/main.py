@@ -47,12 +47,15 @@ log = logging.getLogger("gigbid.api")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    logging.basicConfig(level=logging.INFO)
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     load_env_file()
     data_dir = Path(os.getenv("DATA_DIR") or ROOT / "data")
     app.state.store = Store(data_dir / "app.sqlite")
     app.state.store.fail_interrupted_runs()
     checkpointer = sqlite_checkpointer(data_dir / "graph.sqlite")
     app.state.runner = Runner(app.state.store, checkpointer)
+    app.state.runner.forget_expired(SESSION_SECONDS)
     personas = [path.name for path in PERSONAS_DIR.iterdir() if path.is_dir()]
     app.state.runner.pool.submit(warm_up, personas)
     yield
@@ -110,6 +113,7 @@ def open_session(request: Request, response: Response):
     store = request.app.state.store
     session = store.find_session(request.cookies.get(COOKIE, ""))
     if not session:
+        request.app.state.runner.forget_expired(SESSION_SECONDS)
         token = secrets.token_urlsafe(32)
         session = store.create_session(token, DEFAULT_PERSONA)
         response.set_cookie(
@@ -121,6 +125,15 @@ def open_session(request: Request, response: Response):
             secure=os.getenv("ENVIRONMENT") == "production",
         )
     return {"persona_id": session["persona_id"], "personas": persona_summaries(store.get_profile(session["user_id"]))}
+
+
+@app.delete("/api/session", status_code=204)
+def delete_my_data(session: Session, request: Request, response: Response):
+    """Erase everything this visitor saved."""
+    if request.app.state.store.is_busy(session["user_id"]):
+        raise HTTPException(409, "A proposal is still being written. Try again when it has finished.")
+    request.app.state.runner.forget(session["user_id"])
+    response.delete_cookie(COOKIE)
 
 
 class PersonaChoice(BaseModel):
@@ -205,7 +218,8 @@ def list_jobs(session: Session, request: Request):
         profile = request.app.state.store.get_profile(session["user_id"])
         return [public_job(job) for job in closest_first(jobs, profile["skills"])]
     category = session["persona_id"].removeprefix("sample-")
-    return [public_job(job) for job in jobs if job.get("category") == category]
+    matching = [job for job in jobs if job.get("category") == category]
+    return [public_job(job) for job in closest_first(matching, load_persona(session["persona_id"])["skills"])]
 
 
 class PastedJob(BaseModel):
@@ -255,7 +269,7 @@ def start_run(new_run: NewRun, session: Session, request: Request):
             limits["runs_per_day"],
         )
     except QuotaExceeded:
-        raise HTTPException(429, "Today's run limit is reached. Please come back tomorrow.") from None
+        raise HTTPException(429, "Today's run limit is reached. Come back tomorrow, or open the recorded example on the Jobs page.") from None
     runner.start(run_id, session["user_id"], job, session["persona_id"])
     return {"run_id": run_id}
 
@@ -378,12 +392,20 @@ def delete_rule(rule_id: str, session: Session, request: Request):
         raise HTTPException(404, "Rule not found.")
 
 
+# What a reader wants to know first. Files not named here come last.
+RESULT_ORDER = (
+    "safety_heldout", "claims_verifier", "cv_reader", "proposal_quality", "decision_comparison",
+    "retrieval_comparison", "claims_judge", "safety_dev_before",
+)  # fmt: skip
+
+
 @app.get("/api/results")
 def evaluation_results():
     """Committed evaluation files, served as they are. Metrics are never written in code."""
     results = {}
     files = (ROOT / "evals" / "results").glob("*.json")
-    for path in sorted(files, key=lambda path: ("_dev" in path.stem, path.stem)):  # held-out first
+    order = {name: position for position, name in enumerate(RESULT_ORDER)}
+    for path in sorted(files, key=lambda path: (order.get(path.stem, len(order)), path.stem)):
         content = json.loads(path.read_text(encoding="utf-8"))
         if isinstance(content, dict) and "summary" in content:
             results[path.stem] = {
@@ -410,5 +432,4 @@ app.mount("/static", StaticFiles(directory=PUBLIC_DIR), name="static")
 if __name__ == "__main__":
     import uvicorn
 
-    logging.basicConfig(level=logging.INFO)
     uvicorn.run(app, host="127.0.0.1", port=int(os.getenv("PORT", "8000")))

@@ -76,6 +76,38 @@ class Store:
         with self._connect() as db:
             db.execute("UPDATE sessions SET persona_id = ? WHERE user_id = ?", (persona_id, user_id))
 
+    def forget(self, user_id: str) -> list[str]:
+        """Erase a visitor's data and return their run IDs, so the saved graph states can go too.
+
+        Today's runs stay as blank rows: they still count towards the site's daily limit, which
+        a visitor could otherwise reset by deleting their data.
+        """
+        with self._connect() as db:
+            runs = [row["run_id"] for row in db.execute("SELECT run_id FROM runs WHERE user_id = ?", (user_id,))]
+            db.execute("DELETE FROM runs WHERE user_id = ? AND created_at <= ?", (user_id, time.time() - DAY))
+            db.execute("UPDATE runs SET user_id = '', job = '{}', error = NULL WHERE user_id = ?", (user_id,))
+            db.execute("UPDATE cv_reads SET user_id = '' WHERE user_id = ?", (user_id,))
+            for table in ("profiles", "style_rules", "sessions"):
+                db.execute(f"DELETE FROM {table} WHERE user_id = ?", (user_id,))
+        return runs
+
+    def expired_users(self, max_age_seconds: float) -> list[str]:
+        """Visitors whose cookie has run out, so nobody can reach their data any more."""
+        with self._connect() as db:
+            db.execute("DELETE FROM runs WHERE user_id = '' AND created_at <= ?", (time.time() - DAY,))
+            rows = db.execute(
+                "SELECT user_id FROM sessions WHERE created_at <= ?", (time.time() - max_age_seconds,)
+            ).fetchall()
+        return [row["user_id"] for row in rows]
+
+    def is_busy(self, user_id: str) -> bool:
+        with self._connect() as db:
+            return bool(
+                db.execute(
+                    "SELECT 1 FROM runs WHERE user_id = ? AND status = 'running'", (user_id,)
+                ).fetchone()
+            )
+
     # --- own profile ---
     def get_profile(self, user_id: str) -> dict[str, Any] | None:
         with self._connect() as db:

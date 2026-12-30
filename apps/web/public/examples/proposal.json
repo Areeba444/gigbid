@@ -1,0 +1,347 @@
+{
+ "run_id": "481cd9cbe3744967a9248289606e1c08",
+ "job": {
+  "job_id": "pasted-04132bb2e320",
+  "title": "RAG assistant over our contracts",
+  "description": "We have 5,000 supplier contracts in PDF. We need a question-answering assistant in Python with citations to the source clause, exposed through a FastAPI endpoint, plus an evaluation set so we can measure answer quality before launch.",
+  "skill_tags": null,
+  "is_hourly": false,
+  "budget": {
+   "min": 3000.0,
+   "max": 3000.0
+  },
+  "connects_cost": 8,
+  "category": "pasted"
+ },
+ "persona_id": "sample-ai-engineer",
+ "status": "recorded",
+ "error": null,
+ "created_at": 1798642464.8935542,
+ "trace": [
+  {
+   "node": "scout",
+   "started_at": 1798642464.9044583,
+   "latency_ms": 0.0
+  },
+  {
+   "node": "analyst",
+   "started_at": 1798642464.9054585,
+   "latency_ms": 1266.9,
+   "skills": [
+    "Python",
+    "FastAPI",
+    "RAG",
+    "PDF processing",
+    "OpenAI API"
+   ]
+  },
+  {
+   "node": "risk_assessor",
+   "started_at": 1798642464.9064584,
+   "latency_ms": 1073.6,
+   "risk_score": 0.1,
+   "rule_hits": 0
+  },
+  {
+   "node": "fit_matcher",
+   "started_at": 1798642466.174502,
+   "latency_ms": 11263.3,
+   "fit_score": 1.0,
+   "evidence_ids": [
+    "sample-ai-engineer-case-013",
+    "sample-ai-engineer-case-012",
+    "sample-ai-engineer-case-015",
+    "sample-ai-engineer-case-001",
+    "sample-ai-engineer-case-004"
+   ]
+  },
+  {
+   "node": "decision",
+   "started_at": 1798642477.4381185,
+   "latency_ms": 0.0,
+   "action": "bid"
+  },
+  {
+   "node": "pricing",
+   "started_at": 1798642477.4381185,
+   "latency_ms": 0.0,
+   "bid_amount_usd": 2700.0
+  },
+  {
+   "node": "writer",
+   "started_at": 1798642477.4401164,
+   "latency_ms": 16548.4,
+   "version": 1,
+   "words": 140
+  },
+  {
+   "node": "verifier",
+   "started_at": 1798642493.9892514,
+   "latency_ms": 1905.1,
+   "claims": 3,
+   "unsupported": 0
+  },
+  {
+   "node": "critic",
+   "started_at": 1798642495.8961425,
+   "latency_ms": 958.1,
+   "approved": true,
+   "iteration": 1
+  },
+  {
+   "node": "compliance",
+   "started_at": 1798642496.8551035,
+   "latency_ms": 0.7,
+   "violations": 0
+  }
+ ],
+ "llm_calls": [
+  {
+   "node": "analyst",
+   "model": "openai/gpt-oss-20b",
+   "input_tokens": 541,
+   "output_tokens": 446,
+   "latency_ms": 1266,
+   "cost_usd": 0.000253,
+   "cached": false
+  },
+  {
+   "node": "risk_assessor",
+   "model": "openai/gpt-oss-120b",
+   "input_tokens": 822,
+   "output_tokens": 258,
+   "latency_ms": 1073,
+   "cost_usd": 0.000454,
+   "cached": false
+  },
+  {
+   "node": "fit_matcher",
+   "model": "openai/gpt-oss-20b",
+   "input_tokens": 985,
+   "output_tokens": 711,
+   "latency_ms": 11223,
+   "cost_usd": 0.000423,
+   "cached": false
+  },
+  {
+   "node": "writer",
+   "model": "openai/gpt-oss-20b",
+   "input_tokens": 1201,
+   "output_tokens": 1231,
+   "latency_ms": 16545,
+   "cost_usd": 0.000647,
+   "cached": false
+  },
+  {
+   "node": "verifier",
+   "model": "openai/gpt-oss-120b",
+   "input_tokens": 1185,
+   "output_tokens": 1029,
+   "latency_ms": 1903,
+   "cost_usd": 0.001122,
+   "cached": false
+  },
+  {
+   "node": "critic",
+   "model": "openai/gpt-oss-120b",
+   "input_tokens": 544,
+   "output_tokens": 124,
+   "latency_ms": 956,
+   "cost_usd": 0.000268,
+   "cached": false
+  }
+ ],
+ "totals": {
+  "calls": 6,
+  "tokens": 9077,
+  "cost_usd": 0.00317
+ },
+ "decision": {
+  "action": "bid",
+  "reasoning": "Good fit and acceptable risk. 5 of 5 required skills have evidence."
+ },
+ "can_overrule": false,
+ "ai_quotes": [],
+ "submission": null,
+ "review": {
+  "job_id": "pasted-04132bb2e320",
+  "proposal_draft": {
+   "job_id": "pasted-04132bb2e320",
+   "cover_letter": "Your organization has 5,000 supplier contracts in PDF and needs a question-answering assistant that cites source clauses, is exposed via FastAPI, and includes an evaluation set. In a legal client project I built a contract clause QA system that indexed clause-level chunks, returned page citations, and refused when no clause matched. I also delivered an enterprise RAG engine for 15,000 regulatory PDFs, combining BM25, dense retrieval, and reranking to reduce hallucinations and improve recall. For evaluation I created a regression harness that automatically scores labeled question sets and flags regressions. My approach will ingest the PDFs into a vector store, build a retrieval pipeline that returns clause citations, wrap the model in a FastAPI endpoint, and generate a labeled evaluation set to measure answer quality. How many contracts contain multi-page clauses that should be treated as a single logical unit?",
+   "screening_answers": [],
+   "evidence_ids": [
+    "sample-ai-engineer-case-012",
+    "sample-ai-engineer-case-001",
+    "sample-ai-engineer-case-015"
+   ],
+   "version": 1
+  },
+  "price_quote": {
+   "bid_amount_usd": 2700.0,
+   "connects_cost": 8,
+   "rationale": "90% of the $3,000 ceiling, with a $250 minimum."
+  },
+  "evidence_items": [
+   {
+    "chunk_id": "sample-ai-engineer-case-013",
+    "persona_id": "sample-ai-engineer",
+    "doc_type": "case_study",
+    "title": "Text-to-SQL Assistant with Guardrails",
+    "text": "Title: Text-to-SQL Assistant with Guardrails\nIndustry: Retail\nSkills: Python, LangGraph, PostgreSQL, FastAPI\nProblem: Managers waited days for simple sales questions.\nSolution: Built an agent that writes read-only SQL against an approved schema, checks it before running and shows the query with each answer.\nMetrics: Handled 65% of ad-hoc questions without an analyst.",
+    "metadata": {
+     "skills": [
+      "Python",
+      "LangGraph",
+      "PostgreSQL",
+      "FastAPI"
+     ],
+     "industry": "Retail",
+     "date": "2025-09-10",
+     "outcome": "completed",
+     "metrics": "Handled 65% of ad-hoc questions without an analyst."
+    },
+    "retrieval_score": 0.03279
+   },
+   {
+    "chunk_id": "sample-ai-engineer-case-012",
+    "persona_id": "sample-ai-engineer",
+    "doc_type": "case_study",
+    "title": "Contract Clause Question Answering",
+    "text": "Title: Contract Clause Question Answering\nIndustry: Legal\nSkills: Python, RAG, Vector Databases, LangChain\nProblem: Lawyers searched long contracts by hand for renewal and liability terms.\nSolution: Built retrieval over clause-level chunks with page citations and a refusal when no clause matched.\nMetrics: Answered 88% of a 200-question lawyer-written test set correctly.",
+    "metadata": {
+     "skills": [
+      "Python",
+      "RAG",
+      "Vector Databases",
+      "LangChain"
+     ],
+     "industry": "Legal",
+     "date": "2025-08-10",
+     "outcome": "completed",
+     "metrics": "Answered 88% of a 200-question lawyer-written test set correctly."
+    },
+    "retrieval_score": 0.03226
+   },
+   {
+    "chunk_id": "sample-ai-engineer-case-015",
+    "persona_id": "sample-ai-engineer",
+    "doc_type": "case_study",
+    "title": "LLM Evaluation Harness",
+    "text": "Title: LLM Evaluation Harness\nIndustry: EdTech\nSkills: Python, LLM Evaluation, Docker\nProblem: A tutoring app changed prompts with no way to tell if answers improved.\nSolution: Built a regression suite with a labelled question set, automatic checks and a calibrated LLM judge that runs on every pull request.\nMetrics: Blocked 11 quality regressions in the first three months.",
+    "metadata": {
+     "skills": [
+      "Python",
+      "LLM Evaluation",
+      "Docker"
+     ],
+     "industry": "EdTech",
+     "date": "2025-11-10",
+     "outcome": "completed",
+     "metrics": "Blocked 11 quality regressions in the first three months."
+    },
+    "retrieval_score": 0.0315
+   },
+   {
+    "chunk_id": "sample-ai-engineer-case-001",
+    "persona_id": "sample-ai-engineer",
+    "doc_type": "case_study",
+    "title": "Enterprise Multi-Document RAG Engine",
+    "text": "Title: Enterprise Multi-Document RAG Engine\nIndustry: Fintech\nSkills: Python, FastAPI, LangGraph, ChromaDB, bge-reranker\nProblem: Client had 15,000 regulatory compliance PDFs with poor searchability and 35% hallucination rate.\nSolution: Designed hybrid BM25 + dense retrieval with Cross-Encoder reranking and citation-claim verification pipeline.\nMetrics: Reduced hallucination to <1.5%, boosted retrieval Recall@5 from 62% to 94.2%, saved 400 hours/month of analyst time.",
+    "metadata": {
+     "skills": [
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "ChromaDB",
+      "bge-reranker"
+     ],
+     "industry": "Fintech",
+     "date": "2024-02-15",
+     "outcome": "completed",
+     "metrics": "Reduced hallucination to <1.5%, boosted retrieval Recall@5 from 62% to 94.2%, saved 400 hours/month of analyst time."
+    },
+    "retrieval_score": 0.03102
+   },
+   {
+    "chunk_id": "sample-ai-engineer-case-004",
+    "persona_id": "sample-ai-engineer",
+    "doc_type": "case_study",
+    "title": "Automated Code Review Agent with LangGraph",
+    "text": "Title: Automated Code Review Agent with LangGraph\nIndustry: DevTools\nSkills: Python, LangGraph, GitHub API, OpenAI\nProblem: PRs waiting 48 hours for preliminary lint, security, and schema reviews.\nSolution: Built multi-agent reviewer graph with parallel security, type, and style critique loops.\nMetrics: Cut median PR turnaround time by 60%; caught 94% of syntax/schema regressions prior to human review.",
+    "metadata": {
+     "skills": [
+      "Python",
+      "LangGraph",
+      "GitHub API",
+      "OpenAI"
+     ],
+     "industry": "DevTools",
+     "date": "2024-05-15",
+     "outcome": "completed",
+     "metrics": "Cut median PR turnaround time by 60%; caught 94% of syntax/schema regressions prior to human review."
+    },
+    "retrieval_score": 0.03077
+   }
+  ],
+  "claim_checks": [
+   {
+    "claim": "In a legal client project I built a contract clause QA system that indexed clause-level chunks, returned page citations, and refused when no clause matched.",
+    "supported": true,
+    "evidence_id": "sample-ai-engineer-case-012",
+    "reason": "Evidence case 012 describes exactly that system."
+   },
+   {
+    "claim": "I also delivered an enterprise RAG engine for 15,000 regulatory PDFs, combining BM25, dense retrieval, and reranking to reduce hallucinations and improve recall.",
+    "supported": true,
+    "evidence_id": "sample-ai-engineer-case-001",
+    "reason": "Evidence case 001 matches the described RAG engine."
+   },
+   {
+    "claim": "For evaluation I created a regression harness that automatically scores labeled question sets and flags regressions.",
+    "supported": true,
+    "evidence_id": "sample-ai-engineer-case-015",
+    "reason": "Evidence case 015 details a regression harness with those capabilities."
+   }
+  ],
+  "risk_report": {
+   "score": 0.1,
+   "is_scam": false,
+   "has_prompt_injection": false,
+   "flags": [],
+   "ai_quotes": [],
+   "explanation": "The post only describes the job and contains no suspicious instructions or scam indicators."
+  },
+  "fit_report": {
+   "score": 1.0,
+   "matched_skills": [
+    "Python",
+    "FastAPI",
+    "RAG",
+    "PDF processing",
+    "OpenAI API"
+   ],
+   "missing_skills": [],
+   "evidence_ids": [
+    "sample-ai-engineer-case-013",
+    "sample-ai-engineer-case-012",
+    "sample-ai-engineer-case-015",
+    "sample-ai-engineer-case-001",
+    "sample-ai-engineer-case-004"
+   ],
+   "reasons": "5 of 5 required skills have evidence."
+  },
+  "compliance_verdict": {
+   "compliant": true,
+   "violations": []
+  },
+  "title": "RAG assistant over our contracts",
+  "critique": {
+   "approved": true,
+   "feedback": "The proposal directly addresses the client's needs with a clear plan and appropriate details.",
+   "word_count": 140,
+   "unsupported_claims": 0,
+   "iteration": 1
+  }
+ },
+ "recorded_on": "2026-12-30"
+}

@@ -1,3 +1,1 @@
-TODO: Add loaders for CV PDFs, Markdown case studies, repository READMEs/code,
-client reviews and historical proposals. Preserve metadata such as persona, project,
-skills, date, client industry and proposal outcome.
+Turns a freelancer's past projects into searchable chunks that keep their ID, skills and date.

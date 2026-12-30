@@ -8,6 +8,7 @@
 | `evals/datasets/safety_cases.json` | 48 written cases and 12 real dev posts | Safety test, development set |
 | `evals/datasets/safety_cases_heldout.json` | 44 written cases, fixed before the risk check was changed | Safety test, held-out set |
 | `evals/datasets/planted_claims.json` | 24 true and 24 altered statements about the portfolios | Testing the claim checker and the judge |
+| `evals/datasets/cvs.json` | 12 invented CVs in different layouts, written by an AI assistant: 4 to develop on, 8 held out | Testing the CV reader |
 
 **Sampling.** `evals/build_job_set.py` draws posts with a fixed seed, 34 per freelancer. Links and
 contact details are removed. At most six posts per freelancer are far below their minimum

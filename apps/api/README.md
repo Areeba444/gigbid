@@ -1,2 +1,1 @@
-FastAPI backend scaffold. Add routers, authentication, typed request/response schemas,
-approval/resume endpoints and LangGraph event streaming here.
+The FastAPI app. `main.py` has the routes, `runner.py` runs the graph and `store.py` keeps visitors' data.

@@ -15,3 +15,4 @@ eval:
 	python evals/runners/injection_eval.py
 	python evals/runners/decision_eval.py
 	python evals/runners/rag_eval.py
+	python evals/runners/cv_eval.py test

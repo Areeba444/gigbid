@@ -33,3 +33,5 @@ Models, thresholds and daily run limits are in `agent/config.yaml`.
 
 Render's free plan has no permanent disk, so a redeploy there clears runs and sessions.
 A visitor's own profile comes back from the copy in their browser.
+
+The two examples linked from the first page are recorded runs in `apps/web/public/examples`. They work when the quota is used up.

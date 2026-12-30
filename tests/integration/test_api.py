@@ -240,3 +240,50 @@ def test_style_rules_reach_the_writer(client, llm):
 def test_page_forbids_inline_and_third_party_scripts(client):
     policy = client.get("/").headers["content-security-policy"]
     assert "default-src 'self'" in policy and "unsafe-inline" not in policy
+
+
+def test_deleting_my_data_erases_it_but_not_the_daily_count(client, monkeypatch):
+    run_id = wait(client, start(client))["run_id"]
+    client.post("/api/style-rules", json={"rule": "Keep it short"})
+    runner, store = main.app.state.runner, main.app.state.store
+    assert runner.details(run_id)["trace"]
+    assert client.delete("/api/session").status_code == 204
+    assert client.get("/api/runs").status_code == 401
+    assert runner.details(run_id)["trace"] == []
+    with store._connect() as db:
+        assert db.execute("SELECT COUNT(*) FROM sessions").fetchone()[0] == 0
+        assert db.execute("SELECT COUNT(*) FROM style_rules").fetchone()[0] == 0
+        assert db.execute("SELECT job FROM runs").fetchone()[0] == "{}"
+    monkeypatch.setitem(main.settings()["limits"], "runs_per_day", 1)
+    client.post("/api/session")
+    assert client.post("/api/runs", json={"job_id": "job-1"}).status_code == 429
+
+
+def test_data_cannot_be_deleted_while_a_run_is_writing(client):
+    run_id = wait(client, start(client))["run_id"]
+    store = main.app.state.store
+    store.finish_run(run_id, "running")
+    assert client.delete("/api/session").status_code == 409
+    assert client.get("/api/runs").status_code == 200
+
+
+def test_expired_visitors_are_erased_when_someone_new_arrives(client):
+    run_id = wait(client, start(client))["run_id"]
+    store, runner = main.app.state.store, main.app.state.runner
+    with store._connect() as db:
+        db.execute("UPDATE sessions SET created_at = created_at - ?", (main.SESSION_SECONDS + 1,))
+    client.cookies.clear()
+    client.post("/api/session")
+    assert runner.details(run_id)["trace"] == []
+    with store._connect() as db:
+        assert db.execute("SELECT COUNT(*) FROM sessions").fetchone()[0] == 1
+
+
+@pytest.mark.parametrize("name", ["proposal", "attack"])
+def test_recorded_examples_are_complete(client, name):
+    run = client.get(f"/static/examples/{name}.json").json()
+    assert run["status"] == "recorded" and run["recorded_on"] and run["trace"]
+    if name == "proposal":
+        assert run["review"]["proposal_draft"]["cover_letter"] and run["review"]["claim_checks"]
+    else:
+        assert run["ai_quotes"] and run["review"]["proposal_draft"] is None
